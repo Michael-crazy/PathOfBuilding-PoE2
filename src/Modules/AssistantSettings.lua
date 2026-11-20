@@ -262,6 +262,7 @@ function S.ReadStatus(dir, now)
 	if data and type(data.time) == "number" and (now or os.time()) - data.time <= STALE_SECONDS then
 		status.state = "running"
 		status.pid = data.pid
+		status.port = data.port -- M04: local server for the Trader on the Tencent site
 		if type(data.applied) == "table" and type(data.applied.rejected) == "table" then
 			status.rejected = data.applied.rejected
 		end
