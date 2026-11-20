@@ -1,5 +1,6 @@
 local terms = LoadModule("Modules/AssistantTerms")
 local calcLabel = LoadModule("Modules/AssistantCalcLabels")
+local assistantLive = LoadModule("Modules/AssistantLiveBuild")
 local function uiLabel(english, simplifiedChinese)
     if os.getenv("POE2_ASSISTANT_LOCALE") == "zh-CN" then
         return simplifiedChinese
@@ -1140,6 +1141,7 @@ function buildMode:Shutdown()
 		end
 	end
 	self.abortSave = nil
+	assistantLive.Close(self)
 
 	self.savers = nil
 end
@@ -1469,6 +1471,7 @@ function buildMode:OnFrame(inputEvents)
 	end
 
 	self.unsaved = self.modFlag or self.notesTab.modFlag or self.partyTab.modFlag or self.configTab.modFlag or self.treeTab.modFlag or self.treeTab.searchFlag or self.spec.modFlag or self.skillsTab.modFlag or self.itemsTab.modFlag or self.calcsTab.modFlag
+	assistantLive.Publish(self)
 
 	SetDrawLayer(5)
 
