@@ -7,6 +7,7 @@
 local dkjson = require "dkjson"
 local utils = LoadModule("Modules/Utils")
 local tradeHelpers = require("Classes.TradeHelpers")
+local tencentTrade = LoadModule("Modules/AssistantTencentTrade")
 
 ---@class TradeQueryRequests
 ---@class TradeQueryRequests
@@ -21,6 +22,8 @@ function TradeQueryRequestsClass:TradeQueryRequests(rateLimiter)
 		["fetch"] = {},
 	}
 	self.hostName = "https://www.pathofexile.com/"
+	-- search ids of Tencent searches: their fetches go through the assistant too (M04)
+	self.tencentQueries = {}
 	return self
 end
 
@@ -60,14 +63,18 @@ function TradeQueryRequestsClass:ProcessQueue(onRateLimit)
 							end
 							return
 						end
-						if errMsg == "Response code: 401" and response.body:find("invalid_token") then
+						if request.tencent and errMsg and not errMsg:find("Response code: 400") then
+							errMsg = tencentTrade.ErrorMessage(response.body, errMsg)
+						elseif errMsg == "Response code: 401" and response.body:find("invalid_token") then
 							errMsg = errMsg .. "\nAuthorization is invalid. Please Re-Log and reset"
 							main.api:ResetDetails()
 						end
 						request.callback(response.body, errMsg, unpack(request.callbackParams or {}))
 					end
 					local header = "Content-Type: application/json"
-					if main.api.authToken then
+					if request.tencent then
+						header = tencentTrade.HEADER
+					elseif main.api.authToken then
 						header = header .."\nAuthorization: Bearer "..main.api.authToken
 					end
 					launch:DownloadPage(request.url, onComplete, {
@@ -219,9 +226,19 @@ end
 ---@param query string
 ---@param callback fun(response:table, errMsg:string)
 function TradeQueryRequestsClass:PerformSearch(realm, league, query, callback)
+	local url = self:buildUrl(self.hostName .. "api/trade2/search", realm, league)
+	local tencent = tencentTrade.IsTencent(realm)
+	if tencent then
+		local base, err = tencentTrade.Base()
+		if not base then
+			return callback(nil, err)
+		end
+		url = self:buildUrl(base .. "search", "pc", league)
+	end
 	table.insert(self.requestQueue["search"], {
-		url = self:buildUrl(self.hostName .. "api/trade2/search", realm, league),
+		url = url,
 		body = query,
+		tencent = tencent,
 		callback = function(response, errMsg)
 			if errMsg and not errMsg:find("Response code: 400") then
 				return callback(nil, errMsg)
@@ -250,6 +267,9 @@ function TradeQueryRequestsClass:PerformSearch(realm, league, query, callback)
 				end
 				return callback(response, errMsg)
 			end
+			if tencent then
+				self.tencentQueries[response.id] = true
+			end
 			callback(response, errMsg)
 		end,
 	})
@@ -263,10 +283,18 @@ function TradeQueryRequestsClass:FetchResults(itemHashes, queryId, callback)
 	local quantity_found = math.min(#itemHashes, self.maxFetchPerSearch)
 	local max_block_size = 10
 	local items = {}
+	local tencentBase
+	if self.tencentQueries[queryId] then
+		local err
+		tencentBase, err = tencentTrade.Base()
+		if not tencentBase then
+			return callback(nil, err)
+		end
+	end
 	for fetch_block_start = 1, quantity_found, max_block_size do
 		local fetch_block_end = math.min(fetch_block_start + max_block_size - 1, quantity_found)
 		local param_item_hashes = table.concat({unpack(itemHashes, fetch_block_start, fetch_block_end)}, ",")
-		local fetch_url = self.hostName .. "api/trade2/fetch/"..param_item_hashes.."?query="..queryId
+		local fetch_url = (tencentBase and tencentBase .. "fetch/" or self.hostName .. "api/trade2/fetch/")..param_item_hashes.."?query="..queryId
 		self:FetchResultBlock(fetch_url, function(itemBlock, errMsg)
 			if errMsg then
 				return callback(nil, errMsg)
@@ -278,16 +306,17 @@ function TradeQueryRequestsClass:FetchResults(itemHashes, queryId, callback)
 			if #items >= quantity_found then
 				callback(items)
 			end
-		end)
+		end, tencentBase ~= nil)
 	end
 end
 
 ---Fetch details for paginated items
 ---@param url string
 ---@param callback fun(items: table, errMsg:string)
-function TradeQueryRequestsClass:FetchResultBlock(url, callback)
+function TradeQueryRequestsClass:FetchResultBlock(url, callback, tencent)
 	table.insert(self.requestQueue["fetch"], {
 		url = url,
+		tencent = tencent,
 		callback = function(response, errMsg)
 			if errMsg then
 				return callback(nil, errMsg)
@@ -467,6 +496,8 @@ end
 ---@param callback fun(items:table, errMsg:string, query: string?)
 function TradeQueryRequestsClass:SearchWithURL(url, callback)
 	local subpath = url:match(self.hostName .. "trade2/search/(.+)$")
+	local tencentSubpath = url:match(tencentTrade.WEB .. "trade2/search/(.+)$")
+	subpath = subpath or tencentSubpath
 	if not subpath then
 		return callback(nil, "Invalid URL")
 	end
@@ -481,8 +512,13 @@ function TradeQueryRequestsClass:SearchWithURL(url, callback)
 	if #paths == 3 then
 		realm = paths[1]
 	end
-	league = paths[#paths-1]
+	league = paths[#paths-1]:gsub("%%(%x%x)", function(hex)
+		return string.char(tonumber(hex, 16))
+	end):gsub("%%+", " ")
 	queryId = paths[#paths]
+	if tencentSubpath then
+		realm = tencentTrade.REALM
+	end
 	local json = tradeHelpers.B64GzipDecode(queryId)
 	if not json then
 		return callback(nil, "URL is malformed")
@@ -520,6 +556,19 @@ end
 ---@param realm string
 ---@param callback fun(query:table, errMsg:string)
 function TradeQueryRequestsClass:FetchLeagues(realm, callback)
+	if tencentTrade.IsTencent(realm) then
+		local base, err = tencentTrade.Base()
+		if not base then
+			return callback({}, err)
+		end
+		launch:DownloadPage(base .. "leagues", function(response, errMsg)
+			if errMsg then
+				return callback({}, tencentTrade.ErrorMessage(response and response.body, errMsg))
+			end
+			callback(tencentTrade.Leagues(dkjson.decode(response.body)))
+		end, { header = tencentTrade.HEADER })
+		return
+	end
 	local header = "Authorization: Bearer ".. (main.api.authToken or "")
 	launch:DownloadPage(
 			self.hostName .. "api/trade2/data/leagues",
@@ -551,7 +600,7 @@ end
 function TradeQueryRequestsClass:buildUrl(root, realm, league, queryId)
 	local result = root
 	if realm and realm ~='pc' then
-		result = result .. "/" .. realm
+		result = result .. "/" .. (tencentTrade.IsTencent(realm) and "poe2" or realm)
 	end
 	local encodedLeague = league:gsub("[^%w%-%.%_%~]", function(c)
 		return string.format("%%%02X", string.byte(c))
