@@ -1,6 +1,7 @@
 local terms = LoadModule("Modules/AssistantTerms")
 local calcLabel = LoadModule("Modules/AssistantCalcLabels")
 local assistantLive = LoadModule("Modules/AssistantLiveBuild")
+local assistantFixes = LoadModule("Modules/AssistantBuildFixes")
 local function uiLabel(english, simplifiedChinese)
     if os.getenv("POE2_ASSISTANT_LOCALE") == "zh-CN" then
         return simplifiedChinese
@@ -2704,6 +2705,13 @@ do
 end
 
 function buildMode:LoadDB(xmlText, fileName)
+	local corrected = 0
+	if type(xmlText) == "string" then
+		xmlText, corrected = assistantFixes.correctResistLines(xmlText)
+	end
+	if corrected > 0 then
+		ConPrintf("Corrected %d mistranslated resistance line(s)", corrected)
+	end
 	-- Parse the XML
 	local dbXML, errMsg = common.xml.ParseXML(xmlText)
 	if errMsg and errMsg:match(".*file returns nil") then
