@@ -1,3 +1,4 @@
+local terms = LoadModule("Modules/AssistantTerms")
 -- Path of Building
 --
 -- Module: Gem Tooltip
@@ -229,7 +230,7 @@ local function addStatSetInfo(tooltip, build, gemInstance, grantedEffect, statSe
 	local statSetLevel = statSet.levels[levelRange and gemInstance.level or displayInstance.level] or statSet.levels[1] or { }
 	if not (index == 1 and statSet.label == grantedEffect.name) and statSet.label ~= "" and not noLabel then
 		tooltip:AddSeparator(10)
-		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. statSet.label, "FONTIN SC")
+		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. terms.gemNameText(statSet.label), "FONTIN SC")
 		tooltip:AddSeparator(10)
 	end
 	if statSetLevel.critChance then
@@ -345,9 +346,9 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 	end
 
 	if grantedEffect.name:match("^Spectre:") or grantedEffect.name:match("^Companion:") then
-		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. iconNameIndent .. (gemInstance.displayEffect and gemInstance.displayEffect.nameSpec or gemInstance.gemData.name), "FONTIN SC")
+		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. iconNameIndent .. terms.gemNameText(gemInstance.displayEffect and gemInstance.displayEffect.nameSpec or gemInstance.gemData.name), "FONTIN SC")
 	else
-		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. iconNameIndent .. gemInstance.gemData.name, "FONTIN SC")
+		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. iconNameIndent .. terms.gemName(gemInstance.gemData), "FONTIN SC")
 	end
 	tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. iconTagIndent .. gemInstance.gemData.gemType, "FONTIN SC")
 	tooltip:AddSeparator(8)
