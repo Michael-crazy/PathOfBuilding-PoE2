@@ -340,9 +340,41 @@ local modeHint = [[此设置控制计算页的统计方式。侧栏始终显示�
 战斗中：进一步计入能量球、猛攻等战斗增益，显示战斗中的面板数据。
 有效 DPS：进一步计入诅咒以及敌人的抗性和状态，估算实际 DPS。]]
 local chinese = os.getenv("POE2_ASSISTANT_LOCALE") == "zh-CN"
+-- P10: more sidebar/calcs labels, PoE2DB term corrections and breakdown notes.
+local p10 = LoadModule("Modules/AssistantUiText")
+for english, text in pairs(p10.calc) do
+    labels[english] = text
+end
+for english, text in pairs(p10.corrections) do
+    labels[english] = text
+end
+-- One breakdown line: grey notes "^8(damage from crits)" and a leading "Label: value".
+local function breakdownLine(line)
+    if type(line) ~= "string" then
+        return line
+    end
+    line = line:gsub("%^8%(([^()]*)%)", function(note)
+        local text = p10.notes[note]
+        if text then
+            return "^8(" .. text .. ")"
+        end
+    end)
+    local lead, name, rest = line:match("^([%s%+%-=x]*)(%a[^:]-): (.*)$")
+    if name and labels[name] then
+        line = lead .. labels[name] .. "：" .. rest
+    end
+    return line
+end
 return function(label, context)
     if not chinese or not label then
         return label
+    end
+    if context == "lines" then
+        local lines = { }
+        for i, line in ipairs(label) do
+            lines[i] = breakdownLine(line)
+        end
+        return lines
     end
     if context == "modeHint" then
         return modeHint
