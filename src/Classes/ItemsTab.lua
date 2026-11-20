@@ -1,3 +1,4 @@
+local uiText = LoadModule("Modules/AssistantUiText")
 local terms = LoadModule("Modules/AssistantTerms")
 local function uiLabel(english, simplifiedChinese)
     if os.getenv("POE2_ASSISTANT_LOCALE") == "zh-CN" then
@@ -1775,7 +1776,7 @@ function ItemsTabClass:UpdateSockets()
 	-- Update the state of the active socket controls
 	self.lastSlot = self.slots[baseSlots[#baseSlots]]
 	for index, nodeId in ipairs(self.activeSocketList) do
-		self.sockets[nodeId].label = "Socket #"..index
+		self.sockets[nodeId].label = uiText.label("Socket #"..index)
 		self.lastSlot = self.sockets[nodeId]
 	end
 	self.initSockets = false
