@@ -1,3 +1,4 @@
+local terms = LoadModule("Modules/AssistantTerms")
 local function uiLabel(english, simplifiedChinese)
     if os.getenv("POE2_ASSISTANT_LOCALE") == "zh-CN" then
         return simplifiedChinese
@@ -86,7 +87,7 @@ end
 
 function SkillListClass:GetRowValue(column, index, socketGroup)
 	if column == 1 then
-		local label = socketGroup.displayLabel or "?"
+		local label = terms.skillLabel(socketGroup.displayLabel) or "?"
 		local currentMainSkill = self.skillsTab.build.mainSocketGroup == index
 		local disabled = not socketGroup.enabled
 		if disabled then

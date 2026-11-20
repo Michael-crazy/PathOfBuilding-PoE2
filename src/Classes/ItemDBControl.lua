@@ -1,3 +1,4 @@
+local terms = LoadModule("Modules/AssistantTerms")
 -- Path of Building
 --
 -- Class: Item DB
@@ -200,6 +201,9 @@ function ItemDBClass:DoesItemMatchFilters(item)
 				end
 			end
 		end
+		if not found and terms.itemMatches(item, self.controls.search.buf) then
+			found = true
+		end
 		if not found then
 			return false
 		end
@@ -326,7 +330,7 @@ end
 
 function ItemDBClass:GetRowValue(column, index, item)
 	if item and column == 1 then
-		return colorCodes[item.rarity] .. item.name
+		return colorCodes[item.rarity] .. terms.itemName(item)
 	end
 end
 
