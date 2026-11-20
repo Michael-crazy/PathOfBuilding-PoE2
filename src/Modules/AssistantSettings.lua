@@ -14,8 +14,10 @@
 --
 -- To add a setting, add one entry to S.settings below. `path` is a top-level
 -- key of the assistant's config, or "widget:<wmType>.<key>" for a key of one
--- of its widgets. Entries whose key the running assistant's config does not
--- have are not shown (older assistant builds).
+-- of its widgets. A key missing from config.json (an older assistant wrote
+-- the file before its upgrade added the key) shows the entry's `default`;
+-- a change is saved the usual way and the assistant applies it to its
+-- upgraded config. Only entries without a `default` are hidden then.
 local dkjson = require("dkjson")
 
 local S = { }
@@ -31,13 +33,14 @@ local STALE_SECONDS = 6 -- the assistant writes its status every 2 seconds
 -- kind: "hotkey" (modifiers + key, `required` = cannot be cleared),
 -- "holdHotkey" (price check: Ctrl or Alt held + one key; `path` is the key,
 -- `holdPath` the held modifier), "bool", "choice" (`choices` = { value, label }).
--- `default` is the assistant's own default, shown before it has ever run.
+-- `default` is the assistant's own default, shown before it has ever run and
+-- while its config.json does not have the key yet.
 S.settings = {
 	{ id = "evaluateKey", kind = "hotkey", path = "widget:assistant-eval.hotkey", default = "Ctrl + Shift + D",
 		label = uiLabel("Evaluate item:", "装备评估快捷键："),
 		tooltip = uiLabel("Copies the item under the mouse in game and evaluates it against the build open in PoB.", "在游戏里复制鼠标所指的装备，按 PoB 当前打开的 BD 评估。") },
 	-- M08a: evaluate the item text already on the clipboard (key name as in the assistant's config).
-	{ id = "evaluateClipboardKey", kind = "hotkey", path = "widget:assistant-eval.clipboardHotkey",
+	{ id = "evaluateClipboardKey", kind = "hotkey", path = "widget:assistant-eval.clipboardHotkey", default = "Ctrl + Shift + V",
 		label = uiLabel("Evaluate clipboard item:", "评估剪贴板装备快捷键："),
 		tooltip = uiLabel("Evaluates the item text already on the clipboard, without copying again.", "直接评估剪贴板里已有的装备文本，不再复制。") },
 	-- U06: add the item under the mouse (or the market copy on the clipboard) to the item list open in PoB.
@@ -50,7 +53,7 @@ S.settings = {
 	{ id = "overlayKey", kind = "hotkey", path = "overlayKey", required = true, default = "Shift + Space",
 		label = uiLabel("Show overlay:", "打开浮层快捷键：") },
 	-- M08a: evaluate items copied from the trade site automatically.
-	{ id = "watchClipboard", kind = "bool", path = "widget:assistant-eval.watchClipboard",
+	{ id = "watchClipboard", kind = "bool", path = "widget:assistant-eval.watchClipboard", default = true,
 		label = uiLabel("Auto-evaluate trade copies:", "自动评估市集复制的装备："),
 		tooltip = uiLabel("When an item is copied in game, evaluate it without pressing a hotkey.", "在游戏里复制装备（如市集的“复制”）后自动评估，不用按快捷键。") },
 	{ id = "followGame", kind = "bool", path = "followGame", default = true,
@@ -151,10 +154,17 @@ function S.ReadValues(config)
 			local found, value = S.GetValue(config, setting.path)
 			if found and setting.kind == "holdHotkey" then
 				local holdFound, hold = S.GetValue(config, setting.holdPath)
+				found = holdFound
 				value = (holdFound and hold and value) and (hold .. " + " .. value) or nil
 			end
-			present[setting.id] = found
-			values[setting.id] = value
+			if found then
+				present[setting.id] = true
+				values[setting.id] = value
+			elseif setting.default ~= nil then
+				-- not in the file yet: the assistant uses its default
+				present[setting.id] = true
+				values[setting.id] = setting.default
+			end
 		elseif setting.default ~= nil then
 			present[setting.id] = true
 			values[setting.id] = setting.default
