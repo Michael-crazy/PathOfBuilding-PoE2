@@ -1306,7 +1306,7 @@ function buildMode:OnFrame(inputEvents)
 		return
 	end
 
-	if self.abortSave and not launch.devMode then
+	if self.abortSave and not (launch.devMode and not launch.assistantPackage) then
 		self:CloseBuild()
 	end
 
