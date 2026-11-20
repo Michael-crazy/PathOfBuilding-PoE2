@@ -353,10 +353,23 @@ local function breakdownLine(line)
     if type(line) ~= "string" then
         return line
     end
+    -- P10b: whole-line text (templates, notes) from the fallback table first.
+    local whole = p10.draw(line)
+    if whole ~= line then
+        return whole
+    end
     line = line:gsub("%^8%(([^()]*)%)", function(note)
         local text = p10.notes[note]
         if text then
             return "^8(" .. text .. ")"
+        end
+        text = p10.fallback(note)
+        if text ~= note then
+            return "^8(" .. text .. ")"
+        end
+        text = p10.fallback("(" .. note .. ")")
+        if text ~= "(" .. note .. ")" then
+            return "^8" .. text
         end
     end)
     local lead, name, rest = line:match("^([%s%+%-=x]*)(%a[^:]-): (.*)$")
