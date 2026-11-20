@@ -1,4 +1,4 @@
-local uiText = LoadModule("Modules/AssistantUiText")
+local uiText -- P10: loaded on first use (the P07 paste check runs this file without PoB)
 -- Path of Building
 --
 -- Class: Edit Control
@@ -46,6 +46,7 @@ function EditClass:EditControl(anchor, rect, init, prompt, filter, limit, change
 	self:UndoHandler()
 	self:TooltipHost()
 	self:SetText(init or "")
+	uiText = uiText or LoadModule("Modules/AssistantUiText")
 	self.prompt = uiText.draw(prompt)
 	self.filter = filter or (main.unicode and "%c" or "^%w%p ")
 	self.filterPattern = "["..self.filter.."]"
