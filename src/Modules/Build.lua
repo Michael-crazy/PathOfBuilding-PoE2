@@ -1,3 +1,4 @@
+local terms = LoadModule("Modules/AssistantTerms")
 local calcLabel = LoadModule("Modules/AssistantCalcLabels")
 local function uiLabel(english, simplifiedChinese)
     if os.getenv("POE2_ASSISTANT_LOCALE") == "zh-CN" then
@@ -2077,7 +2078,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
 	controls.mainSocketGroup.selIndex = mainGroup
 	wipeTable(controls.mainSocketGroup.list)
 	for i, socketGroup in pairs(self.skillsTab.socketGroupList) do
-		controls.mainSocketGroup.list[i] = { val = i, label = socketGroup.displayLabel }
+		controls.mainSocketGroup.list[i] = { val = i, label = terms.skillLabel(socketGroup.displayLabel) }
 	end
 	controls.mainSocketGroup:CheckDroppedWidth(true)
 	if controls.warnings then controls.warnings.shown = #controls.warnings.lines > 0 end
@@ -2100,7 +2101,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
 			local explodeSource = activeSkill.activeEffect.srcInstance.explodeSource
 			local explodeSourceName = explodeSource and (explodeSource.name or explodeSource.dn)
 			local colourCoded = explodeSourceName and ("From "..colorCodes[explodeSource.rarity or "NORMAL"]..explodeSourceName)
-			t_insert(controls.mainSkill.list, { val = i, label = colourCoded or self.calcsTab.calcs.getActiveSkillDisplayName(activeSkill) })
+			t_insert(controls.mainSkill.list, { val = i, label = colourCoded or terms.skillLabel(self.calcsTab.calcs.getActiveSkillDisplayName(activeSkill)) })
 		end
 		controls.mainSkill.enabled = #displaySkillList > 1
 		controls.mainSkill.selIndex = mainActiveSkill

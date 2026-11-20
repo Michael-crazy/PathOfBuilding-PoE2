@@ -1,3 +1,4 @@
+local terms = LoadModule("Modules/AssistantTerms")
 local function uiLabel(english, simplifiedChinese)
     if os.getenv("POE2_ASSISTANT_LOCALE") == "zh-CN" then
         return simplifiedChinese
@@ -3746,8 +3747,10 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 	end
 	-- Item name
 	if item.title then
-		tooltip:AddLine(fontSizeTitle, rarityCode..item.title, "FONTIN SC")
-		tooltip:AddLine(fontSizeTitle, rarityCode..item.baseName:gsub(" %(.+%)",""), "FONTIN SC")
+		tooltip:AddLine(fontSizeTitle, rarityCode..terms.itemTitle(item), "FONTIN SC")
+		tooltip:AddLine(fontSizeTitle, rarityCode..terms.baseName(item.baseName):gsub(" %(.+%)",""), "FONTIN SC")
+	elseif terms.enabled and item.namePrefix == "" and item.nameSuffix == "" then
+		tooltip:AddLine(fontSizeTitle, rarityCode..terms.baseName(item.baseName):gsub(" %(.+%)",""), "FONTIN SC")
 	else
 		tooltip:AddLine(fontSizeTitle, rarityCode..item.namePrefix..item.baseName:gsub(" %(.+%)","")..item.nameSuffix, "FONTIN SC")
 	end
@@ -4102,6 +4105,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 					else
 						formattedModLine = itemLib.formatModLine(modLine, dbMode)
 					end
+					formattedModLine = terms.modLine(formattedModLine, item)
 					for _ = 1, variantCount do
 						tooltip:AddLine(fontSizeBig, formattedModLine, "FONTIN SC", bg, modLine)
 					end
@@ -4111,8 +4115,8 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 						for _, node in ipairs(self.build.spec:ResolveGrantedPassiveNodes(modLine.modList[1].value)) do
 							local displayed = false
 							if node.sd then
-								for _, stat in ipairs(node.sd) do
-									tooltip:AddLine(fontSizeBig, "^x7F7F7F"..stat, "FONTIN SC")
+								for statIndex, stat in ipairs(node.sd) do
+									tooltip:AddLine(fontSizeBig, "^x7F7F7F"..terms.nodeLine(node, statIndex, stat), "FONTIN SC")
 									displayed = true
 								end
 							end

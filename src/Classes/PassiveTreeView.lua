@@ -1,3 +1,4 @@
+local terms = LoadModule("Modules/AssistantTerms")
 -- Path of Building
 --
 -- Class: Passive Tree View
@@ -1579,6 +1580,13 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
 	if #needMatches == 0 then
 		return true
 	end
+	if terms.enabled then
+		err, needMatches = PCall(search, terms.nodeSearchText(node), needMatches)
+		if err then return false end
+		if #needMatches == 0 then
+			return true
+		end
+	end
 
 	-- Check node description
 	if not node.sd then
@@ -1651,9 +1659,9 @@ function PassiveTreeViewClass:AddNodeName(tooltip, node, build)
 	if node.unlockConstraint and node.unlockConstraint.ascendancy then
 		tooltip.tooltipHeader = "ORACLE_" .. tooltip.tooltipHeader
 	end
-	local nodeName = node.dn
+	local nodeName = terms.nodeName(node)
 	if main.showFlavourText then
-		nodeName = "^xF8E6CA" .. node.dn
+		nodeName = "^xF8E6CA" .. nodeName
 	end
 	tooltip.center = true
 	tooltip:AddLine(24, launch.devModeAlt and (node.iname .. " ["..node.id.."]") or nodeName, "FONTIN")
@@ -1819,6 +1827,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 				-- line = line .. "  ^8(Effect increased by "..incSmallPassiveSkillEffect.."%)"
 			end
 
+			line = terms.nodeLine(node, i, line)
 			if line ~= " " and (node.mods[i].extra or not node.mods[i].list) then
 				local line = colorCodes.UNSUPPORTED..line
 				line = main.notSupportedModTooltips and (line .. main.notSupportedTooltipText) or line
