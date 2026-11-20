@@ -1,0 +1,2 @@
+# Marks a PoE2 assistant package: PoB hides the developer-mode banner and
+# dev autosave (src/Launch.lua). Delete this file to get upstream dev mode back.
