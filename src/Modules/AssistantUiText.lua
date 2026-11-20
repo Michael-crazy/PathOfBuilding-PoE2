@@ -926,6 +926,20 @@ M.common = {
     ["Category"] = "类别", ["Name"] = "名称", ["Points"] = "点数", ["Per Point"] = "每点", ["Type"] = "类型",
     ["Node Name"] = "节点名称", ["Building Tree..."] = "正在生成天赋树…",
     ["Value"] = "数值", ["Stat"] = "属性", ["Source"] = "来源", ["Source Name"] = "来源名称", ["Override: "] = "覆盖：",
+    -- Party tab
+    ["To import a build it must be exported with \"Export support\" enabled in the import/export tab"] = "要导入的 BD 必须在导入／导出页勾选“导出队伍增益”后导出",
+    ["Auras with the highest effect will take priority, your curses will take priority over a support's"] = "效果最高的光环优先；你的诅咒优先于队友的诅咒",
+    ["All of these effects can be found in the Calcs tab"] = "这些效果都可以在计算页查看",
+    ["Enter a build code/URL below:"] = "在下方输入 BD 分享码或链接：",
+    ["All"] = "全部", ["Party Member Stats"] = "队友属性", ["Aura"] = "光环", ["Curse"] = "诅咒",
+    ["Warcry Skills"] = "战吼技能", ["Link Skills"] = "链接技能", ["EnemyConditions"] = "敌人状态", ["EnemyMods"] = "敌人词缀",
+    ["Enemy Conditions"] = "敌人状态", ["Enemy Modifiers"] = "敌人词缀", ["Auras"] = "光环", ["Curses"] = "诅咒",
+    ["Append"] = "追加", ["Show Advanced Info"] = "显示高级信息", ["Disable Party Effects"] = "禁用队伍效果",
+    ["Enable Party Effects"] = "启用队伍效果", ["Rebuild All"] = "全部重建",
+    -- Compare tab, top bar
+    ["Click "] = "点击", [" above to import a build to compare against."] = "导入要对比的 BD。",
+    ["Compare with:"] = "对比对象：", ["Import..."] = "导入…", ["Re-import Current"] = "重新导入当前",
+    ["No comparison build loaded."] = "尚未载入对比 BD。", ["Level"] = "等级",
     -- Config sets
     ["^7Enter name for new config set:"] = "^7输入新配置方案名称：", ["New Config Set"] = "新配置方案",
     ["Create Config Set"] = "创建配置方案", ["^7Enter name for this config set:"] = "^7输入此配置方案名称：",
@@ -940,6 +954,7 @@ end
 M.uiPatterns = {
     { "^Socket #(%d+)$", "珠宝插槽 #%1" },
     { "^(%d+) Warnings?$", "%1 条警告" },
+    { "^Version: (.+)$", "版本：%1" },
     { "^Set (%d):$", "组 %1：" },
     { "^([%d,]+) Gold %^7required to unallocate this node$", "%1 金币^7：取消点亮此节点所需" },
     { "^([%d,]+) Gold %^7required to unallocate these nodes$", "%1 金币^7：取消点亮这些节点所需" },
@@ -981,6 +996,16 @@ function M.draw(text)
         return hit
     end
     local out = M.label(text)
+    if out == text and text:find("\n") then
+        -- Multi-line labels: each line on its own (indentation kept).
+        local lines = { }
+        for line in (text .. "\n"):gmatch("(.-)\n") do
+            local colour = line:match("^%^x%x%x%x%x%x%x") or line:match("^%^%d") or ""
+            local indent, body = line:sub(#colour + 1):match("^(%s*)(.*)$")
+            lines[#lines + 1] = colour .. indent .. M.label(body)
+        end
+        out = table.concat(lines, "\n")
+    end
     if out == text then
         configText = configText or LoadModule("Modules/AssistantConfigText")
         out = configText.label(text)

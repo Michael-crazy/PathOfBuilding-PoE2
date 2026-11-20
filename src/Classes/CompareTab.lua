@@ -1,3 +1,4 @@
+local uiText = LoadModule("Modules/AssistantUiText")
 -- Path of Building
 --
 -- Module: Compare Tab
@@ -1855,9 +1856,9 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 		SetViewport(contentVP.x, contentVP.y, contentVP.width, contentVP.height)
 		SetDrawColor(1, 1, 1)
 		DrawString(0, 40, "CENTER", 20, "VAR",
-			"^7No comparison build loaded.")
+			uiText.label("^7No comparison build loaded."))
 		DrawString(0, 70, "CENTER", 16, "VAR",
-			"^7Click " .. colorCodes.POSITIVE .. "Import..." .. "^7 above to import a build to compare against.")
+			uiText.label("^7Click ") .. colorCodes.POSITIVE .. uiText.label("Import...") .. uiText.label("^7 above to import a build to compare against."))
 		SetViewport()
 	else
 		-- Position items expanded mode checkbox and item set dropdowns (inside content area, top-left)
