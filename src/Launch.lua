@@ -82,6 +82,18 @@ function launch:OnInit()
 		end
 	end
 
+	-- PoE2 assistant hook (ops/hook_pob_assistant.py)
+	do
+		local assistant = GetRuntimePath() .. "/../../assistant/Exiled Exchange 2.exe"
+		local file = io.open(assistant, "rb")
+		if file then
+			file:close()
+			local ffi = require("ffi")
+			ffi.cdef("unsigned long GetCurrentProcessId(void);")
+			SpawnProcess(assistant, "--pob-pid=" .. tonumber(ffi.C.GetCurrentProcessId()))
+		end
+	end
+	-- end PoE2 assistant hook
 	if not self.devMode and not firstRunFile then
 		-- Run a background update check if developer mode is off
 		self:CheckForUpdate(true)
