@@ -1,3 +1,4 @@
+local uiText = LoadModule("Modules/AssistantUiText")
 -- Path of Building
 --
 -- Class: Edit Control
@@ -45,7 +46,7 @@ function EditClass:EditControl(anchor, rect, init, prompt, filter, limit, change
 	self:UndoHandler()
 	self:TooltipHost()
 	self:SetText(init or "")
-	self.prompt = prompt
+	self.prompt = uiText.draw(prompt)
 	self.filter = filter or (main.unicode and "%c" or "^%w%p ")
 	self.filterPattern = "["..self.filter.."]"
 	self.limit = limit

@@ -893,8 +893,53 @@ M.ui = {
     ["No changes from unallocating this node or the nodes leading to it."] = "取消点亮此节点及其前置节点不会改变属性。",
     ["No changes from allocating this node or the nodes leading to it."] = "点亮此节点及其前置节点不会改变属性。",
 }
+-- Words shared by many tabs and popups (buttons, popup titles, Party/Compare/Config tabs).
+M.common = {
+    ["Done"] = "完成", ["Cancel"] = "取消", ["Close"] = "关闭", ["Save"] = "保存", ["Copy"] = "复制",
+    ["Delete"] = "删除", ["Rename"] = "重命名", ["New"] = "新建", ["OK"] = "确定", ["Yes"] = "是", ["No"] = "否",
+    ["Import"] = "导入", ["Export"] = "导出", ["Paste"] = "粘贴", ["Clear"] = "清除", ["Remove"] = "移除",
+    ["Search"] = "搜索", ["Default"] = "默认", ["Any"] = "任意", ["None"] = "无",
+    ["Manage..."] = "管理…", ["Continue"] = "继续", ["Apply"] = "应用", ["Reset"] = "重置",
+    ["Options"] = "选项", ["About"] = "关于", ["Manual"] = "手动", ["PoB Community Fork"] = "PoB 社区分支",
+    -- Party tab
+    ["^7Clears all the party tab imported data"] = "^7清除队伍页导入的全部数据",
+    ["Re-import character from the game server:"] = "从游戏服务器重新导入角色：",
+    ["Re-import the currently selected character."] = "重新导入当前选中的角色。",
+    ["^7Refreshes passive tree, jewels, items, and skills."] = "^7刷新天赋树、珠宝、装备和技能。",
+    ["^7No character selected."] = "^7未选择角色。",
+    ["^7Go to Import/Export Build tab and select a character first."] = "^7请先在导入／导出 BD 页选择角色。",
+    -- Compare tab
+    ["Unbuffed"] = "无增益", ["Buffed"] = "有增益", ["In Combat"] = "战斗中", ["Effective DPS"] = "有效 DPS",
+    ["Show only differences"] = "只显示差异", ["Overlay comparison"] = "叠加对比", ["Expanded mode"] = "展开模式",
+    ["^7Item set:"] = "^7装备方案：", ["^7Tree set:"] = "^7天赋方案：", ["^7Config set:"] = "^7配置方案：",
+    ["Select a metric to calculate power report"] = "选择一项指标以计算强度报告",
+    ["Tree:"] = "天赋：", ["Items:"] = "装备：", ["Skill gems:"] = "技能宝石：", ["Support gems:"] = "辅助宝石：",
+    ["Config:"] = "配置：", ["Your Build"] = "你的 BD",
+    ["^7Paste a build code or URL to import as comparison:"] = "^7粘贴 BD 分享码或链接以导入为对比：",
+    ["Name (optional)"] = "名称（可选）", ["Import from Folder"] = "从文件夹导入",
+    ["Import Comparison Build"] = "导入对比 BD", ["^7No changes."] = "^7无变化。",
+    ["Aura/Buff Skills"] = "光环／增益技能", ["Combat Buffs"] = "战斗增益", ["Curses/Debuffs"] = "诅咒／减益",
+    ["Instant Buyout"] = "直购", ["Instant Buyout & In Person"] = "直购和面交", ["In Person (Online)"] = "面交（在线）",
+    ["Armour"] = "护甲", ["Evasion"] = "闪避", ["Energy Shield"] = "能量护盾", ["Runic Ward"] = "符文结界",
+    ["Open URL"] = "打开链接", ["The URL is also copied to the clipboard."] = "链接也已复制到剪贴板。",
+    ["Buy Similar"] = "购买相似", ["<No skills added yet>"] = "<尚未添加技能>",
+    ["Category"] = "类别", ["Name"] = "名称", ["Points"] = "点数", ["Per Point"] = "每点", ["Type"] = "类型",
+    ["Node Name"] = "节点名称", ["Building Tree..."] = "正在生成天赋树…",
+    ["Value"] = "数值", ["Stat"] = "属性", ["Source"] = "来源", ["Source Name"] = "来源名称", ["Override: "] = "覆盖：",
+    -- Config sets
+    ["^7Enter name for new config set:"] = "^7输入新配置方案名称：", ["New Config Set"] = "新配置方案",
+    ["Create Config Set"] = "创建配置方案", ["^7Enter name for this config set:"] = "^7输入此配置方案名称：",
+    ["Copy Config Set"] = "复制配置方案",
+}
+for english, text in pairs(M.common) do
+    if M.ui[english] == nil then
+        M.ui[english] = text
+    end
+end
+
 M.uiPatterns = {
     { "^Socket #(%d+)$", "珠宝插槽 #%1" },
+    { "^(%d+) Warnings?$", "%1 条警告" },
     { "^Set (%d):$", "组 %1：" },
     { "^([%d,]+) Gold %^7required to unallocate this node$", "%1 金币^7：取消点亮此节点所需" },
     { "^([%d,]+) Gold %^7required to unallocate these nodes$", "%1 金币^7：取消点亮这些节点所需" },
@@ -921,6 +966,38 @@ function M.label(text)
         end
     end
     return text
+end
+
+-- Draw-time lookup for the shared controls (buttons, labels, check boxes, sections, drop-downs,
+-- popup titles): the label table, then the Config tab table. Exact matches only; cached.
+local cache, cached = { }, 0
+local configText
+function M.draw(text)
+    if not chinese or type(text) ~= "string" or text == "" then
+        return text
+    end
+    local hit = cache[text]
+    if hit then
+        return hit
+    end
+    local out = M.label(text)
+    if out == text then
+        configText = configText or LoadModule("Modules/AssistantConfigText")
+        out = configText.label(text)
+    end
+    if out == text then
+        local colour = text:match("^%^x%x%x%x%x%x%x") or text:match("^%^%d") or ""
+        out = colour .. configText.label(text:sub(#colour + 1))
+        if out == colour .. text:sub(#colour + 1) then
+            out = text
+        end
+    end
+    if cached > 5000 then
+        cache, cached = { }, 0
+    end
+    cache[text] = out
+    cached = cached + 1
+    return out
 end
 
 return M
