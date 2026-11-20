@@ -346,6 +346,34 @@ function sanitiseText(text)
 		or text
 end
 
+-- PoE2 assistant (U06): keep CJK text (a rare item's in-game Chinese name)
+-- through the upstream clean-up above, which turns every other byte of
+-- non-ASCII text into "?" or a lookalike. Each 3-byte UTF-8 sequence in
+-- U+2E80-U+9FFF, U+AC00-U+D7AF, U+F900-U+FAFF or U+FF00-U+FFEF is set aside
+-- as \1<n>\2 first and put back afterwards.
+local upstreamSanitiseText = sanitiseText
+local function isCjk(sequence)
+	local a, b, c = sequence:byte(1, 3)
+	local code = (a - 0xE0) * 4096 + (b - 0x80) * 64 + (c - 0x80)
+	return (code >= 0x2E80 and code <= 0x9FFF) or (code >= 0xAC00 and code <= 0xD7AF)
+		or (code >= 0xF900 and code <= 0xFAFF) or (code >= 0xFF00 and code <= 0xFFEF)
+end
+function sanitiseText(text)
+	if not text or not text:find("[\224-\239]") then
+		return upstreamSanitiseText(text)
+	end
+	local kept = { }
+	local protected = text:gsub("[\224-\239][\128-\191][\128-\191]", function(sequence)
+		if isCjk(sequence) then
+			kept[#kept + 1] = sequence
+			return "\1" .. #kept .. "\2"
+		end
+	end)
+	return (upstreamSanitiseText(protected):gsub("\1(%d+)\2", function(index)
+		return kept[tonumber(index)]
+	end))
+end
+
 -- Convert int to 4 bytes string
 function intToBytes(int)
 	return string.char(
