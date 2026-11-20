@@ -72,6 +72,13 @@ S.settings = {
 	{ id = "tencentDivinePerMirror", kind = "number", path = "widget:assistant-eval.tencentDivinePerMirror", default = 0,
 		label = uiLabel("Tencent: 1 Mirror = Divine:", "腾讯服汇率 1 魔镜 = 神圣石："),
 		tooltip = uiLabel("Divine Orbs per Mirror of Kalandra on the Tencent server. Empty = not set.", "腾讯服 1 个卡兰德的魔镜值多少神圣石。留空表示未填写。") },
+	-- M09a: the trade-site browser extension asks the assistant on this computer.
+	{ id = "webPreview", kind = "bool", path = "widget:assistant-eval.webPreview", default = true,
+		label = uiLabel("Trade site preview:", "网页市集预览："),
+		tooltip = uiLabel("Let the browser extension show the evaluation next to each result on the trade site. Only the extension is answered, on this computer.", "允许浏览器扩展在国际服网页市集的每条结果旁显示试算。只回应本机的助手扩展，不改 BD。") },
+	{ id = "webPreviewPort", kind = "number", path = "widget:assistant-eval.webPreviewPort", default = 37428,
+		label = uiLabel("Trade site preview port:", "网页预览端口："),
+		tooltip = uiLabel("Port on 127.0.0.1 the extension connects to (1024-65535). Change it in the extension's options too.", "扩展连接的本机端口（1024–65535），改了要在扩展的选项里改成同一个。") },
 	{ id = "followGame", kind = "bool", path = "followGame", default = true,
 		label = uiLabel("Server and language follow the game:", "服务器和语言跟随游戏："),
 		tooltip = uiLabel("Detect the server and client language from the running game. Turn off to choose them below.", "按正在运行的游戏自动识别服务器和客户端语言。关闭后用下面两项手动选择。") },
