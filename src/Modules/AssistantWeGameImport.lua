@@ -8,7 +8,13 @@
 -- only fetches, runs the converter next to PoB, and hands the result to ImportTab.
 local dkjson = require "dkjson"
 
+-- One instance: the pending conversion must be seen by every caller (LoadModule runs the file again).
+local cached = rawget(_G, "assistantWeGameImport")
+if cached then
+	return cached
+end
 local M = { }
+rawset(_G, "assistantWeGameImport", M)
 
 local API = "https://www.wegame.com.cn/api/v1/wegame.pallas.poe2.Profile/"
 local FROM_SRC = "poe2_helper"
@@ -29,7 +35,7 @@ local function answerError(answer, method)
 		return method .. " 返回的不是有效数据"
 	end
 	if result.error_code ~= 0 then
-		return string.format("%s 失败：%s %s（分享可能已过期，请在 WeGame 游戏助手里重新生成分享链接）", method, tostring(result.error_code), tostring(result.error_message or ""))
+		return string.format("%s 失败：%s %s（分享可能已过期，请重新生成分享链接）", method, tostring(result.error_code), tostring(result.error_message or ""))
 	end
 end
 
@@ -118,6 +124,14 @@ function M.convert(bundle, callback)
 	file:close()
 	SpawnProcess(python, string.format('-B "%s" convert "%s" --out "%s"', script, input, output))
 	M.pending = { input = input, output = output, callback = callback, deadline = os.time() + 60 }
+	-- SimpleGraphic skips frames of a background window unless a coroutine is suspended
+	-- (Modules/Common.lua tracks them); hold one so poll() runs until the result is in.
+	M.pending.wake = coroutine.create(function()
+		while M.pending do
+			coroutine.yield()
+		end
+	end)
+	coroutine.resume(M.pending.wake)
 end
 
 -- Called every frame by ImportTab while a conversion runs.
@@ -131,6 +145,7 @@ function M.poll()
 		return
 	end
 	M.pending = nil
+	coroutine.resume(job.wake)
 	os.remove(job.input)
 	os.remove(job.output)
 	if result == nil then
