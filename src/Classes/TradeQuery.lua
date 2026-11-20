@@ -9,6 +9,16 @@ local dkjson = require "dkjson"
 local itemSlotHelper = LoadModule("Modules/ItemSlotHelper")
 local tradeHelpers = require("Classes.TradeHelpers")
 local tencentTrade = LoadModule("Modules/AssistantTencentTrade")
+local advisor = LoadModule("Modules/AssistantTradeAdvisor")
+
+-- M05 sort mode label -> advisor key, nil for the Trader's own modes
+local function advisorKey(mode)
+	for key, text in pairs(advisor.SORT_MODES) do
+		if text == mode then
+			return key
+		end
+	end
+end
 
 local get_time = os.time
 local t_insert = table.insert
@@ -456,6 +466,11 @@ on trade site to work on other leagues and realms)]] .. tencentTrade.TOOLTIP
 		self.sortModes.Price,
 		self.sortModes.Weight,
 	}
+	-- M05: DPS / effective life / value per Divine, as the overlay measures them
+	for _, key in ipairs(advisor.SORT_ORDER) do
+		self.sortModes[key] = advisor.SORT_MODES[key]
+		t_insert(self.itemSortSelectionList, advisor.SORT_MODES[key])
+	end
 	self.controls.itemSortSelection = new("DropDownControl"):DropDownControl({ "TOPRIGHT", self.controls.StatWeightMultipliersButton, "TOPLEFT" }, { -8, 0, 170, row_height }, self.itemSortSelectionList, function(index, value)
 		self.pbItemSortSelectionIndex = index
 		for row_idx, _ in pairs(self.resultTbl) do
@@ -679,6 +694,13 @@ Highest Weight - Displays the order retrieved from trade]]
 	end)
 
 	self.controls.pbNotice = new("LabelControl"):LabelControl({ "BOTTOMRIGHT", nil, "BOTTOMRIGHT" }, { -row_height - pane_margins_vertical - row_vertical_padding, -pane_margins_vertical, 300, row_height }, "")
+	-- M05: budget for the whole set; Find best's maximum price starts from what is left
+	self.controls.budget = new("EditControl"):EditControl({ "BOTTOMLEFT", nil, "BOTTOMLEFT" }, { pane_margins_horizontal + 150, -pane_margins_vertical, 70, row_height }, self.budget and tostring(self.budget) or "", nil, "%D", 6, function(buf)
+		self.budget = tonumber(buf)
+		self.controls.fullPrice.label = "^7Total Price: " .. self:GetTotalPriceString()
+	end)
+	self.controls.budget.tooltipText = advisor.BUDGET_TOOLTIP
+	self.controls.budgetLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.budget, "LEFT" }, { -4, 0, 0, 16 }, "^7" .. advisor.BUDGET_LABEL)
 
 	-- used in PopupDialog:Draw()
 	local function scrollBarFunc()
@@ -939,7 +961,7 @@ function TradeQueryClass:GetResultEvaluation(row_idx, result_index, calcFunc, ba
 		local output = self:ReduceOutput(fullNewOutput)
 		local weight = self.tradeQueryGenerator.WeightedRatioOutputs(baseOutput, output, self.statSortSelectionList)
 		local statDetails = self:ComputeStatDetails(baseOutput, fullNewOutput)
-		result.evaluation = {{ output = output, weight = weight, statDetails = statDetails }}
+		result.evaluation = {{ output = output, weight = weight, statDetails = statDetails, metrics = advisor.Metrics(baseOutput, fullNewOutput) }}
 	else
 		local slotName = jewelNodeId and "Jewel " .. tostring(jewelNodeId) or slotTbl.slotName
 		local item = new("Item"):Item(result.item_string)
@@ -948,7 +970,7 @@ function TradeQueryClass:GetResultEvaluation(row_idx, result_index, calcFunc, ba
 		local output = self:ReduceOutput(fullNewOutput)
 		local weight = self.tradeQueryGenerator.WeightedRatioOutputs(baseOutput, output, self.statSortSelectionList)
 		local statDetails = self:ComputeStatDetails(baseOutput, fullNewOutput)
-		result.evaluation = {{ output = output, weight = weight, statDetails = statDetails }}
+		result.evaluation = {{ output = output, weight = weight, statDetails = statDetails, metrics = advisor.Metrics(baseOutput, fullNewOutput) }}
 	end
 	return result.evaluation
 end
@@ -972,6 +994,10 @@ function TradeQueryClass:UpdateDropdownList(row_idx)
 			end
 			local scorePercent = eval and self:GetResultScorePercent(eval[1])
 			local scoreDetail = scorePercent and s_format("%s%+.1f%%", scorePercent >= 0 and colorCodes.POSITIVE or colorCodes.NEGATIVE, scorePercent)
+			local sortKey = advisorKey(self.itemSortSelectionList[self.pbItemSortSelectionIndex])
+			if sortKey and eval and eval[1].metrics then
+				scoreDetail = advisor.Describe(sortKey, eval[1].metrics, self:ConvertCurrencyToDivs(result.currency, result.amount))
+			end
 			t_insert(dropdownLabels, {
 				label = colorCodes[item.rarity] .. item.name .. price,
 				detail = scoreDetail,
@@ -1101,6 +1127,17 @@ function TradeQueryClass:SortFetchResults(row_idx, mode)
 			t_insert(newTbl, { outputAttr = price, index = result_index })
 		end
 		table.sort(newTbl, function(a,b) return a.outputAttr < b.outputAttr end)
+	elseif advisorKey(mode) then
+		for result_index, item in ipairs(self.resultTbl[row_idx]) do
+			local metrics = self:GetResultEvaluation(row_idx, result_index)[1].metrics
+			local divines = item.currency and item.amount and self:ConvertCurrencyToDivs(item.currency, item.amount)
+			local value = advisor.SortKey(advisorKey(mode), metrics, divines)
+			if value == nil then
+				return nil, "MissingConversionRates"
+			end
+			t_insert(newTbl, { outputAttr = value, index = result_index })
+		end
+		table.sort(newTbl, function(a,b) return a.outputAttr > b.outputAttr end)
 	else
 		return nil, "InvalidSort"
 	end
@@ -1345,6 +1382,11 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 			end
 			tooltip:AddSeparator(10)
 		end
+		if eval and eval[1] and eval[1].metrics then
+			for _, line in ipairs(advisor.TooltipLines(eval[1].metrics, self:ConvertCurrencyToDivs(result.currency, result.amount))) do
+				tooltip:AddLine(16, "^7" .. line)
+			end
+		end
 		tooltip:AddLine(16, string.format("^7Price: %s %s", result.amount, result.currency))
 	end
 	controls["importButton" .. row_idx] = new("ButtonControl"):ButtonControl({ "TOPLEFT", controls["resultDropdown" .. row_idx], "TOPRIGHT" }, { 8, 0, 100, row_height }, "Import Item", function()
@@ -1478,6 +1520,12 @@ function TradeQueryClass:GetTotalPriceString()
 		if divines and #currencies > 0 and not (#currencies == 1 and currencies[1] == "divine") then
 			text = text .. s_format(" (≈ %.1f divine)", divines)
 		end
+	end
+	local remaining = advisor.RemainingBudget(self.budget, self.totalPrice, nil, function(currency, amount)
+		return self:ConvertCurrencyToDivs(currency, amount)
+	end)
+	if remaining then
+		text = text .. s_format(advisor.REMAINING_FORMAT, remaining)
 	end
 	return text
 end

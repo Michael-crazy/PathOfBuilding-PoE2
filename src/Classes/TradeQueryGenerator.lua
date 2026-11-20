@@ -1136,6 +1136,8 @@ function TradeQueryGeneratorClass:FinishQuery()
 	main:ClosePopup()
 end
 
+local advisor = LoadModule("Modules/AssistantTradeAdvisor")
+
 function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callback)
 	self.requesterCallback = callback
 	self.requesterContext = context
@@ -1164,6 +1166,13 @@ function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callb
 	controls.includeMirrored = new("CheckBoxControl"):CheckBoxControl({ "TOPRIGHT", lastItemAnchor, "BOTTOMRIGHT" }, { 0, 5, 18 }, "Mirrored Items:", function(state) end)
 	controls.includeMirrored.state = (self.lastIncludeMirrored == nil or self.lastIncludeMirrored == true)
 	updateLastAnchor(controls.includeMirrored)
+
+	-- M05: required filters for the build's resistance and attribute gaps
+	if slot and not isJewelSlot and not context.slotTbl.unique then
+		controls.fillGaps = new("CheckBoxControl"):CheckBoxControl({ "TOPRIGHT", lastItemAnchor, "BOTTOMRIGHT" }, { 0, 5, 18 }, advisor.FILL_GAPS_LABEL, function(state) end, advisor.FILL_GAPS_TOOLTIP)
+		controls.fillGaps.state = self.lastFillGaps ~= false
+		updateLastAnchor(controls.fillGaps)
+	end
 
 	-- there are also some exceptions like the darkness enthroned belt, but runes on these are not yet working pob
 	local isAugmentableSlot = slot and (slot.slotName:find("Weapon 1") or slot.slotName:find("Weapon 2") or slot.slotName:find("Helmet") or slot.slotName:find("Body Armour") or slot.slotName:find("Gloves") or slot.slotName:find("Boots"))
@@ -1249,6 +1258,18 @@ Remove: anoints are completely ignored, and removed from items.]]
 	controls.maxPriceType = new("DropDownControl"):DropDownControl({ "LEFT", controls.maxPrice, "RIGHT" }, { 5, 0, 150, 18 }, currencyDropdownNames, nil, "The trade site will filter out listings with other currencies,\nif anything other than \"Exalted Orb Equivalent\" is chosen and a maximum is specified.")
 	controls.maxPriceType.selIndex = self.lastMaxPriceTypeIndex or 1
 	controls.maxPriceLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.maxPrice, "LEFT" }, { -5, 0, 0, 16 }, "^7Max Price:")
+	-- M05: start from what is left of the Trader's budget, in Divine Orbs
+	local remaining = advisor.RemainingBudget(self.queryTab.budget, self.queryTab.totalPrice, context.row_idx, function(currency, amount)
+		return self.queryTab:ConvertCurrencyToDivs(currency, amount)
+	end)
+	if remaining then
+		controls.maxPrice.buf = tostring(math.max(math.floor(remaining), 0))
+		for index, currency in ipairs(currencyTable) do
+			if currency.id == "divine" then
+				controls.maxPriceType.selIndex = index
+			end
+		end
+	end
 	updateLastAnchor(controls.maxPrice)
 
 	controls.maxLevel = new("EditControl"):EditControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, nil, nil, "%D")
@@ -1345,6 +1366,16 @@ Remove: anoints are completely ignored, and removed from items.]]
 		end
 		if #notMods > 0 then
 			options.blockedMods = copyTable(notMods)
+		end
+		if controls.fillGaps then
+			self.lastFillGaps = controls.fillGaps.state
+			self.lastGapFilters = nil
+			if controls.fillGaps.state then
+				self.lastGapFilters = advisor.GapFilters(self.itemsTab.build.calcsTab:GetMiscCalculator(), slot.slotName)
+				if #self.lastGapFilters > 0 then
+					options.requiredMods = advisor.MergeRequired(options.requiredMods, self.lastGapFilters)
+				end
+			end
 		end
 		options.statWeights = statWeights
 
