@@ -1,3 +1,4 @@
+local uiText = LoadModule("Modules/AssistantUiText")
 -- Path of Building
 --
 -- Class: Tooltip
@@ -174,12 +175,16 @@ function TooltipClass:AddLine(size, text, font, background, modLine)
 			fontToUse = "VAR"
 		end
 		local activeColour
+		if type(text) == "string" and not s_find(text, "Equipping") and not s_find(text, "Removing") then
+			text = uiText.draw(text)
+		end
 		for line in s_gmatch(text .. "\n", "([^\n]*)\n") do
 			if line:match("^.*(Equipping)") == "Equipping" or line:match("^.*(Removing)") == "Removing" then
 				t_insert(self.blocks, { height = size + 2})
 			else
 				self.blocks[#self.blocks].height = self.blocks[#self.blocks].height + size + 2
 			end
+			line = uiText.draw(line)
 			if self.maxWidth then
 				for _, wrappedLine in ipairs(main:WrapString(line, size, self.maxWidth - H_PAD)) do
 					if activeColour then wrappedLine = activeColour .. wrappedLine end
