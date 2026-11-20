@@ -120,7 +120,7 @@ function main:Init()
 
 	if not SetDPIScaleOverridePercent then SetDPIScaleOverridePercent = function(scale) end end
 
-	if launch.devMode and IsKeyDown("CTRL") or os.getenv("REGENERATE_MOD_CACHE") == "1" then
+	if launch.devMode and not launch.assistantPackage and IsKeyDown("CTRL") or os.getenv("REGENERATE_MOD_CACHE") == "1" then
 		-- If modLib.parseMod doesn't find a cache entry it generates it.
 		-- Not loading pre-generated cache causes it to be rebuilt
 		self.saveNewModCache = true
@@ -1433,7 +1433,7 @@ function main:OpenAboutPopup(helpSectionIndex)
 					t_insert(helpList, { height = titleSize, "^7"..title.." ("..#helpSections..")" })
 				else
 					local dev = line:match("^DEV%[(.+)%]$")
-					if not ( dev and not launch.devMode ) then
+					if not ( dev and not (launch.devMode and not launch.assistantPackage) ) then
 						line = (dev or line)
 						local outdent, indent = line:match("(.*)\t+(.*)")
 						if outdent then

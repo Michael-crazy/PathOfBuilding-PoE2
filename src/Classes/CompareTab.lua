@@ -3170,7 +3170,7 @@ function CompareTabClass:RunComparePowerReport(compareEntry)
 	-- Resume coroutine
 	if self.comparePowerCoroutine then
 		local res, errMsg = coroutine.resume(self.comparePowerCoroutine)
-		if launch and launch.devMode and not res then
+		if launch and launch.devMode and not launch.assistantPackage and not res then
 			error(errMsg)
 		end
 		if coroutine.status(self.comparePowerCoroutine) == "dead" then
