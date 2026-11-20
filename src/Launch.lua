@@ -136,7 +136,7 @@ function launch:OnFrame()
 			end
 		end
 	end
-	self.devModeAlt = self.devMode and IsKeyDown("ALT")
+	self.devModeAlt = self.devMode and not self.assistantPackage and IsKeyDown("ALT")
 	SetDrawLayer(1000)
 	SetViewport()
 	if self.promptMsg then
@@ -158,13 +158,13 @@ function launch:OnFrame()
 end
 
 function launch:OnKeyDown(key, doubleClick)
-	if key == "F5" and self.devMode then
+	if key == "F5" and self.devMode and not self.assistantPackage then
 		self.doRestart = "Restarting..."
-	elseif key == "F6" and self.devMode then
+	elseif key == "F6" and self.devMode and not self.assistantPackage then
 		local before = collectgarbage("count")
 		collectgarbage("collect")
 		ConPrintf("%dkB => %dkB", before, collectgarbage("count"))
-	elseif key == "PAUSE" and self.devMode and profiler then
+	elseif key == "PAUSE" and self.devMode and not self.assistantPackage and profiler then
 		if profiling then
 			profiler.stop()
 			profiler.report("profiler.log")

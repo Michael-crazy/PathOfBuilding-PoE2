@@ -151,7 +151,7 @@ function PartyTabClass:PartyTab(build)
 		if not xmlText then
 			return
 		end
-		if launch.devMode and IsKeyDown("SHIFT") then
+		if launch.devMode and not launch.assistantPackage and IsKeyDown("SHIFT") then
 			Copy(xmlText)
 		end
 		self.importCodeValid = true

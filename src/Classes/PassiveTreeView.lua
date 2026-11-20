@@ -1629,7 +1629,7 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
 	end
 
 	-- Check node id for devs
-	if launch.devMode then
+	if launch.devMode and not launch.assistantPackage then
 		err, needMatches = PCall(search, tostring(node.id), needMatches)
 		if err then return false end
 		if #needMatches == 0 then

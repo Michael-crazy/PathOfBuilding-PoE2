@@ -246,7 +246,7 @@ function ImportTabClass:ImportTab(build)
 		end
 
 		-- If we are in dev mode and the string is a json
-		if launch.devMode and urlText:match("^%{.*%}$") ~= nil then
+		if launch.devMode and not launch.assistantPackage and urlText:match("^%{.*%}$") ~= nil then
 			local jsonData, _, errDecode = dkjson.decode(urlText)
 			if errDecode then
 				self.importCodeDetail = colorCodes.NEGATIVE.."Invalid JSON format (decode error)"
@@ -271,7 +271,7 @@ function ImportTabClass:ImportTab(build)
 		if not xmlText then
 			return
 		end
-		if launch.devMode and IsKeyDown("SHIFT") then
+		if launch.devMode and not launch.assistantPackage and IsKeyDown("SHIFT") then
 			Copy(xmlText)
 		end
 		self.importCodeValid = true

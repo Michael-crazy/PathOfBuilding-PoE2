@@ -511,7 +511,7 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 	end
 	if enabled and self.dpsBuilder then
 		local res, errMsg = coroutine.resume(self.dpsBuilder, self)
-		if launch.devMode and not res then
+		if launch.devMode and not launch.assistantPackage and not res then
 			error(errMsg)
 		end
 		if coroutine.status(self.dpsBuilder) == "dead" then

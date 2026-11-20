@@ -550,7 +550,7 @@ function CalcsTabClass:BuildPower()
 	end
 	if self.powerBuilder then
 		local res, errMsg = coroutine.resume(self.powerBuilder, self)
-		if launch.devMode and not res then
+		if launch.devMode and not launch.assistantPackage and not res then
 			error(errMsg)
 		end
 		if coroutine.status(self.powerBuilder) == "dead" then

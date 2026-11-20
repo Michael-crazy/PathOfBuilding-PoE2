@@ -258,7 +258,7 @@ function NotableDBClass:Draw(viewPort)
 	end
 	if self.listBuilder then
 		local res, errMsg = coroutine.resume(self.listBuilder, self)
-		if launch.devMode and not res then
+		if launch.devMode and not launch.assistantPackage and not res then
 			error(errMsg)
 		end
 		if coroutine.status(self.listBuilder) == "dead" then

@@ -748,7 +748,7 @@ function TradeQueryGeneratorClass:OnFrame()
 	end
 
 	local res, errMsg = coroutine.resume(self.calcContext.co, self)
-	if launch.devMode and not res then
+	if launch.devMode and not launch.assistantPackage and not res then
 		error(errMsg)
 	end
 	if coroutine.status(self.calcContext.co) == "dead" then
