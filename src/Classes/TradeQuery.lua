@@ -8,6 +8,7 @@
 local dkjson = require "dkjson"
 local itemSlotHelper = LoadModule("Modules/ItemSlotHelper")
 local tradeHelpers = require("Classes.TradeHelpers")
+local tencentTrade = LoadModule("Modules/AssistantTencentTrade")
 
 local get_time = os.time
 local t_insert = table.insert
@@ -55,7 +56,12 @@ function TradeQueryClass:TradeQuery(itemsTab)
 	-- realm id-text table to pair realm name with API parameter
 	self.realmIds = {
 		["PoE 2"]   = "poe2",
+		[tencentTrade.REALM_LABEL] = tencentTrade.REALM,
 	}
+	-- the realm list is sorted, so the Tencent realm is second; open with it on that server
+	if tencentTrade.Preferred() then
+		self.pbRealmIndex = 2
+	end
 	--- @type integer?
 	self.backoffFinish = nil
 	-- last query for each row
@@ -127,6 +133,11 @@ function TradeQueryClass:PullCXData()
 		return
 	end
 	local now = get_time()
+	if tencentTrade.IsTencent(realm) then
+		-- no exchange on the Tencent site: the rates typed into the assistant options
+		self.pbCurrencyConversion[realm] = tencentTrade.Conversion(now)
+		return
+	end
 	-- Limit Currency Conversion request to 1 per hour
 	if self.pbCurrencyConversion[realm] and ((now - self.pbCurrencyConversion[realm].timestamp) < 61 * 60) then
 		return
@@ -302,6 +313,9 @@ function TradeQueryClass:PriceItem()
 	end
 
 	self.loginStatus = function()
+		if tencentTrade.IsTencent(self.pbRealm) then
+			return "登录国服市集"
+		end
 		if main.api.authToken then
 			self.clickTime = nil
 			return "Authenticated"
@@ -328,8 +342,12 @@ function TradeQueryClass:PriceItem()
 		end)
 	end
 	self.controls.poesessidButton = new("ButtonControl"):ButtonControl({ "TOPLEFT", self.controls.setSelect, "TOPLEFT" }, { 0, row_height + row_vertical_padding, 188, row_height }, self.loginStatus, function()
+		if tencentTrade.IsTencent(self.pbRealm) then
+			tencentTrade.OpenLogin(function(message)
+				self:SetNotice(self.controls.pbNotice, message)
+			end)
 		-- LOGIN
-		if not main.api.authToken then
+		elseif not main.api.authToken then
 			main.api:FetchAuthToken(function()
 				if main.api.authToken then
 					self.loginStatus = "Authenticated"
@@ -369,7 +387,7 @@ You can click this button to authorize PoB by logging in.
 - You cannot search and compare items in Path of Building.
 - You can generate weighted search URLs but have to visit the trade site and manually import items.
 - You can only generate weighted searches for public leagues. (Generated searches can be modified
-on trade site to work on other leagues and realms)]]
+on trade site to work on other leagues and realms)]] .. tencentTrade.TOOLTIP
 
 	-- Buyout selection
 	self.tradeTypes = {
@@ -461,6 +479,7 @@ Highest Weight - Displays the order retrieved from trade]]
 		self.pbRealmIndex = index
 		if self.pbRealm ~= self.realmIds[value] then
 			self.pbRealm = self.realmIds[value]
+			self.hostName = tencentTrade.IsTencent(self.pbRealm) and tencentTrade.WEB or "https://www.pathofexile.com/"
 			self:PullCXData()
 		end
 		local function setLeagueDropList()
@@ -484,8 +503,10 @@ Highest Weight - Displays the order retrieved from trade]]
 						t_insert(sorted_leagues, league)
 					end
 				end
-				t_insert(sorted_leagues, "Standard")
-				t_insert(sorted_leagues, "Hardcore")
+				if not tencentTrade.IsTencent(self.pbRealm) then
+					t_insert(sorted_leagues, "Standard")
+					t_insert(sorted_leagues, "Hardcore")
+				end
 				self.allLeagues[self.pbRealm] = sorted_leagues
 				setLeagueDropList()
 			end)
@@ -973,7 +994,7 @@ function TradeQueryClass:UpdateControlsWithItems(row_idx)
 	local sortMode = self.itemSortSelectionList[self.pbItemSortSelectionIndex]
 	local sortedItems, errMsg = self:SortFetchResults(row_idx, sortMode)
 	if errMsg == "MissingConversionRates" then
-		self:SetNotice(self.controls.pbNotice, "^4Currency rates unavailable. Falling back to Stat Value sort.")
+		self:SetNotice(self.controls.pbNotice, tencentTrade.IsTencent(self.pbRealm) and tencentTrade.MISSING_RATES or "^4Currency rates unavailable. Falling back to Stat Value sort.")
 		sortedItems, errMsg = self:SortFetchResults(row_idx, self.sortModes.StatValue)
 	elseif errMsg then
 		self:SetNotice(self.controls.pbNotice, "Error: " .. errMsg)
@@ -1125,7 +1146,7 @@ function TradeQueryClass:PriceItemRowDisplay(row_idx, top_pane_alignment_ref, ro
 			else
 				self:SetNotice(context.controls.pbNotice, "")
 			end
-			if main.api.authToken == nil then
+			if not self:CanSearch() then
 				local url = self.tradeQueryRequests:buildUrl(self.hostName .. "trade2/search", self.pbRealm, self.pbLeague)
 				url = url .. "/" .. tradeHelpers.B64GzipEncode(dkjson.encode(query))
 				controls["uri"..context.row_idx]:SetText(url, true)
@@ -1264,7 +1285,7 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 			end)
 		end)
 	controls["priceButton"..row_idx].enabled = function()
-		local isAuthorized = main.api.authToken ~= nil
+		local isAuthorized = self:CanSearch()
 		local validURL = controls["uri"..row_idx].validURL
 		local isSearching = controls["priceButton"..row_idx].label == "Searching..."
 		local selectedJewelSlot = slotTbl.selectedJewelNodeId and self.itemsTab.sockets[slotTbl.selectedJewelNodeId]
@@ -1273,7 +1294,7 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 	end
 	controls["priceButton"..row_idx].tooltipFunc = function(tooltip)
 		tooltip:Clear()
-		if not main.api.authToken then
+		if not self:CanSearch() then
 			tooltip:AddLine(16, "You must log in to use the search feature")
 		elseif not controls["uri"..row_idx].validURL then
 			tooltip:AddLine(16, "Enter a valid trade URL")
@@ -1396,6 +1417,9 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 				local exactQueryStr = dkjson.encode(exactQuery.query)
 
 				local encodedUrl = s_format("https://www.pathofexile.com/trade2/search/%s/%s", self.pbLeague, tradeHelpers.B64GzipEncode(exactQueryStr))
+				if tencentTrade.IsTencent(self.pbRealm) then
+					encodedUrl = self.tradeQueryRequests:buildUrl(self.hostName .. "trade2/search", self.pbRealm, self.pbLeague, tradeHelpers.B64GzipEncode(exactQueryStr))
+				end
 
 				Copy(encodedUrl)
 				OpenURL(encodedUrl)
@@ -1447,8 +1471,20 @@ function TradeQueryClass:GetTotalPriceString()
 	end
 	if text ~= "" then
 		text = text:sub(1, -3)
+		-- M04: the sum in Divine Orbs when every currency has a rate
+		local divines = tencentTrade.TotalDivines(prices, function(currency, amount)
+			return self:ConvertCurrencyToDivs(currency, amount)
+		end)
+		if divines and #currencies > 0 and not (#currencies == 1 and currencies[1] == "divine") then
+			text = text .. s_format(" (≈ %.1f divine)", divines)
+		end
 	end
 	return text
+end
+
+-- Searches run inside PoB: with OAuth on the international site, through the assistant on Tencent (M04)
+function TradeQueryClass:CanSearch()
+	return tencentTrade.IsTencent(self.pbRealm) or main.api.authToken ~= nil
 end
 
 -- Method to update realms and leagues
@@ -1458,6 +1494,7 @@ function TradeQueryClass:UpdateRealms()
 		for realm, _ in pairs(self.realmIds) do
 			t_insert(self.realmDropList, realm)
 		end
+		t_sort(self.realmDropList)
 		self.controls.realm:SetList(self.realmDropList)
 		-- invalidate selIndex to trigger select function call in the SetSel
 		-- DropDownControl doesn't check if the inner list has changed so selecting the first item doesn't count as an update after list refresh
@@ -1466,12 +1503,13 @@ function TradeQueryClass:UpdateRealms()
 	end
 
 	-- use trade leagues api to get trade leagues including private leagues is valid.
+	self.allLeagues = {}
 	for _, realmId in pairs (self.realmIds) do
 		self.tradeQueryRequests:FetchLeagues(realmId, function(leagues, errMsg)
-			if errMsg then
+			-- the Tencent realm needs the assistant; say so only when that realm is used
+			if errMsg and not tencentTrade.IsTencent(realmId) then
 				self:SetNotice(self.controls.pbNotice, "Using Fallback Error while fetching league list: "..errMsg)
 			end
-			self.allLeagues = {}
 			for _, league in ipairs(leagues) do
 				if not self.allLeagues[realmId] then self.allLeagues[realmId] = {} end
 				t_insert(self.allLeagues[realmId], league)
