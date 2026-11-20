@@ -1,3 +1,4 @@
+local uiText = LoadModule("Modules/AssistantUiText")
 local terms = LoadModule("Modules/AssistantTerms")
 local calcLabel = LoadModule("Modules/AssistantCalcLabels")
 local assistantLive = LoadModule("Modules/AssistantLiveBuild")
@@ -1548,12 +1549,12 @@ function buildMode:UpdateClassDropdowns(treeVersion)
 		for i = 0, #class.classes do
 			local ascendClass = class.classes[i]
 			t_insert(ascendancies, {
-				label = ascendClass.name,
+				label = uiText.label(terms.ascendancyName(ascendClass.name)),
 				ascendClassId = i,
 			})
 		end
 		t_insert(self.controls.classDrop.list, {
-			label = class.name,
+			label = terms.className(class.name),
 			classId = classId,
 			ascendancies = ascendancies,
 		})
@@ -2124,7 +2125,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
 			if activeEffect then
 				wipeTable(controls.statSet.list)
 				for i, statSet in ipairs(activeEffect.grantedEffect.statSets) do
-					t_insert(controls.statSet.list, { val = i, label = statSet.label, grantedEffectId = activeEffect.grantedEffect.id })
+					t_insert(controls.statSet.list, { val = i, label = terms.skillNameLoose(statSet.label), grantedEffectId = activeEffect.grantedEffect.id })
 				end
 				controls.statSet.selIndex = activeEffect.srcInstance["statSet"..suffix] and activeEffect.srcInstance["statSet"..suffix][activeEffect.grantedEffect.id] or 1
 				controls.statSet.enabled = #controls.statSet.list > 1
@@ -2133,7 +2134,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
 					controls.mainSkillPart.shown = true
 					wipeTable(controls.mainSkillPart.list)
 					for i, part in ipairs(activeEffect.grantedEffect.parts) do
-						t_insert(controls.mainSkillPart.list, { val = i, label = part.name })
+						t_insert(controls.mainSkillPart.list, { val = i, label = terms.skillNameLoose(part.name) })
 					end
 					controls.mainSkillPart.selIndex = activeEffect.srcInstance["skillPart"..suffix] or 1
 					if activeEffect.grantedEffect.parts[controls.mainSkillPart.selIndex].stages then
@@ -2419,9 +2420,9 @@ function buildMode:AddDisplayStatList(statList, actor, actorName)
 								triggerStr = colorCodes.WARNING.." ("..skillData.trigger..")"..labelColor
 							end
 							local skillCount = skillData.count or 1
-							local lhsString = labelColor..skillData.name..triggerStr..":"
+							local lhsString = labelColor..terms.skillLabel(skillData.name)..triggerStr..":"
 							if skillCount ~= 1 then
-								lhsString = labelColor..s_format("%g", skillCount).."x "..skillData.name..triggerStr..":"
+								lhsString = labelColor..s_format("%g", skillCount).."x "..terms.skillLabel(skillData.name)..triggerStr..":"
 							end
 							t_insert(statBoxList, {
 								height = 16,

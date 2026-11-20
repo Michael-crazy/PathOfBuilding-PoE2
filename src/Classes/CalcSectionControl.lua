@@ -1,4 +1,5 @@
 local calcLabel = LoadModule("Modules/AssistantCalcLabels")
+local terms = LoadModule("Modules/AssistantTerms")
 -- Path of Building
 --
 -- Class: Calc Section Control
@@ -599,7 +600,7 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 
 								local textSize = rowData.textSize or 14
 								SetViewport(cellX + 3, isOverlay and lineY + 2 or cellY, cellW - 4, 18)
-								DrawString(1, 9 - textSize / 2, "LEFT", textSize, "VAR", "^7"..formatCalcStr(calcLabel(colData.format, true), actor, colData))
+								DrawString(1, 9 - textSize / 2, "LEFT", textSize, "VAR", "^7"..terms.calcCell(colData.format, formatCalcStr(calcLabel(colData.format, true), actor, colData)))
 								SetViewport()
 							end
 						end

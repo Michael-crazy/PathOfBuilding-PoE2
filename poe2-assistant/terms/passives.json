@@ -93,6 +93,40 @@
    "zh_hant": "女巫獵人"
   }
  },
+ "classes": {
+  "Druid": {
+   "zh_hans": "德鲁伊",
+   "zh_hant": "德魯伊"
+  },
+  "Huntress": {
+   "zh_hans": "女猎手",
+   "zh_hant": "女獵人"
+  },
+  "Mercenary": {
+   "zh_hans": "佣兵",
+   "zh_hant": "傭兵"
+  },
+  "Monk": {
+   "zh_hans": "行者",
+   "zh_hant": "僧侶"
+  },
+  "Ranger": {
+   "zh_hans": "游侠",
+   "zh_hant": "遊俠"
+  },
+  "Sorceress": {
+   "zh_hans": "魔巫",
+   "zh_hant": "女術者"
+  },
+  "Warrior": {
+   "zh_hans": "战士",
+   "zh_hant": "戰士"
+  },
+  "Witch": {
+   "zh_hans": "女巫",
+   "zh_hant": "女巫"
+  }
+ },
  "format": "poe2-pob-localization/1",
  "languages": [
   "zh_hans",
@@ -2402,8 +2436,16 @@
    "42895": {
     "en": "Stalk and Leap",
     "lines": [
-     null,
-     null
+     {
+      "key": "#% increased melee damage if you've dealt a projectile attack hit in the past eight seconds",
+      "zh_hans": "若你在过去 8 秒内造成过投射物攻击击中，近战伤害提高 #%",
+      "zh_hant": "如果你在過去8秒內以投射物攻擊擊中，增加#%近戰傷害"
+     },
+     {
+      "key": "#% increased projectile damage if you've dealt a melee hit in the past eight seconds",
+      "zh_hans": "若你在过去 8 秒内造成过近战击中，投射物伤害提高 #%",
+      "zh_hant": "如果你在過去8秒內以近戰擊中，增加#%則投射物傷害"
+     }
     ]
    },
    "48235": {
@@ -2765,7 +2807,11 @@
       "zh_hans": "伤害提高 #%",
       "zh_hant": "增加#%傷害"
      },
-     null,
+     {
+      "key": "gain #% of damage as extra damage of a random element",
+      "zh_hans": "获得等同 #% 伤害的 1 个随机元素伤害",
+      "zh_hant": "獲得#%傷害的額外隨機元素傷害"
+     },
      {
       "key": "# to strength and intelligence",
       "zh_hans": "# 力量和智慧",
@@ -4434,7 +4480,11 @@
    "en": "Passive Point",
    "kind": "ascendancy",
    "lines": [
-    null
+    {
+     "key": "grants # passive skill point",
+     "zh_hans": "赋予 # 天赋点数",
+     "zh_hant": "賦予 # 天賦點數"
+    }
    ],
    "zh_hans": "天赋点数",
    "zh_hant": "天賦點"
@@ -4708,8 +4758,20 @@
    "en": "Sniper",
    "kind": "notable",
    "lines": [
-    null,
-    null
+    {
+     "key": "arrows gain critical hit chance as they travel farther, up to",
+     "zh_hans": "箭矢的暴击几率随穿越的距离而提高，"
+    },
+    {
+     "key": "#% increased critical hit chance after # metres",
+     "order": {
+      "zh_hans": [
+       1,
+       0
+      ]
+     },
+     "zh_hans": "# 米后暴击几率最多提高 #%"
+    }
    ],
    "zh_hans": "狙击手",
    "zh_hant": "狙擊手"
@@ -5329,7 +5391,11 @@
    "en": "Endless Munitions",
    "kind": "ascendancy",
    "lines": [
-    null
+    {
+     "key": "skills fire an additional projectile",
+     "zh_hans": "技能会发射一枚额外投射物",
+     "zh_hant": "技能發射額外1個投射物"
+    }
    ],
    "zh_hans": "无限弹药",
    "zh_hant": "無限彈藥"
@@ -5514,7 +5580,11 @@
    "en": "Passive Points",
    "kind": "ascendancy",
    "lines": [
-    null
+    {
+     "key": "grants # passive skill point",
+     "zh_hans": "赋予 # 天赋点数",
+     "zh_hant": "賦予 # 天賦點數"
+    }
    ],
    "zh_hans": "天赋点数",
    "zh_hant": "天賦點"
@@ -6069,7 +6139,11 @@
      "zh_hans": "可以从魔巫的起点配置天赋技能",
      "zh_hant": "可以從女術者的起點配置天賦"
     },
-    null
+    {
+     "key": "grants # passive skill point",
+     "zh_hans": "赋予 # 天赋点数",
+     "zh_hant": "賦予 # 天賦點數"
+    }
    ],
    "zh_hans": "魔巫道途",
    "zh_hant": "女術者之道"
@@ -6117,8 +6191,16 @@
    "en": "Adaptable Assault",
    "kind": "notable",
    "lines": [
-    null,
-    null
+    {
+     "key": "# metres to melee strike range if you've dealt a projectile attack hit in the past eight seconds",
+     "zh_hans": "若过去八秒内使用投射物攻击击中，# 米近战打击范围",
+     "zh_hant": "若你過去8秒內造成一次投射物攻擊擊中，近戰打擊範圍#公尺"
+    },
+    {
+     "key": "projectiles have #% chance to fork if you've dealt a melee hit in the past eight seconds",
+     "zh_hans": "若你在过去 8 秒内造成过近战击中，投射物有 #% 的几率分叉",
+     "zh_hant": "如果你在過去8秒內以近戰擊中，則投射物有#%機率分裂"
+    }
    ],
    "zh_hans": "灵活突袭",
    "zh_hant": "可適應攻擊"
@@ -9316,7 +9398,17 @@
    "en": "Thrill of the Fight",
    "kind": "notable",
    "lines": [
-    null
+    {
+     "key": "consuming glory grants you #% increased attack damage per glory consumed for # seconds, up to #%",
+     "order": {
+      "zh_hans": [
+       1,
+       0,
+       2
+      ]
+     },
+     "zh_hans": "消耗荣耀时，每消耗一点荣耀，# 秒内使攻击伤害提高 #%，最高 #%"
+    }
    ],
    "zh_hans": "战斗的快感",
    "zh_hant": "刺激戰鬥"
@@ -9330,7 +9422,16 @@
      "zh_hans": "药剂的生命回复提高 #%",
      "zh_hant": "增加#%藥劑的生命恢復"
     },
-    null
+    {
+     "key": "life flasks applied to you grant guard for # seconds equal to #% of the life recovery per second they apply",
+     "order": {
+      "zh_hans": [
+       1,
+       0
+      ]
+     },
+     "zh_hans": "使用时获得防卫，相当于生命药剂预期生命回复的 #%，持续 # 秒"
+    }
    ],
    "zh_hans": "鲸吞豪饮",
    "zh_hant": "重度飲用者"
@@ -11086,8 +11187,14 @@
    "en": "Utility Ordnance",
    "kind": "notable",
    "lines": [
-    null,
-    null
+    {
+     "key": "#% increased cooldown recovery rate for grenade skills",
+     "zh_hant": "增加#%擲彈技能冷卻時間恢復率"
+    },
+    {
+     "key": "#% reduced grenade damage",
+     "zh_hant": "減少#%擲彈傷害"
+    }
    ],
    "zh_hans": "实用军械",
    "zh_hant": "實用軍械"
@@ -17248,7 +17355,11 @@
    "en": "Inevitable Rupture",
    "kind": "notable",
    "lines": [
-    null
+    {
+     "key": "#% chance for attack hits to apply ten incision",
+     "zh_hans": "攻击击中有 #% 的几率施加十层创口",
+     "zh_hant": "攻擊擊中時，有#%機率施加10層切割"
+    }
    ],
    "zh_hans": "注定的裂伤",
    "zh_hant": "無免殘破"
@@ -20112,7 +20223,10 @@
      "zh_hans": "攻击伤害提高 #%",
      "zh_hant": "增加#%攻擊傷害"
     },
-    null
+    {
+     "key": "skills deal #% increased damage per combo consumed, up to #%",
+     "zh_hans": "技能每消耗一个连击，伤害提高 #%，最多 #%"
+    }
    ],
    "zh_hans": "冲击脉轮",
    "zh_hant": "衝擊脈輪"
@@ -22825,7 +22939,11 @@
    "en": "The Mórrigan's Guidance",
    "kind": "ascendancy",
    "lines": [
-    null,
+    {
+     "key": "gain a vivid wisp when vivid stampede ends",
+     "zh_hans": "雄鹿践踏结束时，获得 1 个活性鬼灵",
+     "zh_hant": "靈現奔竄結束時獲得1靈現靈火"
+    },
     {
      "key": "stags deal #% more damage per leap",
      "zh_hans": "雄鹿每跃击一次，造成的伤害总增 #%",
@@ -24760,7 +24878,11 @@
      "zh_hans": "榴弹引爆时间提高 #%",
      "zh_hant": "增加#%擲彈引爆時間"
     },
-    null
+    {
+     "key": "grenade skills fire an additional projectile",
+     "zh_hans": "榴弹技能发射 1 个额外投射物",
+     "zh_hant": "擲彈技能發射額外1個投射物"
+    }
    ],
    "zh_hans": "集束炸弹",
    "zh_hant": "團簇炸彈"
@@ -24913,7 +25035,10 @@
      "zh_hans": "战吼速度提高 #%",
      "zh_hant": "增加#%戰吼速度"
     },
-    null,
+    {
+     "key": "warcries debilitate enemies",
+     "zh_hant": "戰吼會虛弱敵人"
+    },
     {
      "key": "warcry skills have #% increased area of effect",
      "zh_hans": "战吼技能的效果范围提高 #%",
@@ -26268,9 +26393,21 @@
      "zh_hans": "根据数量最多的镶嵌辅助宝石颜色，获得：",
      "zh_hant": "依據插槽中的輔助寶石最多顆的顏色，會獲得"
     },
-    null,
-    null,
-    null
+    {
+     "key": "red: hits against you have no critical damage bonus",
+     "zh_hans": "红色：对你的击中没有暴击伤害加成",
+     "zh_hant": "紅色：對你的擊中傷害無暴擊傷害加成"
+    },
+    {
+     "key": "blue: skills have #% less cost",
+     "zh_hans": "蓝色：技能消耗总降 #%",
+     "zh_hant": "藍色：技能有#%更少消耗"
+    },
+    {
+     "key": "green: #% less movement speed penalty from using skills while moving",
+     "zh_hans": "绿色：移动中使用技能的移动速度惩罚总降 #%",
+     "zh_hant": "綠色：移動時使用技能會有#%更少移動速度懲罰"
+    }
    ],
    "zh_hans": "嵌宝美玉",
    "zh_hant": "鑲嵌的寶石"
@@ -26660,7 +26797,11 @@
    "en": "Vocal Empowerment",
    "kind": "notable",
    "lines": [
-    null
+    {
+     "key": "warcries empower an additional attack",
+     "zh_hans": "战吼额外被强化 1 次攻击",
+     "zh_hant": "戰吼強化額外1次攻擊"
+    }
    ],
    "zh_hans": "言出力随",
    "zh_hant": "聲音賦予"
@@ -26713,7 +26854,11 @@
      "zh_hans": "攻击技能的元素伤害提高 #%",
      "zh_hant": "增加#%攻擊元素傷害"
     },
-    null
+    {
+     "key": "#% of physical damage from hits taken as damage of a random element",
+     "zh_hans": "受到击中物理伤害的 #% 转化为随机元素伤害",
+     "zh_hant": "承受的#%擊中物理傷害視為1種隨機元素傷害"
+    }
    ],
    "zh_hans": "催化反应",
    "zh_hant": "催化"
@@ -29030,7 +29175,11 @@
    "en": "Effervescent",
    "kind": "notable",
    "lines": [
-    null
+    {
+     "key": "#% increased cast speed for each different spell you've cast in the last eight seconds",
+     "zh_hans": "过去 8 秒内每施放一个不同的法术，施法速度提高 #%",
+     "zh_hant": "過去8秒內施放的每種法術使你增加#%施法速度"
+    }
    ],
    "zh_hans": "沸熔",
    "zh_hant": "奔放"
@@ -29039,7 +29188,11 @@
    "en": "Hunter's Talisman",
    "kind": "notable",
    "lines": [
-    null
+    {
+     "key": "# charm slot",
+     "zh_hans": "咒符栏 #",
+     "zh_hant": "#護符欄位"
+    }
    ],
    "zh_hans": "猎人的魔符",
    "zh_hant": "狩獵者巫符"
@@ -30834,7 +30987,10 @@
    "en": "Precise Volatility",
    "kind": "notable",
    "lines": [
-    null
+    {
+     "key": "volatile power also grants #% increased critical hit chance per volatility exploded",
+     "zh_hans": "无常之力每爆炸一层无常，也会使暴击率提高 #%"
+    }
    ],
    "zh_hans": "精确无常",
    "zh_hant": "精確易爆"
@@ -30991,8 +31147,14 @@
    "en": "Heartstopper",
    "kind": "keystone",
    "lines": [
-    null,
-    null
+    {
+     "key": "take #% less damage over time if you've started taking damage over time in the past second",
+     "zh_hans": "若过去一秒内开始受到持续伤害，受到的持续伤害总降 #%"
+    },
+    {
+     "key": "take #% more damage over time if you haven't started taking damage over time in the past second",
+     "zh_hans": "若过去一秒内未开始受到持续伤害，受到的持续伤害总增 #%"
+    }
    ],
    "zh_hans": "凝心者",
    "zh_hant": "心靈永止"
@@ -33710,7 +33872,11 @@
    "en": "Passive Points",
    "kind": "ascendancy",
    "lines": [
-    null
+    {
+     "key": "grants # passive skill point",
+     "zh_hans": "赋予 # 天赋点数",
+     "zh_hant": "賦予 # 天賦點數"
+    }
    ],
    "zh_hans": "天赋点数",
    "zh_hant": "天賦點數"
@@ -36974,7 +37140,11 @@
      "zh_hans": "#% 的伤害优先从魔力扣除",
      "zh_hant": "生命值所受的#%傷害由魔力扣除"
     },
-    null
+    {
+     "key": "#% increased effect of arcane surge on you per ten percent missing mana",
+     "zh_hans": "每缺少 10% 魔力，你受到的秘术增强效果提高 #%",
+     "zh_hant": "每損失10%魔力，增加#%你身上的秘能波動效果"
+    }
    ],
    "zh_hans": "意志的力量",
    "zh_hant": "意志之力"
@@ -37345,10 +37515,26 @@
      "zh_hans": "仅限符文的插槽：",
      "zh_hant": "額外符文限定插槽："
     },
-    null,
-    null,
-    null,
-    null
+    {
+     "key": "# helmet socket",
+     "zh_hans": "# 个头盔插槽",
+     "zh_hant": "#個頭盔插槽"
+    },
+    {
+     "key": "# body armour sockets",
+     "zh_hans": "# 个胸甲插槽",
+     "zh_hant": "#個身體護甲插槽"
+    },
+    {
+     "key": "# gloves socket",
+     "zh_hans": "# 个手套插槽",
+     "zh_hant": "#個手套插槽"
+    },
+    {
+     "key": "# boots socket",
+     "zh_hans": "# 个鞋子插槽",
+     "zh_hant": "#個鞋子插槽"
+    }
    ],
    "zh_hans": "符文经脉",
    "zh_hant": "符文子午線"
@@ -39293,7 +39479,10 @@
    "en": "Vivid Stampede",
    "kind": "ascendancy",
    "lines": [
-    null,
+    {
+     "key": "gain a vivid wisp for every # metres you move, up to a maximum of #",
+     "zh_hans": "每移动 # 米，获得一个活性鬼灵，上限为 # 个"
+    },
     {
      "key": "expend all vivid wisps to trigger vivid stampede when you attack",
      "zh_hans": "攻击时，消耗所有的活性鬼灵以触发雄鹿践踏",
@@ -39708,7 +39897,11 @@
    "en": "Martial Adept",
    "kind": "ascendancy",
    "lines": [
-    null,
+    {
+     "key": "when you gain combo, gain an additional combo",
+     "zh_hans": "获得连击时，获得 1 个额外连击",
+     "zh_hant": "當你獲得連擊時，額外獲得1段連擊"
+    },
     {
      "key": "# seconds to current energy shield recharge delay per combo expended when using skills",
      "zh_hans": "使用技能时，每消耗一次连击，当前能量护盾充能延迟 # 秒",
@@ -40404,7 +40597,11 @@
    "en": "Split Shot",
    "kind": "notable",
    "lines": [
-    null
+    {
+     "key": "projectiles have #% chance for an additional projectile when forking",
+     "zh_hans": "投射物分叉时，有 #% 的几率发射一个额外投射物",
+     "zh_hant": "投射物分裂時有#%機率發射1個額外投射物"
+    }
    ],
    "zh_hans": "分裂射击",
    "zh_hant": "分裂射擊"
@@ -40721,7 +40918,11 @@
    "en": "Commanding Rage",
    "kind": "notable",
    "lines": [
-    null,
+    {
+     "key": "every five rage also grants you #% increased minion attack speed",
+     "zh_hans": "每五点怒火还会使召唤生物的攻击速度提高 #%",
+     "zh_hant": "每5點盛怒同時增加#%召喚物攻擊速度"
+    },
     {
      "key": "every rage also grants you #% increased minion damage",
      "zh_hans": "每点怒火还会使召唤生物的伤害提高 #%",
@@ -40850,7 +41051,10 @@
      "zh_hans": "晕眩时在 # 秒内恢复 #% 的生命",
      "zh_hant": "被暈眩時在#秒內回復#%最大生命"
     },
-    null
+    {
+     "key": "# to stun threshold per dexterity",
+     "zh_hans": "每点敏捷使晕眩阈值 #"
+    }
    ],
    "zh_hans": "稳定脉轮",
    "zh_hant": "穩定脈輪"
@@ -42444,7 +42648,11 @@
      "zh_hans": "法术伤害降低 #%",
      "zh_hant": "減少#%法術傷害"
     },
-    null
+    {
+     "key": "#% increased cast speed for each different spell you've cast in the last eight seconds",
+     "zh_hans": "过去 8 秒内每施放一个不同的法术，施法速度提高 #%",
+     "zh_hant": "過去8秒內施放的每種法術使你增加#%施法速度"
+    }
    ],
    "zh_hans": "集联施法",
    "zh_hant": "連續施法"
@@ -44753,7 +44961,11 @@
    "en": "Melee Damage if Projectile Hit",
    "kind": "small",
    "lines": [
-    null
+    {
+     "key": "#% increased melee damage if you've dealt a projectile attack hit in the past eight seconds",
+     "zh_hans": "若你在过去 8 秒内造成过投射物攻击击中，近战伤害提高 #%",
+     "zh_hant": "如果你在過去8秒內以投射物攻擊擊中，增加#%近戰傷害"
+    }
    ],
    "zh_hans": "投射物击中时近战伤害",
    "zh_hant": "投射物擊中時為近戰傷害"
@@ -46048,7 +46260,11 @@
    "en": "Projectile Damage if Melee Hit",
    "kind": "small",
    "lines": [
-    null
+    {
+     "key": "#% increased projectile damage if you've dealt a melee hit in the past eight seconds",
+     "zh_hans": "若你在过去 8 秒内造成过近战击中，投射物伤害提高 #%",
+     "zh_hant": "如果你在過去8秒內以近戰擊中，增加#%則投射物傷害"
+    }
    ],
    "zh_hans": "近战击中时投射物伤害",
    "zh_hant": "近戰擊中時為投射物傷害"
@@ -46533,7 +46749,11 @@
    "en": "Passive Point",
    "kind": "ascendancy",
    "lines": [
-    null
+    {
+     "key": "grants # passive skill point",
+     "zh_hans": "赋予 # 天赋点数",
+     "zh_hant": "賦予 # 天賦點數"
+    }
    ],
    "zh_hans": "天赋点数",
    "zh_hant": "天賦點"
@@ -46872,7 +47092,10 @@
      "zh_hans": "使用魔力药剂时药剂充能降低 #%",
      "zh_hant": "減少#%魔力藥劑的藥劑充能使用"
     },
-    null
+    {
+     "key": "remove a curse when you use a mana flask",
+     "zh_hant": "當你使用魔力藥劑時移除詛咒"
+    }
    ],
    "zh_hans": "御敌药水",
    "zh_hant": "守護藥劑"
@@ -47868,7 +48091,10 @@
    "en": "Hefty Unit",
    "kind": "notable",
    "lines": [
-    null
+    {
+     "key": "# to stun threshold per strength",
+     "zh_hans": "每点力量使晕眩阈值 #"
+    }
    ],
    "zh_hans": "魁梧壮士",
    "zh_hant": "重型單位"
@@ -48569,7 +48795,11 @@
    "en": "Intricate Sigils",
    "kind": "ascendancy",
    "lines": [
-    null,
+    {
+     "key": "# charm slot",
+     "zh_hans": "咒符栏 #",
+     "zh_hant": "#護符欄位"
+    },
     {
      "key": "#% more charm charges gained",
      "zh_hans": "获得的咒符充能总增 #%",
@@ -49109,10 +49339,26 @@
    "en": "Wildsurge Incantation",
    "kind": "keystone",
    "lines": [
-    null,
-    null,
-    null,
-    null
+    {
+     "key": "storm and plant spells:",
+     "zh_hans": "风暴和植物法术：",
+     "zh_hant": "風暴和植物法術:"
+    },
+    {
+     "key": "deal #% more damage",
+     "zh_hans": "造成的伤害总增 #%",
+     "zh_hant": "造成#%更多傷害"
+    },
+    {
+     "key": "cost #% less",
+     "zh_hans": "消耗总降 #%",
+     "zh_hant": "#%更少消耗"
+    },
+    {
+     "key": "have #% less duration",
+     "zh_hans": "持续时间总降 #%",
+     "zh_hant": "擁有#%更少持續時間"
+    }
    ],
    "zh_hans": "野性涌动咒言",
    "zh_hant": "荒野湧浪咒"
@@ -49369,7 +49615,10 @@
    "en": "Scarred Faith",
    "kind": "keystone",
    "lines": [
-    null,
+    {
+     "key": "#% of physical damage prevented recouped as energy shield per enemy power",
+     "zh_hans": "每点敌人威力值使被阻挡的物理伤害的 #% 吸纳为能量护盾"
+    },
     {
      "key": "energy shield does not recharge",
      "zh_hans": "能量护盾不会充能",
@@ -49713,8 +49962,14 @@
    "en": "Spellblade",
    "kind": "notable",
    "lines": [
-    null,
-    null
+    {
+     "key": "#% increased spell damage while wielding a melee weapon",
+     "zh_hant": "使用近戰武器時，增加#%法術傷害"
+    },
+    {
+     "key": "# to dexterity",
+     "zh_hant": "#敏捷"
+    }
    ],
    "zh_hans": "碎影魔刃",
    "zh_hant": "魔刃"
@@ -49749,7 +50004,10 @@
    "en": "Invigorating Grandeur",
    "kind": "notable",
    "lines": [
-    null
+    {
+     "key": "recover #% of maximum life per glory consumed",
+     "zh_hans": "每消耗一点荣耀，回复 #% 的生命上限"
+    }
    ],
    "zh_hans": "欢欣威严",
    "zh_hant": "振奮宏偉"
@@ -51707,7 +51965,10 @@
    "en": "Blood Magic",
    "kind": "keystone",
    "lines": [
-    null,
+    {
+     "key": "you have no mana",
+     "zh_hans": "你不具有魔力"
+    },
     {
      "key": "skill mana costs converted to life costs",
      "zh_hans": "技能的魔力消耗转化为生命消耗",
@@ -53050,7 +53311,10 @@
    "en": "Mystical Rage",
    "kind": "notable",
    "lines": [
-    null
+    {
+     "key": "every rage also grants #% increased spell damage",
+     "zh_hans": "每一点怒火还会使法术伤害提高 #%"
+    }
    ],
    "zh_hans": "神秘狂怒",
    "zh_hant": "神秘盛怒"
@@ -54000,7 +54264,11 @@
    "en": "Projectile Damage if Melee Hit",
    "kind": "small",
    "lines": [
-    null
+    {
+     "key": "#% increased projectile damage if you've dealt a melee hit in the past eight seconds",
+     "zh_hans": "若你在过去 8 秒内造成过近战击中，投射物伤害提高 #%",
+     "zh_hant": "如果你在過去8秒內以近戰擊中，增加#%則投射物傷害"
+    }
    ],
    "zh_hans": "近战击中时投射物伤害",
    "zh_hant": "近戰擊中時為投射物傷害"
@@ -54027,7 +54295,11 @@
      "zh_hans": "移动时使用技能的移动速度惩罚降低 #%",
      "zh_hant": "減少#%在移動時使用技能的移動速度懲罰"
     },
-    null
+    {
+     "key": "projectile attacks have a #% chance to fire two additional projectiles while moving",
+     "zh_hans": "移动时，投射物攻击有 #% 的几率额外发射两个投射物",
+     "zh_hant": "移動時，投射物攻擊有#%機率發射2個額外投射物"
+    }
    ],
    "zh_hans": "跑轰战术",
    "zh_hant": "打帶跑"
@@ -54568,7 +54840,10 @@
      "zh_hans": "每 # 点敏捷 # 生命",
      "zh_hant": "每#點敏捷，#生命"
     },
-    null,
+    {
+     "key": "# to stun threshold per dexterity",
+     "zh_hans": "每点敏捷使晕眩阈值 #"
+    },
     {
      "key": "# to strength",
      "zh_hans": "# 力量",
@@ -56078,7 +56353,10 @@
      "zh_hans": "召唤生物的生命上限提高 #%",
      "zh_hant": "召喚物增加#%最大生命"
     },
-    null
+    {
+     "key": "#% increased life and mana regeneration rate for each minion in your presence, up to a maximum of #%",
+     "zh_hans": "当你在场时，每个召唤生物都使生命和魔力再生速率提高 #%，上限为 #%"
+    }
    ],
    "zh_hans": "舔舐伤口",
    "zh_hant": "舔舐傷口"
@@ -57460,8 +57738,14 @@
      "zh_hans": "你装备中的每个雕像使伙伴造成的伤害提高 #%",
      "zh_hant": "裝備中每擁有一個魔偶，即增加#%盟友造成的傷害"
     },
-    null,
-    null
+    {
+     "key": "#% increased reservation efficiency of skills per idol in your equipment",
+     "zh_hant": "裝備中每擁有一個魔偶，即增加#%保留效用"
+    },
+    {
+     "key": "#% to all elemental resistances per non-idol augment in your equipment",
+     "zh_hant": "裝備中每擁有一個非魔偶的增幅，即#%全元素抗性"
+    }
    ],
    "zh_hans": "偶像崇拜",
    "zh_hant": "偶像崇敬"
@@ -57931,8 +58215,14 @@
    "en": "Sacred Rituals",
    "kind": "ascendancy",
    "lines": [
-    null,
-    null
+    {
+     "key": "#% of your current energy shield is added to your armour for",
+     "zh_hans": "你当前能量护盾的 #% 会计入你的护甲，用于"
+    },
+    {
+     "key": "determining your physical damage reduction from armour",
+     "zh_hans": "计算护甲提供的物理伤害减免"
+    }
    ],
    "zh_hans": "神圣仪式",
    "zh_hant": "神聖儀式"
@@ -58582,7 +58872,11 @@
      "zh_hans": "可以从战士的起点配置天赋技能",
      "zh_hant": "可以從戰士的起點配置天賦"
     },
-    null
+    {
+     "key": "grants # passive skill point",
+     "zh_hans": "赋予 # 天赋点数",
+     "zh_hant": "賦予 # 天賦點數"
+    }
    ],
    "zh_hans": "战士道途",
    "zh_hant": "戰士之道"
@@ -59140,8 +59434,14 @@
      "zh_hans": "技能每连接一个红色辅助宝石使其造成的伤害提高 #%",
      "zh_hant": "增加#%每個連接的紅色輔助寶石使技能傷害"
     },
-    null,
-    null
+    {
+     "key": "skills have #% increased skill speed per connected green support gem",
+     "zh_hant": "增加#%每個連接的綠色輔助寶石使技能技能速度"
+    },
+    {
+     "key": "skills have #% increased critical hit chance per connected blue support gem",
+     "zh_hant": "增加#%每個連接的藍色輔助寶石使技能暴擊率"
+    }
    ],
    "zh_hans": "集成效能",
    "zh_hant": "整合效率"
@@ -60096,7 +60396,11 @@
    "en": "Grenadier",
    "kind": "notable",
    "lines": [
-    null
+    {
+     "key": "grenade skills have # cooldown use",
+     "zh_hans": "榴弹技能拥有 # 次冷却使用次数",
+     "zh_hant": "擲彈技能有#次冷卻使用次數"
+    }
    ],
    "zh_hans": "掷弹兵",
    "zh_hant": "擲彈手"
@@ -60378,7 +60682,11 @@
      "zh_hans": "你的诅咒有无限的持续时间",
      "zh_hant": "你所施加的詛咒有無限的持續時間"
     },
-    null
+    {
+     "key": "you can apply an additional curse",
+     "zh_hans": "你能施加一个额外诅咒",
+     "zh_hant": "你可以施加1個額外的詛咒"
+    }
    ],
    "zh_hans": "无休嘈杂",
    "zh_hant": "不斷爭吵"
@@ -64507,7 +64815,11 @@
      "zh_hans": "当你在场时，敌人受到曝露效果",
      "zh_hant": "你存在中的敵人有曝曬"
     },
-    null
+    {
+     "key": "gain #% of damage as extra damage of a random element",
+     "zh_hans": "获得等同 #% 伤害的 1 个随机元素伤害",
+     "zh_hant": "獲得#%傷害的額外隨機元素傷害"
+    }
    ],
    "zh_hans": "四季流转",
    "zh_hant": "季節循環"
@@ -66810,9 +67122,41 @@
      "zh_hans": "会使用已装备节杖伤害的徒手攻击获得以下效果：",
      "zh_hant": "會使用裝備長杖傷害的空手攻擊獲得："
     },
-    null,
-    null,
-    null
+    {
+     "key": "base unarmed physical damage replaced with damage based on their skill level",
+     "zh_hans": "基础徒手物理伤害改为根据技能等级计算伤害",
+     "zh_hant": "基礎空手物理傷害改為基於技能等級的傷害"
+    },
+    {
+     "key": "#% more attack speed per # item evasion on equipped armour items",
+     "order": {
+      "zh_hans": [
+       1,
+       0
+      ],
+      "zh_hant": [
+       1,
+       0
+      ]
+     },
+     "zh_hans": "已装备护甲物品每有 # 点物品闪避，攻击速度总增 #%",
+     "zh_hant": "裝備中的護甲物品每有#物品閃避值，#%更多攻擊速度"
+    },
+    {
+     "key": "#% to critical hit chance per # item energy shield on equipped armour items",
+     "order": {
+      "zh_hans": [
+       1,
+       0
+      ],
+      "zh_hant": [
+       1,
+       0
+      ]
+     },
+     "zh_hans": "已装备护甲物品每有 # 点物品能量护盾，暴击率 #%",
+     "zh_hant": "裝備中的護甲物品每有#物品能量護盾，#%暴擊率"
+    }
    ],
    "zh_hans": "空明之掌",
    "zh_hant": "空掌之術"
@@ -67910,13 +68254,30 @@
      "zh_hans": "药剂无法回复生命",
      "zh_hant": "藥劑無法恢復生命"
     },
-    null,
+    {
+     "key": "gain # life flask charge per #% life spent",
+     "order": {
+      "zh_hans": [
+       1,
+       0
+      ],
+      "zh_hant": [
+       1,
+       0
+      ]
+     },
+     "zh_hans": "每消耗 #% 生命，获得 # 次生命药剂充能",
+     "zh_hant": "每消耗#%生命獲得#生命藥劑充能"
+    },
     {
      "key": "on hitting an enemy while a life flask is at full charges, #% of its charges are consumed",
      "zh_hans": "当生命药剂处于满充能时，击中敌人消耗其 #% 的充能",
      "zh_hant": "在生命藥劑充能全滿時擊中敵人，消耗其#%充能"
     },
-    null
+    {
+     "key": "gain #% of damage as physical damage for # seconds per charge consumed this way",
+     "zh_hans": "每以此方式消耗一次充能，获得相当于伤害 #% 的物理伤害，持续 # 秒"
+    }
    ],
    "zh_hans": "血腥潮汐",
    "zh_hant": "血紅之潮"
@@ -69215,7 +69576,11 @@
    "en": "Pierce the Heart",
    "kind": "notable",
    "lines": [
-    null
+    {
+     "key": "arrows pierce an additional target",
+     "zh_hans": "箭矢会穿透 1 个额外目标",
+     "zh_hant": "箭矢會穿透額外1名目標"
+    }
    ],
    "zh_hans": "贯心而过",
    "zh_hant": "一箭穿心"
@@ -71006,7 +71371,11 @@
    "en": "Forking Projectiles",
    "kind": "small",
    "lines": [
-    null
+    {
+     "key": "projectiles have #% chance for an additional projectile when forking",
+     "zh_hans": "投射物分叉时，有 #% 的几率发射一个额外投射物",
+     "zh_hant": "投射物分裂時有#%機率發射1個額外投射物"
+    }
    ],
    "zh_hans": "分叉投射物",
    "zh_hant": "分岔投射物"
@@ -71452,7 +71821,11 @@
    "en": "One with the Storm",
    "kind": "notable",
    "lines": [
-    null
+    {
+     "key": "quarterstaff skills that consume power charges count as consuming an additional power charge",
+     "zh_hans": "消耗暴击球的节杖技能视作额外消耗了 1 个暴击球",
+     "zh_hant": "消耗暴擊球的細杖技能視為額外消耗1顆暴擊球"
+    }
    ],
    "zh_hans": "身随狂岚",
    "zh_hant": "和風同行"
@@ -71615,7 +71988,11 @@
    "en": "Melee Damage if Projectile Hit",
    "kind": "small",
    "lines": [
-    null
+    {
+     "key": "#% increased melee damage if you've dealt a projectile attack hit in the past eight seconds",
+     "zh_hans": "若你在过去 8 秒内造成过投射物攻击击中，近战伤害提高 #%",
+     "zh_hant": "如果你在過去8秒內以投射物攻擊擊中，增加#%近戰傷害"
+    }
    ],
    "zh_hans": "投射物击中时近战伤害",
    "zh_hant": "投射物擊中時為近戰傷害"

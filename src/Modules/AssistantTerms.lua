@@ -325,6 +325,78 @@ function M.skillLabel(label)
 	return table.concat(parts, ", ")
 end
 
+-- P10: skill and buff names as the calculations write them. Buff names sometimes drop the
+-- spaces of the skill name ("EternalRage"), so names are also looked up without spaces.
+local squashedIndex
+-- Buffs in the calcs lists that are not skills; wording from PoE2DB keyword text.
+local buffTerms = { ["Rage"] = "怒火", ["Onslaught"] = "猛攻", ["Arcane Surge"] = "秘术增强" }
+local function squash(name)
+	return (name:gsub("[%s']", ""):lower())
+end
+
+function M.skillNameLoose(name)
+	if not M.enabled or type(name) ~= "string" then
+		return name
+	end
+	local g = gems()
+	if not g then
+		return name
+	end
+	if g.byName[name] then
+		return g.byName[name]
+	end
+	if squashedIndex == nil then
+		squashedIndex = { }
+		local conflicts = { }
+		for english, value in pairs(g.byName) do
+			addUnique(squashedIndex, squash(english), value, conflicts)
+		end
+	end
+	return squashedIndex[squash(name)] or (lang == "zh_hans" and buffTerms[name]) or name
+end
+
+-- "Berserk, Plague Bearer (2 stacks)": every name replaced, stack counts kept.
+function M.skillList(text)
+	if not M.enabled or type(text) ~= "string" or text == "" then
+		return text
+	end
+	local parts = { }
+	for part in (text .. ", "):gmatch("(.-), ") do
+		local name, count = part:match("^(.-) %((%d+) stacks?%)$")
+		if name then
+			parts[#parts + 1] = M.skillNameLoose(name) .. " (" .. count .. " 层)"
+		else
+			parts[#parts + 1] = M.skillNameLoose(part)
+		end
+	end
+	return table.concat(parts, ", ")
+end
+
+-- Calc section cell: the skill lists ({output:BuffList}, CurseList, ...) get localized names.
+function M.calcCell(format, text)
+	if not M.enabled or type(format) ~= "string" or not format:match("^{output:[%w.]*List}$") then
+		return text
+	end
+	return M.skillList(text)
+end
+
+-- Reservation breakdown rows (Spirit/Life/Mana): a copy with localized skill names.
+function M.reservationRows(rows)
+	if not M.enabled or type(rows) ~= "table" then
+		return rows
+	end
+	local out = { }
+	for i, row in ipairs(rows) do
+		local copy = { }
+		for k, v in pairs(row) do
+			copy[k] = v
+		end
+		copy.skillName = M.skillNameLoose(row.skillName)
+		out[i] = copy
+	end
+	return out
+end
+
 -- True when the localized gem name contains the (plain) search text.
 function M.gemMatches(gemData, search)
 	if not M.enabled or search == "" or not search:find("[\128-\255]") then
@@ -447,7 +519,7 @@ local function passives()
 		passiveIndex = false
 		local t = load("passives")
 		if t then
-			passiveIndex = { nodes = t.nodes or { }, hosts = { }, options = { }, ascendancies = t.ascendancies or { }, lines = { }, keyMaps = { } }
+			passiveIndex = { nodes = t.nodes or { }, hosts = { }, options = { }, ascendancies = t.ascendancies or { }, classes = t.classes or { }, lines = { }, keyMaps = { } }
 			local opts = t.node_options or { }
 			passiveIndex.hosts = opts.hosts or { }
 			passiveIndex.options = opts.options or { }
@@ -544,6 +616,15 @@ function M.ascendancyName(name)
 	end
 	local p = passives()
 	return p and zh(p.ascendancies[name]) or name
+end
+
+-- P10: base class name (class dropdown).
+function M.className(name)
+	if not M.enabled or type(name) ~= "string" then
+		return name
+	end
+	local p = passives()
+	return p and zh(p.classes[name]) or name
 end
 
 -- Localized name and stat lines of a node, for the tree search ("" when nothing is localized).

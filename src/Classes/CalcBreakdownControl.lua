@@ -1,4 +1,5 @@
 local calcLabel = LoadModule("Modules/AssistantCalcLabels")
+local terms = LoadModule("Modules/AssistantTerms")
 -- Path of Building
 --
 -- Class: Calc Breakdown Control
@@ -162,7 +163,7 @@ function CalcBreakdownClass:AddBreakdownSection(sectionData)
 		-- Text lines
 		t_insert(self.sectionList, {
 			type = "TEXT",
-			lines = breakdown,
+			lines = calcLabel(breakdown, "lines"),
 			textSize = 16
 		})
 	end
@@ -205,7 +206,7 @@ function CalcBreakdownClass:AddBreakdownSection(sectionData)
 		-- Reservations table, used for life/mana reservation breakdowns
 		local section = {
 			type = "TABLE",
-			rowList = breakdown.reservations,
+			rowList = terms.reservationRows(breakdown.reservations),
 			colList = {
 				{ label = "Skill", key = "skillName" },
 				{ label = "Base", key = "base" },
@@ -456,7 +457,7 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 			row.sourceName = row.mod.source:match("Many Sources:(.+)")
 		elseif sourceType == "Skill" then
 			-- Extract skill name
-			row.sourceName = build.data.skills[row.mod.source:match("Skill:(.+)")].name
+			row.sourceName = terms.skillName(build.data.skills[row.mod.source:match("Skill:(.+)")])
 		elseif sourceType == "Pantheon" then
 			row.sourceName = row.mod.source:match("Pantheon:(.+)")
 		elseif sourceType == "Spectre" then
