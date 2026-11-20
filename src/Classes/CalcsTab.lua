@@ -1,3 +1,10 @@
+local function uiLabel(english, simplifiedChinese)
+    if os.getenv("POE2_ASSISTANT_LOCALE") == "zh-CN" then
+        return simplifiedChinese
+    end
+    return english
+end
+
 -- Path of Building
 --
 -- Module: Calcs Tab
@@ -516,7 +523,7 @@ function CalcsTabClass:BuildOutput(validateWeaponSets)
 	self.calcsEnv = self.calcs.buildOutput(self.build, "CALCS")
 	self.calcsOutput = self.calcsEnv.player.output
 	if self.build.controls.mainSkillLabel then -- Comparison builds have no sidebar.
-		self.build.controls.mainSkillLabel.label = "^7Main Skill: " .. self.build.skillsTab:GetSocketGroupWeaponSetLabel(self.build.skillsTab.socketGroupList[self.build.mainSocketGroup])
+		self.build.controls.mainSkillLabel.label = uiLabel("^7Main Skill: ", "^7主技能：") .. self.build.skillsTab:GetSocketGroupWeaponSetLabel(self.build.skillsTab.socketGroupList[self.build.mainSocketGroup])
 	end
 	self.socketGroupRow.label = "Socket Group: " .. self.build.skillsTab:GetSocketGroupWeaponSetLabel(self.build.skillsTab.socketGroupList[self.input.skill_number])
 
