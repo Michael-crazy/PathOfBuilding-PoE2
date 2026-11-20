@@ -1,3 +1,4 @@
+local uiText = LoadModule("Modules/AssistantUiText")
 local terms = LoadModule("Modules/AssistantTerms")
 -- Path of Building
 --
@@ -1739,12 +1740,12 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		end
 		tooltip:AddSeparator(14)
 		if socket ~= nil and socket:IsEnabled() then
-			tooltip:AddLine(14, colorCodes.TIP.."Tip: Right click this socket to go to the items page and choose the jewel for this socket.")
+			tooltip:AddLine(14, uiText.label(colorCodes.TIP.."Tip: Right click this socket to go to the items page and choose the jewel for this socket."))
 		end
 
 		self:AddGlobalNodeWarningsToTooltip(tooltip, node, build)
 
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Shift or Ctrl to hide this tooltip.")
+		tooltip:AddLine(14, uiText.label(colorCodes.TIP.."Tip: Hold Shift or Ctrl to hide this tooltip."))
 		return
 	end
 
@@ -1752,7 +1753,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	if node.type == "Socket" and not node.alloc then
 		local socket = build.itemsTab:GetSocketAndJewelForNodeID(node.id)
 		if addCompareJewelSection(socket, false) then
-			tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Shift or Ctrl to hide this tooltip.")
+			tooltip:AddLine(14, uiText.label(colorCodes.TIP.."Tip: Hold Shift or Ctrl to hide this tooltip."))
 			return
 		end
 	end
@@ -1998,7 +1999,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		end
 
 		if socket ~= nil and socket:IsEnabled() then
-			tooltip:AddLine(14, colorCodes.TIP.."Tip: Right click this socket to go to the items page and choose the jewel for this socket.")
+			tooltip:AddLine(14, uiText.label(colorCodes.TIP.."Tip: Right click this socket to go to the items page and choose the jewel for this socket."))
 		end
 	end
 
@@ -2052,13 +2053,13 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			if isGranted then
 				tooltip:AddLine(14, string.format("^7This node is granted by an item. Removing it will cause no changes"))
 			else
-				tooltip:AddLine(14, string.format("^7No changes from %s this node%s.", node.alloc and "unallocating" or "allocating", node.intuitiveLeapLikesAffecting == 0 and pathLength > 1 and " or the nodes leading to it" or ""))
+				tooltip:AddLine(14, uiText.label(string.format("^7No changes from %s this node%s.", node.alloc and "unallocating" or "allocating", node.intuitiveLeapLikesAffecting == 0 and pathLength > 1 and " or the nodes leading to it" or "")))
 			end
 		end
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+D to disable the display of stat differences.")
+		tooltip:AddLine(14, uiText.label(colorCodes.TIP.."Tip: Press Ctrl+D to disable the display of stat differences."))
 	else
 		tooltip:AddSeparator(14)
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+D to enable the display of stat differences.")
+		tooltip:AddLine(14, uiText.label(colorCodes.TIP.."Tip: Press Ctrl+D to enable the display of stat differences."))
 	end
 
 	-- Pathing distance
@@ -2072,7 +2073,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			tooltip:AddLine(14, colorCodes.TIP)
 			if #node.path > 1 then
 				-- Handy hint!
-				tooltip:AddLine(14, "Tip: To reach this node by a different path, hold Shift, then trace the path and click this node")
+				tooltip:AddLine(14, uiText.label("Tip: To reach this node by a different path, hold Shift, then trace the path and click this node"))
 			end
 		end
 	end
@@ -2101,11 +2102,11 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		if dependCount > 0 then
 			tooltip:AddSeparator(14)
 			tooltip:AddLine(14, "^7"..dependCount .. " points gained from unallocating these nodes")
-			tooltip:AddLine(14, "^xFFD700"..formatNumSep(dependCount * goldCost) .. " Gold ^7required to unallocate these nodes")
+			tooltip:AddLine(14, uiText.label("^xFFD700"..formatNumSep(dependCount * goldCost) .. " Gold ^7required to unallocate these nodes"))
 			tooltip:AddLine(14, colorCodes.TIP)
 		end
 	elseif node.alloc then
-		tooltip:AddLine(14, "^xFFD700"..formatNumSep(#node.depends * goldCost) .. " Gold ^7required to unallocate this node")
+		tooltip:AddLine(14, uiText.label("^xFFD700"..formatNumSep(#node.depends * goldCost) .. " Gold ^7required to unallocate this node"))
 		tooltip:AddLine(14, colorCodes.TIP)
 	end
 
@@ -2130,16 +2131,16 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	end
 
 	if node.type == "Socket" then
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Shift or Ctrl to hide this tooltip.")
+		tooltip:AddLine(14, uiText.label(colorCodes.TIP.."Tip: Hold Shift or Ctrl to hide this tooltip."))
 	else
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Ctrl to hide this tooltip.")
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+C to copy this node's text.")
+		tooltip:AddLine(14, uiText.label(colorCodes.TIP.."Tip: Hold Ctrl to hide this tooltip."))
+		tooltip:AddLine(14, uiText.label(colorCodes.TIP.."Tip: Press Ctrl+C to copy this node's text."))
 	end
 	-- Per-node author note (Shift+Right-Click to set/edit) emitted into the PoE2 .build export.
 	if node.id and build.spec and build.spec.nodeNotes then
 		local existing = build.spec.nodeNotes[node.id]
 		tooltip:AddSeparator(10)
-		tooltip:AddLine(14, colorCodes.TIP.."Shift + Right-Click to add a build note (PoE2 .build export)")
+		tooltip:AddLine(14, uiText.label(colorCodes.TIP.."Shift + Right-Click to add a build note (PoE2 .build export)"))
 		if existing and existing ~= "" then
 			tooltip:AddBuildPlannerNote(14, existing, "^7Note: ")
 		end
