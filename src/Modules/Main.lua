@@ -891,6 +891,7 @@ end
 --- @param savedState table|nil optional passing of saved values, in case of reopening `{nodePowerTheme, colorPositive, ...}`
 function main:OpenOptionsPopup(savedState)
 	local controls = { }
+	local assistantOptions = LoadModule("Modules/AssistantSettings") -- PoE2 assistant (U03)
 
 	-- Check for `savedState` or assign initial values
 	-- NOTE: update both this and the `controls.cancel` section below, when adding new options
@@ -923,7 +924,7 @@ function main:OpenOptionsPopup(savedState)
 	}
 
 	-- NOTE: Height needs to be adjusted if more menu options are added
-	local oneColumnHeightReq = 850 -- Min height required to not split menu into two columns
+	local oneColumnHeightReq = 850 + assistantOptions.Rows() * 26 -- Min height required to not split menu into two columns
 	local columnWidth = 600
 
 	local startingY = 20
@@ -1099,6 +1100,7 @@ function main:OpenOptionsPopup(savedState)
 	controls.disableScrollControlInteraction.tooltipText = "Disable changing the values in controls such as dropdowns or numeric inputs when using the scroll wheel."
 
 	nextRow()
+	assistantOptions.AddOptions(controls, function() return currentX, currentY end, nextRow, drawSectionHeader, defaultLabelPlacementX, defaultLabelSpacingPx)
 
 	local leftColumnMaxY = currentY -- store left column height
 
@@ -1244,6 +1246,7 @@ function main:OpenOptionsPopup(savedState)
 			main:SetManifestBranch(self.betaTest and "beta" or "master")
 		end
 		SetDPIScaleOverridePercent(self.dpiScaleOverridePercent)
+		assistantOptions.Save()
 		main:ClosePopup()
 		main:SaveSettings()
 	end)
