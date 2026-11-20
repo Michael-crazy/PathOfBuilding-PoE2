@@ -1,3 +1,4 @@
+local uiText = LoadModule("Modules/AssistantUiText")
 local terms = LoadModule("Modules/AssistantTerms")
 local function uiLabel(english, simplifiedChinese)
     if os.getenv("POE2_ASSISTANT_LOCALE") == "zh-CN" then
@@ -18,9 +19,9 @@ local slotLabels = {
     ["Ring 1"] = "戒指 1",
     ["Ring 2"] = "戒指 2",
     ["Ring 3"] = "戒指 3",
-    ["Charm 1"] = "护符 1",
-    ["Charm 2"] = "护符 2",
-    ["Charm 3"] = "护符 3",
+    ["Charm 1"] = "咒符 1",
+    ["Charm 2"] = "咒符 2",
+    ["Charm 3"] = "咒符 3",
     ["Flask 1"] = "药剂 1",
     ["Flask 2"] = "药剂 2",
     ["Arm 1"] = "手臂 1",
@@ -150,7 +151,7 @@ function ItemSlotClass:Populate()
 	wipeTable(self.items)
 	wipeTable(self.list)
 	self.items[1] = 0
-	self.list[1] = "None"
+	self.list[1] = uiText.label("None")
 	self.selIndex = 1
 	for _, item in pairs(self.itemsTab.items) do
 		if self.itemsTab:IsItemValidForSlot(item, self.slotName) then
