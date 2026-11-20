@@ -40,6 +40,10 @@ S.settings = {
 	{ id = "evaluateClipboardKey", kind = "hotkey", path = "widget:assistant-eval.clipboardHotkey",
 		label = uiLabel("Evaluate clipboard item:", "评估剪贴板装备快捷键："),
 		tooltip = uiLabel("Evaluates the item text already on the clipboard, without copying again.", "直接评估剪贴板里已有的装备文本，不再复制。") },
+	-- U06: add the item under the mouse (or the market copy on the clipboard) to the item list open in PoB.
+	{ id = "addToPobKey", kind = "hotkey", path = "widget:assistant-eval.addToPobHotkey", default = "Ctrl + Shift + A",
+		label = uiLabel("Add item to PoB:", "加入 PoB 快捷键："),
+		tooltip = uiLabel("Adds the item under the mouse, or the item copied in the market, to the item list of the build open in PoB. It is not equipped and the build is not saved.", "把鼠标所指的装备（或市集复制的装备）加入 PoB 当前 BD 的装备列表；不会穿上，也不会自动保存 BD。") },
 	{ id = "priceCheckKey", kind = "holdHotkey", path = "widget:price-check.hotkey", holdPath = "widget:price-check.hotkeyHold", default = "Ctrl + D",
 		label = uiLabel("Price check:", "查价快捷键："),
 		tooltip = uiLabel("Hold Ctrl or Alt and press one key.", "按住 Ctrl 或 Alt 再按一个键。") },
