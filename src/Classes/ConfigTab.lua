@@ -1,3 +1,4 @@
+local uiText = LoadModule("Modules/AssistantUiText")
 -- Path of Building
 --
 -- Module: Config Tab
@@ -194,7 +195,7 @@ function ConfigTabClass:ConfigTab(build)
 	local function searchMatch(varData)
 		local searchStr = self.controls.search.buf:lower():gsub("[%-%.%+%[%]%$%^%%%?%*]", "%%%0")
 		if searchStr and searchStr:match("%S") then
-			local label = StripEscapes(varData.label or ""):lower()
+			local label = StripEscapes(varData.label or ""):lower() .. "\n" .. StripEscapes(uiText.draw(varData.label or ""))
 			local err, match = PCall(string.matchOrPattern, label, searchStr)
 			if not err and match then
 				return true
