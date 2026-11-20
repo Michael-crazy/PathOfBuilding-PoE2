@@ -62,6 +62,14 @@ function launch:OnInit()
 		-- Enable dev mode to disable updates and set user path to be the script path
 		self.devMode = true
 	end
+	-- PoE2 assistant package (poe2-assistant/package-mode.txt): it runs from the repository
+	-- layout, so dev mode keeps user data next to the scripts and leaves upstream
+	-- updates off, but it is meant for normal use: hide developer-only behaviour.
+	local packageFile = io.open(GetScriptPath() .. "/../poe2-assistant/package-mode.txt", "r")
+	if packageFile then
+		packageFile:close()
+		self.assistantPackage = true
+	end
 	local installedFile = io.open("installed.cfg", "r")
 	if installedFile then
 		self.installedMode = true
