@@ -1,3 +1,4 @@
+local calcLabel = LoadModule("Modules/AssistantCalcLabels")
 -- Path of Building
 --
 -- Class: Calc Section Control
@@ -512,17 +513,17 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 		-- Label
 		if not enabled then
 			local lx = isOverlay and drawX + 4 or drawX + 3
-			DrawString(lx, lineY + 3, "LEFT", 16, "VAR BOLD", "^8"..(subSec.label or ""))
+			DrawString(lx, lineY + 3, "LEFT", 16, "VAR BOLD", "^8"..(calcLabel(subSec.label) or ""))
 		else
 			local lx = isOverlay and drawX + 4 or drawX + 3
 			local textColor = "^7"
 			if not isOverlay and self.calcsTab:SearchMatch(subSec.label) then
 				textColor = colorCodes.HIGHLIGHT
 			end
-			DrawString(lx, lineY + 3, "LEFT", 16, "VAR BOLD", textColor..(subSec.label or "")..":")
+			DrawString(lx, lineY + 3, "LEFT", 16, "VAR BOLD", textColor..(calcLabel(subSec.label) or "")..":")
 			if subSec.data.extra then
-				local ex = lx + DrawStringWidth(16, "VAR BOLD", subSec.label) + (isOverlay and 12 or 10)
-				DrawString(ex, lineY + 3, "LEFT", 16, "VAR", "^7"..formatCalcStr(subSec.data.extra, actor))
+				local ex = lx + DrawStringWidth(16, "VAR BOLD", calcLabel(subSec.label)) + (isOverlay and 12 or 10)
+				DrawString(ex, lineY + 3, "LEFT", 16, "VAR", "^7"..formatCalcStr(calcLabel(subSec.data.extra, true), actor))
 			end
 		end
 
@@ -562,10 +563,10 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 							if self.calcsTab:SearchMatch(rowData.label) then
 								textColor = colorCodes.HIGHLIGHT
 							end
-							DrawString(drawX + 132, lineY + 2, "RIGHT_X", 16, "VAR", textColor..rowData.label.."^7:")
+							DrawString(drawX + 132, lineY + 2, "RIGHT_X", 16, "VAR", textColor..calcLabel(rowData.label).."^7:")
 						end
 					elseif rowData.label then
-						DrawString(drawX + 132, lineY + 2, "RIGHT_X", 16, "VAR", "^7"..rowData.label.."^7:")
+						DrawString(drawX + 132, lineY + 2, "RIGHT_X", 16, "VAR", "^7"..calcLabel(rowData.label).."^7:")
 					end
 					for _, colData in ipairs(rowData) do
 						local cellX = isOverlay and (drawX + (colData.xOffset or 134)) or colData.x
@@ -598,7 +599,7 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 
 								local textSize = rowData.textSize or 14
 								SetViewport(cellX + 3, isOverlay and lineY + 2 or cellY, cellW - 4, 18)
-								DrawString(1, 9 - textSize / 2, "LEFT", textSize, "VAR", "^7"..formatCalcStr(colData.format, actor, colData))
+								DrawString(1, 9 - textSize / 2, "LEFT", textSize, "VAR", "^7"..formatCalcStr(calcLabel(colData.format, true), actor, colData))
 								SetViewport()
 							end
 						end
