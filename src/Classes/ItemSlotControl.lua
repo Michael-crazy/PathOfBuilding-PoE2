@@ -1,3 +1,33 @@
+local function uiLabel(english, simplifiedChinese)
+    if os.getenv("POE2_ASSISTANT_LOCALE") == "zh-CN" then
+        return simplifiedChinese
+    end
+    return english
+end
+
+local slotLabels = {
+    ["Weapon 1"] = "主手",
+    ["Weapon 2"] = "副手",
+    ["Helmet"] = "头盔",
+    ["Body Armour"] = "胸甲",
+    ["Gloves"] = "手套",
+    ["Boots"] = "鞋子",
+    ["Amulet"] = "项链",
+    ["Belt"] = "腰带",
+    ["Ring 1"] = "戒指 1",
+    ["Ring 2"] = "戒指 2",
+    ["Ring 3"] = "戒指 3",
+    ["Charm 1"] = "护符 1",
+    ["Charm 2"] = "护符 2",
+    ["Charm 3"] = "护符 3",
+    ["Flask 1"] = "药剂 1",
+    ["Flask 2"] = "药剂 2",
+    ["Arm 1"] = "手臂 1",
+    ["Arm 2"] = "手臂 2",
+    ["Leg 1"] = "腿部 1",
+    ["Leg 2"] = "腿部 2",
+}
+
 -- Path of Building
 --
 -- Class: Item Slot
@@ -96,6 +126,7 @@ function ItemSlotClass:ItemSlotControl(anchor, x, y, itemsTab, slotName, slotLab
 		end
 	end
 	self.label = slotLabel or slotName
+	self.label = uiLabel(self.label, slotLabels[self.label] or self.label)
 	self.nodeId = nodeId
 	return self
 end
