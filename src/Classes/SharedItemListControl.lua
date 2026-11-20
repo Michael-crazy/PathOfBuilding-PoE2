@@ -1,3 +1,10 @@
+local function uiLabel(english, simplifiedChinese)
+    if os.getenv("POE2_ASSISTANT_LOCALE") == "zh-CN" then
+        return simplifiedChinese
+    end
+    return english
+end
+
 -- Path of Building
 --
 -- Class: Item list
@@ -17,10 +24,10 @@ local SharedItemListClass = newClass("SharedItemListControl", "ListControl")
 function SharedItemListClass:SharedItemListControl(anchor, rect, itemsTab, forceTooltip)
 	self:ListControl(anchor, rect, 16, "VERTICAL", true, main.sharedItemList, forceTooltip)
 	self.itemsTab = itemsTab
-	self.label = "^7Shared items:"
+	self.label = uiLabel("^7Shared items:", "^7共享装备：")
 	self.defaultText = "^x7F7F7FThis is a list of items that will be shared between all of\nyour builds.\nYou can add items to this list by dragging them from\none of the other lists."
 	self.dragTargetList = { }
-	self.controls.delete = new("ButtonControl"):ButtonControl({ "BOTTOMRIGHT", self, "TOPRIGHT" }, { 0, -2, 60, 18 }, "Delete", function()
+	self.controls.delete = new("ButtonControl"):ButtonControl({ "BOTTOMRIGHT", self, "TOPRIGHT" }, { 0, -2, 60, 18 }, uiLabel("Delete", "删除"), function()
 		self:OnSelDelete(self.selIndex, self.selValue)
 	end)
 	self.controls.delete.enabled = function()
