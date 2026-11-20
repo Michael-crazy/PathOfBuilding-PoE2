@@ -32,7 +32,8 @@ local STALE_SECONDS = 6 -- the assistant writes its status every 2 seconds
 
 -- kind: "hotkey" (modifiers + key, `required` = cannot be cleared),
 -- "holdHotkey" (price check: Ctrl or Alt held + one key; `path` is the key,
--- `holdPath` the held modifier), "bool", "choice" (`choices` = { value, label }).
+-- `holdPath` the held modifier), "bool", "choice" (`choices` = { value, label }),
+-- "number" (a number box; empty = 0, which the assistant reads as "not set").
 -- `default` is the assistant's own default, shown before it has ever run and
 -- while its config.json does not have the key yet.
 S.settings = {
@@ -56,6 +57,21 @@ S.settings = {
 	{ id = "watchClipboard", kind = "bool", path = "widget:assistant-eval.watchClipboard", default = true,
 		label = uiLabel("Auto-evaluate trade copies:", "自动评估市集复制的装备："),
 		tooltip = uiLabel("When an item is copied in game, evaluate it without pressing a hotkey.", "在游戏里复制装备（如市集的“复制”）后自动评估，不用按快捷键。") },
+	-- M08b: value for money in the evaluation overlay.
+	{ id = "valueCurrency", kind = "choice", path = "widget:assistant-eval.valueCurrency", default = "divine",
+		label = uiLabel("Value per 1:", "性价比按每 1 个："),
+		tooltip = uiLabel("The overlay shows the DPS % and effective life an item adds per 1 of this currency.", "评估浮层显示每花 1 个该通货带来的 DPS 百分比和有效生命提升。"),
+		choices = { { "divine", uiLabel("Divine Orb", "神圣石") }, { "exalted", uiLabel("Exalted Orb", "崇高石") }, { "chaos", uiLabel("Chaos Orb", "混沌石") } } },
+	-- M08b: the Tencent exchange needs a login, so its rates are typed in until M02.
+	{ id = "tencentExaltedPerDivine", kind = "number", path = "widget:assistant-eval.tencentExaltedPerDivine", default = 0,
+		label = uiLabel("Tencent: 1 Divine = Exalted:", "腾讯服汇率 1 神圣石 = 崇高石："),
+		tooltip = uiLabel("Exalted Orbs per Divine Orb on the Tencent server, for prices typed in the overlay. Empty = not set.", "腾讯服 1 个神圣石换多少崇高石，用于换算浮层里输入的价格。留空表示未填写。") },
+	{ id = "tencentChaosPerDivine", kind = "number", path = "widget:assistant-eval.tencentChaosPerDivine", default = 0,
+		label = uiLabel("Tencent: 1 Divine = Chaos:", "腾讯服汇率 1 神圣石 = 混沌石："),
+		tooltip = uiLabel("Chaos Orbs per Divine Orb on the Tencent server. Empty = not set.", "腾讯服 1 个神圣石换多少混沌石。留空表示未填写。") },
+	{ id = "tencentDivinePerMirror", kind = "number", path = "widget:assistant-eval.tencentDivinePerMirror", default = 0,
+		label = uiLabel("Tencent: 1 Mirror = Divine:", "腾讯服汇率 1 魔镜 = 神圣石："),
+		tooltip = uiLabel("Divine Orbs per Mirror of Kalandra on the Tencent server. Empty = not set.", "腾讯服 1 个卡兰德的魔镜值多少神圣石。留空表示未填写。") },
 	{ id = "followGame", kind = "bool", path = "followGame", default = true,
 		label = uiLabel("Server and language follow the game:", "服务器和语言跟随游戏："),
 		tooltip = uiLabel("Detect the server and client language from the running game. Turn off to choose them below.", "按正在运行的游戏自动识别服务器和客户端语言。关闭后用下面两项手动选择。") },
@@ -286,11 +302,20 @@ end
 
 local ui -- state of the open popup
 
+local function numberText(value)
+	if type(value) ~= "number" or value <= 0 then
+		return ""
+	end
+	return value == math.floor(value) and string.format("%d", value) or tostring(value)
+end
+
 local function controlValue(setting, control)
 	if setting.kind == "bool" then
 		return control.state and true or false
 	elseif setting.kind == "choice" then
 		return control:GetSelValueByKey("value")
+	elseif setting.kind == "number" then
+		return tonumber(control.buf) or 0
 	end
 	return control.hotkey
 end
@@ -307,6 +332,8 @@ local function setControlValue(setting, control, value)
 			table.insert(control.list, { value = value, label = tostring(value) })
 		end
 		control:SelByValue(value, "value")
+	elseif setting.kind == "number" then
+		control:SetText(numberText(value))
 	else
 		control.hotkey = value
 	end
@@ -453,6 +480,10 @@ function S.AddOptions(controls, position, nextRow, drawSectionHeader, labelX, la
 				end
 				rect[3] = 160
 				control = new("DropDownControl"):DropDownControl({ "TOPLEFT", anchor, "TOPLEFT" }, rect, list, nil, setting.tooltip)
+			elseif setting.kind == "number" then
+				rect[3] = 100
+				control = new("EditControl"):EditControl({ "TOPLEFT", anchor, "TOPLEFT" }, rect, nil, nil, "^%d.", 10)
+				control.tooltipText = setting.tooltip
 			else
 				rect[3] = 220
 				control = newHotkeyButton({ "TOPLEFT", anchor, "TOPLEFT" }, rect, setting)
