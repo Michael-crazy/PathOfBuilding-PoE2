@@ -1,3 +1,4 @@
+local uiText = LoadModule("Modules/AssistantUiText")
 -- Path of Building
 --
 -- Class: Section Control
@@ -22,7 +23,7 @@ function SectionClass:Draw()
 	SetDrawColor(0.1, 0.1, 0.1)
 	DrawImage(nil, x + 2, y + 2, width - 4, height - 4)
 	SetDrawLayer(nil, 0)
-	local label = self:GetProperty("label")
+	local label = uiText.draw(self:GetProperty("label"))
 	local labelWidth = DrawStringWidth(14, "VAR", label)
 	SetDrawColor(0.66, 0.66, 0.66)
 	DrawImage(nil, x + 6, y - 8, labelWidth + 6, 18)
