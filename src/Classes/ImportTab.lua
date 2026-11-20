@@ -1,4 +1,5 @@
 local uiText = LoadModule("Modules/AssistantUiText")
+local weGame = LoadModule("Modules/AssistantWeGameImport")
 local function uiLabel(english, simplifiedChinese)
     if os.getenv("POE2_ASSISTANT_LOCALE") == "zh-CN" then
         return simplifiedChinese
@@ -138,7 +139,35 @@ function ImportTabClass:ImportTab(build)
 	self.controls.charImportItemsIgnoreWeaponSwap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.charImportItems, "RIGHT" }, { 380, 0, 18 }, "Ignore weapon swap:", nil, "Ignore items and skills in weapon swap.", false)
 
 	-- Build import/export
-	self.controls.sectionBuild = new("SectionControl"):SectionControl({ "TOPLEFT", self.controls.sectionCharImport, "BOTTOMLEFT", true }, { 0, 18, 650, 182 }, uiLabel("Build Sharing", "BD 分享"))
+	-- PoE2 assistant (U07): Tencent-server character from a WeGame share link
+	self.controls.sectionWeGame = new("SectionControl"):SectionControl({ "TOPLEFT", self.controls.sectionCharImport, "BOTTOMLEFT", true }, { 0, 18, 650, 104 }, uiLabel("Tencent Character (WeGame Share Link)", "国服角色（WeGame 分享链接）"))
+	self.controls.weGameHeader = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.sectionWeGame, "TOPLEFT" }, { 6, 14, 0, 16 }, uiLabel("^7Paste the share link from the WeGame PoE2 helper's character page:", "^7粘贴 WeGame“流放之路：降临游戏助手”角色页生成的分享链接："))
+	self.controls.weGameLink = new("EditControl"):EditControl({ "TOPLEFT", self.controls.weGameHeader, "BOTTOMLEFT" }, { 0, 4, 440, 20 }, "", nil, nil, nil, function()
+		self.weGameStatus = nil
+	end, nil, nil, true)
+	self.controls.weGameLink.placeholder = "https://www.wegame.com.cn/helper/poe2/#/share/..."
+	self.controls.weGameMode = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.weGameLink, "RIGHT" }, { 8, 0, 190, 20 }, { uiLabel("Import to this build", "导入到当前 BD"), uiLabel("Import to a new build", "导入到新 BD") })
+	self.controls.weGameMode.enabled = function()
+		return self.build.dbFileName ~= nil
+	end
+	local weGameButton = function(anchor, x, width, english, chinese, tree, items)
+		local button = new("ButtonControl"):ButtonControl(anchor, { x, 0, width, 20 }, uiLabel(english, chinese), function()
+			self:ImportWeGame(tree, items)
+		end)
+		button.enabled = function()
+			return not self.weGameBusy and weGame.shareCode(self.controls.weGameLink.buf) ~= nil
+		end
+		return button
+	end
+	self.controls.weGameImportAll = weGameButton({ "TOPLEFT", self.controls.weGameLink, "BOTTOMLEFT" }, 0, 120, "Import all", "全部导入", true, true)
+	self.controls.weGameImportTree = weGameButton({ "LEFT", self.controls.weGameImportAll, "RIGHT" }, 8, 140, "Passive Tree and Jewels", "天赋树和珠宝", true, false)
+	self.controls.weGameImportItems = weGameButton({ "LEFT", self.controls.weGameImportTree, "RIGHT" }, 8, 140, "Items and Skills", "装备和技能", false, true)
+	self.controls.weGameImportAll.y = 4
+	self.controls.weGameStatus = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.weGameImportAll, "BOTTOMLEFT" }, { 0, 6, 0, 14 }, function()
+		return self.weGameStatus or uiLabel("^8Deletes existing items, skills and jewels as the options above say. No login needed.", "^8按上方“角色导入”的删除选项处理已有装备、技能和珠宝；无需登录。")
+	end)
+
+	self.controls.sectionBuild = new("SectionControl"):SectionControl({ "TOPLEFT", self.controls.sectionWeGame, "BOTTOMLEFT", true }, { 0, 18, 650, 182 }, uiLabel("Build Sharing", "BD 分享"))
 	self.controls.generateCodeLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.sectionBuild, "TOPLEFT" }, { 6, 14, 0, 16 }, uiLabel("^7Generate a code to share this build with other Path of Building users:", "^7生成分享码，与其他 PoB 玩家分享此 BD："))
 	self.controls.generateCode = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.generateCodeLabel, "RIGHT" }, { 4, 0, 80, 20 }, uiLabel("Generate", "生成"), function()
 		self.controls.generateCodeOut:SetText(common.base64.encode(Deflate(self.build:SaveDB("code"))):gsub("+","-"):gsub("/","_"))
@@ -605,11 +634,62 @@ function ImportTabClass:Draw(viewPort, inputEvents)
 	self.width = viewPort.width
 	self.height = viewPort.height
 
+	weGame.poll()
 	self:ProcessControlsInput(inputEvents, viewPort)
 
 	main:DrawBackground(viewPort)
 
 	self:DrawControls(viewPort)
+end
+
+-- PoE2 assistant (U07): fetch the shared character, convert it, then run PoB's own character import.
+function ImportTabClass:ImportWeGame(tree, items)
+	local code = weGame.shareCode(self.controls.weGameLink.buf)
+	if not code then
+		return
+	end
+	local fail = function(message)
+		self.weGameBusy = false
+		self.weGameStatus = colorCodes.NEGATIVE .. message
+	end
+	self.weGameBusy = true
+	self.weGameStatus = "^7正在读取 WeGame 分享数据……"
+	weGame.fetch(code, function(bundle, errMsg)
+		if not bundle then
+			return fail(errMsg)
+		end
+		self.weGameStatus = "^7正在转换（编年史中文对照表）……"
+		weGame.convert(bundle, function(character, convertErr, report)
+			if not character then
+				return fail(convertErr)
+			end
+			self.weGameBusy = false
+			self:ImportWeGameCharacter(character, tree, items, report, self.controls.weGameMode.selIndex == 2 or not self.build.dbFileName)
+		end)
+	end)
+end
+
+function ImportTabClass:ImportWeGameCharacter(character, tree, items, report, newBuild)
+	local build = self.build
+	if newBuild then
+		build:Shutdown()
+		build:Init(false, character.name ~= "WeGame" and character.name or "国服角色", nil, false)
+		build.viewMode = "TREE"
+	end
+	local importTab = build.importTab
+	weGame.placeJewels(character, build.latestTree)
+	if tree then
+		importTab:ImportPassiveTreeAndJewels(character)
+		build.calcsTab:BuildOutput()
+	end
+	if items then
+		importTab:ImportItemsAndSkills(character)
+	end
+	weGame.logReport(report)
+	importTab.weGameStatus = colorCodes.POSITIVE .. "导入完成：" .. weGame.summary(report)
+	importTab.charImportStatus = importTab.weGameStatus
+	main:SetWindowTitleSubtext(string.format("%s (%s, %s)", build.buildName, character.class or "", "国服"))
+	return build
 end
 
 function ImportTabClass:DownloadCharacterList()
