@@ -1,3 +1,4 @@
+local calcLabel = LoadModule("Modules/AssistantCalcLabels")
 local function uiLabel(english, simplifiedChinese)
     if os.getenv("POE2_ASSISTANT_LOCALE") == "zh-CN" then
         return simplifiedChinese
@@ -20,10 +21,10 @@ local m_floor = math.floor
 local powerBuilderFrameBudget = 16
 
 local buffModeDropList = {
-	{ label = "Unbuffed", buffMode = "UNBUFFED" },
-	{ label = "Buffed", buffMode = "BUFFED" },
-	{ label = "In Combat", buffMode = "COMBAT" },
-	{ label = "Effective DPS", buffMode = "EFFECTIVE" } 
+	{ label = calcLabel("Unbuffed"), buffMode = "UNBUFFED" },
+	{ label = calcLabel("Buffed"), buffMode = "BUFFED" },
+	{ label = calcLabel("In Combat"), buffMode = "COMBAT" },
+	{ label = calcLabel("Effective DPS"), buffMode = "EFFECTIVE" } 
 }
 
 ---@class CalcsTab: UndoHandler, ControlHost, Control
@@ -45,7 +46,7 @@ function CalcsTabClass:CalcsTab(build)
 	self.colWidth = 230
 	self.sectionList = { }
 
-	self.controls.search = new("EditControl"):EditControl({ "TOPLEFT", self, "TOPLEFT" }, { 4, 5, 260, 20 }, "", "Search", "%c", 100, nil, nil, nil, true)
+	self.controls.search = new("EditControl"):EditControl({ "TOPLEFT", self, "TOPLEFT" }, { 4, 5, 260, 20 }, "", calcLabel("Search"), "%c", 100, nil, nil, nil, true)
 	t_insert(self.controls, self.controls.search)
 
 	-- Special section for skill/mode selection
@@ -112,7 +113,7 @@ function CalcsTabClass:CalcsTab(build)
 					control = new("CheckBoxControl"):CheckBoxControl(nil, { 0, 0, 18 }, nil, function(state)
 				self.input.showMinion = state
 				self:AddUndoState()
-			end, "Show stats for the minion instead of the player.")
+			end, calcLabel("Show stats for the minion instead of the player."))
 		}, },
 		{ label = "Minion", flag = "minion", { controlName = "mainSkillMinion",
 					control = new("DropDownControl"):DropDownControl(nil, { 0, 0, 160, 16 }, nil, function(index, value)
@@ -141,12 +142,12 @@ function CalcsTabClass:CalcsTab(build)
 			end)
 		} },
 		{ label = "Spectre Library", flag = "spectre", { controlName = "mainSkillMinionLibrary",
-					control = new("ButtonControl"):ButtonControl(nil, { 0, 0, 100, 16 }, "Manage Spectres...", function()
+					control = new("ButtonControl"):ButtonControl(nil, { 0, 0, 100, 16 }, calcLabel("Manage Spectres..."), function()
 				self.build:OpenSpectreLibrary("spectre")
 			end)
 		} },
 		{ label = "Beast Library", flag = "summonBeast", { controlName = "mainSkillBeastLibrary",
-					control = new("ButtonControl"):ButtonControl(nil, { 0, 0, 100, 16 }, "Manage Beasts...", function()
+					control = new("ButtonControl"):ButtonControl(nil, { 0, 0, 100, 16 }, calcLabel("Manage Beasts..."), function()
 			self.build:OpenSpectreLibrary("beast")
 			end)
 		} },
@@ -176,14 +177,14 @@ function CalcsTabClass:CalcsTab(build)
 				self.input.misc_buffMode = value.buffMode 
 				self:AddUndoState()
 				self.build.buildFlag = true
-			end, [[
+			end, calcLabel([[
 This controls the calculation of the stats shown in this tab.
 The stats in the sidebar are always shown in Effective DPS mode, regardless of this setting.
 
 Unbuffed: No auras, buffs, or other support skills or effects will apply. This is equivalent to standing in town.
 Buffed: Aura and buff skills apply. This is equivalent to standing in your hideout with auras and buffs turned on.
 In Combat: Charges and combat buffs such as Onslaught will also apply. This will show your character sheet stats in combat.
-Effective DPS: Curses and enemy properties (such as resistances and status conditions) will also apply. This estimates your true DPS.]]) 
+Effective DPS: Curses and enemy properties (such as resistances and status conditions) will also apply. This estimates your true DPS.]], "modeHint")) 
 		}, },
 		{ label = "Aura and Buff Skills", flag = "buffs", textSize = 12, { format = "{output:BuffList}", { breakdown = "SkillBuffs" } }, },
 		{ label = "Combat Buffs", flag = "combat", textSize = 12, { format = "{output:CombatList}" }, },
