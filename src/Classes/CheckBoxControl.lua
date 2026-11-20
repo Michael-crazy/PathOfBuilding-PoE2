@@ -1,3 +1,4 @@
+local uiText = LoadModule("Modules/AssistantUiText")
 -- Path of Building
 --
 -- Class: Check Box Control
@@ -27,7 +28,7 @@ function CheckBoxClass:IsMouseOver()
 	local cursorX, cursorY = GetCursorPos()
 
 	-- move x left by label width, increase width by label width
-	local label = self:GetProperty("label")
+	local label = uiText.draw(self:GetProperty("label"))
 	if label then
 		width = width + self.labelWidth
 		if not self.labelRight then
@@ -95,7 +96,7 @@ function CheckBoxClass:Draw(viewPort, noTooltip)
 	else
 		SetDrawColor(0.33, 0.33, 0.33)
 	end
-	local label = self:GetProperty("label")
+	local label = uiText.draw(self:GetProperty("label"))
 	if label then
 		if self.labelRight then
 			DrawString(x + size + 5, y + 2, "LEFT", size - 4, "VAR", label)

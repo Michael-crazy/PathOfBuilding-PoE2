@@ -1,3 +1,4 @@
+local uiText = LoadModule("Modules/AssistantUiText")
 -- Path of Building
 --
 -- Class: DropDown Control
@@ -330,7 +331,7 @@ function DropDownClass:Draw(viewPort, noTooltip)
 		end
 	end
 	SetViewport(x + 2, y + 2, width - height, lineHeight)
-	DrawString(0, 0, "LEFT", lineHeight, "VAR", selLabel or "")
+	DrawString(0, 0, "LEFT", lineHeight, "VAR", uiText.draw(selLabel) or "")
 	if selStrikethrough then
 		drawStrikethrough(selLabel, 0, lineHeight)
 		local textColor = enabled and 1 or 0.66
@@ -394,7 +395,7 @@ function DropDownClass:Draw(viewPort, noTooltip)
 				else 
 					label = listVal
 				end
-				DrawString(0, y, "LEFT", lineHeight, "VAR", label)
+				DrawString(0, y, "LEFT", lineHeight, "VAR", uiText.draw(label))
 				if type(listVal) == "table" and listVal.strikethrough then
 					drawStrikethrough(label, y, lineHeight)
 					if index == self.hoverSel or index == self.selIndex then
