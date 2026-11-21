@@ -62,16 +62,17 @@ S.settings = {
 		label = uiLabel("Value per 1:", "性价比按每 1 个："),
 		tooltip = uiLabel("The overlay shows the DPS % and effective life an item adds per 1 of this currency.", "评估浮层显示每花 1 个该通货带来的 DPS 百分比和有效生命提升。"),
 		choices = { { "divine", uiLabel("Divine Orb", "神圣石") }, { "exalted", uiLabel("Exalted Orb", "崇高石") }, { "chaos", uiLabel("Chaos Orb", "混沌石") } } },
-	-- M08b: the Tencent exchange needs a login, so its rates are typed in until M02.
+	-- M08b: Tencent rates typed in; since M08 only the backup of the rates the assistant
+	-- fetches from poecurrency.top (shown above them, see TencentRatesLines).
 	{ id = "tencentExaltedPerDivine", kind = "number", path = "widget:assistant-eval.tencentExaltedPerDivine", default = 0,
-		label = uiLabel("Tencent: 1 Divine = Exalted:", "腾讯服汇率 1 神圣石 = 崇高石："),
-		tooltip = uiLabel("Exalted Orbs per Divine Orb on the Tencent server, for prices typed in the overlay. Empty = not set.", "腾讯服 1 个神圣石换多少崇高石，用于换算浮层里输入的价格。留空表示未填写。") },
+		label = uiLabel("Tencent backup: 1 Divine = Exalted:", "国服后备汇率 1 神圣石 = 崇高石："),
+		tooltip = uiLabel("Used only while the assistant has no rates from poecurrency.top or they are more than 24 hours old. Exalted Orbs per Divine Orb on the Tencent server. Empty = not set.", "只在助手取不到 poecurrency.top 的国服汇率、或汇率超过 24 小时未更新时使用。腾讯服 1 个神圣石换多少崇高石，留空表示未填写。") },
 	{ id = "tencentChaosPerDivine", kind = "number", path = "widget:assistant-eval.tencentChaosPerDivine", default = 0,
-		label = uiLabel("Tencent: 1 Divine = Chaos:", "腾讯服汇率 1 神圣石 = 混沌石："),
-		tooltip = uiLabel("Chaos Orbs per Divine Orb on the Tencent server. Empty = not set.", "腾讯服 1 个神圣石换多少混沌石。留空表示未填写。") },
+		label = uiLabel("Tencent backup: 1 Divine = Chaos:", "国服后备汇率 1 神圣石 = 混沌石："),
+		tooltip = uiLabel("Used only without current rates from poecurrency.top. Chaos Orbs per Divine Orb on the Tencent server. Empty = not set.", "只在没有 poecurrency.top 的当前汇率时使用。腾讯服 1 个神圣石换多少混沌石，留空表示未填写。") },
 	{ id = "tencentDivinePerMirror", kind = "number", path = "widget:assistant-eval.tencentDivinePerMirror", default = 0,
-		label = uiLabel("Tencent: 1 Mirror = Divine:", "腾讯服汇率 1 魔镜 = 神圣石："),
-		tooltip = uiLabel("Divine Orbs per Mirror of Kalandra on the Tencent server. Empty = not set.", "腾讯服 1 个卡兰德的魔镜值多少神圣石。留空表示未填写。") },
+		label = uiLabel("Tencent backup: 1 Mirror = Divine:", "国服后备汇率 1 魔镜 = 神圣石："),
+		tooltip = uiLabel("Used only without current rates from poecurrency.top. Divine Orbs per Mirror of Kalandra on the Tencent server. Empty = not set.", "只在没有 poecurrency.top 的当前汇率时使用。腾讯服 1 个卡兰德的魔镜值多少神圣石，留空表示未填写。") },
 	-- M09a: the trade-site browser extension asks the assistant on this computer.
 	{ id = "webPreview", kind = "bool", path = "widget:assistant-eval.webPreview", default = true,
 		label = uiLabel("Trade site preview:", "网页市集预览："),
@@ -271,6 +272,66 @@ function S.ReadStatus(dir, now)
 end
 
 ---------------------------------------------------------------------------
+-- M08: Tencent exchange rates the assistant fetched from poecurrency.top
+-- (EE2 main/src/TencentRates.ts): apt-data/tencent-rates.json, with
+-- divines = { [trade id] = Divine Orbs per 1 } and updated = data time.
+
+S.TENCENT_RATES_MAX_AGE = 24 * 60 * 60
+
+-- The saved rates (or nil) and whether they are recent enough to use.
+function S.ReadTencentRates(dir, now)
+	dir = dir or S.DataDir()
+	local data = dir and readJson(dir .. "tencent-rates.json")
+	if not data or data.protocol ~= "tencent-rates/1" or type(data.divines) ~= "table" or type(data.updated) ~= "number" then
+		return nil, false
+	end
+	return data, data.updated > 0 and (now or os.time()) - data.updated <= S.TENCENT_RATES_MAX_AGE
+end
+
+local function rateText(value)
+	if value >= 100 then
+		return string.format("%d", math.floor(value + 0.5))
+	end
+	return (string.format("%.2f", value):gsub("0+$", ""):gsub("%.$", ""))
+end
+
+-- Two lines for the options: the rates, and where they come from.
+function S.TencentRatesLines(dir, now)
+	local data, fresh = S.ReadTencentRates(dir, now)
+	local backup = uiLabel("using the backup rates below", "使用下面的后备汇率")
+	if not data or data.updated == 0 then
+		local failed = data and data.error
+		return uiLabel("^8Not fetched yet", "^8尚未取到"),
+			"^8poecurrency.top" .. (failed and uiLabel(" (last fetch failed)", "（最近一次获取失败）") or "") .. uiLabel("; ", "；") .. backup
+	end
+	local d = data.divines
+	local parts = { }
+	if type(d.exalted) == "number" and d.exalted > 0 then
+		parts[#parts + 1] = rateText(1 / d.exalted) .. uiLabel(" Exalted", " 崇高石")
+	end
+	if type(d.chaos) == "number" and d.chaos > 0 then
+		parts[#parts + 1] = rateText(1 / d.chaos) .. uiLabel(" Chaos", " 混沌石")
+	end
+	local text = uiLabel("1 Divine = ", "1 神圣石 = ") .. table.concat(parts, " / ")
+	if type(d.mirror) == "number" and d.mirror > 0 then
+		text = text .. uiLabel(", 1 Mirror = ", "，1 魔镜 = ") .. rateText(d.mirror) .. uiLabel(" Divine", " 神圣石")
+	end
+	local time = os.date("!%m-%d %H:%M", data.updated + 8 * 3600)
+	local season = tostring(data.season or "?")
+	if not data.seasonMatched then
+		season = season .. uiLabel(" (current; no recent data for the assistant's league)", "（当前赛季；助手所选赛季未对上或没有近期数据）")
+	end
+	local source = "poecurrency.top" .. uiLabel(", season ", "，赛季 ") .. season .. uiLabel(", updated ", "，更新于 ") .. time
+	if data.error then
+		source = source .. uiLabel(" (last fetch failed)", "（最近一次获取失败）")
+	end
+	if not fresh then
+		return "^8" .. text, "^8" .. source .. uiLabel("; more than 24 hours old, ", "；超过 24 小时未更新，") .. backup
+	end
+	return "^7" .. text, "^8" .. source
+end
+
+---------------------------------------------------------------------------
 -- Hotkeys in the assistant's notation ("Ctrl + Shift + D")
 
 local keyNames = {
@@ -455,7 +516,7 @@ end
 
 -- Number of rows S.AddOptions adds (for the popup's height budget).
 function S.Rows()
-	return #S.settings + 4
+	return #S.settings + 6
 end
 
 -- M09b: asks the running assistant to open its own trade window (the trade site of its
@@ -515,6 +576,26 @@ function S.AddOptions(controls, position, nextRow, drawSectionHeader, labelX, la
 	end)
 
 	for _, setting in ipairs(S.settings) do
+		if setting.id == "tencentExaltedPerDivine" then
+			-- M08: the rates in use, above their typed-in backups.
+			local function lines()
+				local now = os.time()
+				if ui.ratesTime ~= now then
+					ui.ratesTime = now
+					ui.ratesLines = { S.TencentRatesLines(ui.dir, now) }
+				end
+				return ui.ratesLines
+			end
+			for i, label in ipairs({ uiLabel("^7Tencent rates:", "^7国服汇率："), uiLabel("^7Source:", "^7汇率来源：") }) do
+				nextRow()
+				x, y = position()
+				local id = "assistantTencentRates" .. i
+				controls[id] = new("LabelControl"):LabelControl({ "TOPLEFT", anchor, "TOPLEFT" }, { x + labelX, y, 0, 16 }, function()
+					return lines()[i]
+				end)
+				controls[id .. "Label"] = new("LabelControl"):LabelControl({ "RIGHT", controls[id], "LEFT" }, { labelSpacing, 0, 0, 16 }, label)
+			end
+		end
 		if present[setting.id] then
 			nextRow()
 			x, y = position()
