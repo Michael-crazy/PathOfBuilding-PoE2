@@ -666,6 +666,60 @@ function M.itemMatches(item, search)
 	return false
 end
 
+-- V10: lookups by English text alone, for text PoB draws directly (Compare tab, power report,
+-- Trader query options) where no node, item or gem object is at hand.
+
+-- Passive node name -> display name; names used by nodes with different translations stay English.
+local nodeNames
+function M.nodeNameText(name)
+	if not M.enabled or type(name) ~= "string" then
+		return name
+	end
+	if nodeNames == nil then
+		nodeNames = { }
+		local p = passives()
+		local conflicts = { }
+		for _, entry in pairs(p and p.nodes or { }) do
+			addUnique(nodeNames, entry.en, zh(entry), conflicts)
+		end
+	end
+	return nodeNames[name] or name
+end
+
+-- Trade site mod text ("#% increased Attack Speed (Local)", "# to Level of all Cold Spell Skills")
+-- -> the PoE2DB mod template with '#' kept; "(Local)" is the trade site's word for a weapon or
+-- armour's own stat (Tencent trade: "(区域)").
+function M.tradeModText(text)
+	if not M.enabled or type(text) ~= "string" or not text:find("#", 1, true) then
+		return text
+	end
+	local t = items()
+	if not t then
+		return text
+	end
+	local body, isLocal = text:gsub("%s*%(Local%)$", "")
+	local entry = t.lines[M.numberKey(body)]
+	local template = zh(entry)
+	if not template then
+		return text
+	end
+	return template .. (isLocal > 0 and " (区域)" or "")
+end
+
+-- Any game name: gem/skill, passive node, unique, base type, class, ascendancy.
+function M.nameText(name)
+	if not M.enabled or type(name) ~= "string" or name == "" then
+		return name
+	end
+	for _, lookup in ipairs({ M.gemNameText, M.uniqueName, M.baseName, M.nodeNameText, M.className, M.ascendancyName }) do
+		local out = lookup(name)
+		if out ~= name then
+			return out
+		end
+	end
+	return name
+end
+
 -- Gem tooltips (D02) ---------------------------------------------------------------------------
 -- gem_tooltips.json (scripts/pob_gem_tooltips.py): per granted effect the stat/quality line
 -- templates and the description, plus tags, header labels, header values and statSet labels.

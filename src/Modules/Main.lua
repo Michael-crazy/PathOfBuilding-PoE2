@@ -50,6 +50,7 @@ local tempTable2 = { }
 main = new("ControlHost"):ControlHost()
 
 function main:Init()
+	LoadModule("Modules/AssistantUiText").installDrawHook() -- PoE2 assistant (V10): draw-time lookup for all text
 	self:DetectUnicodeSupport()
 	self.modes = { }
 	self.modes["LIST"] = LoadModule("Modules/BuildList")

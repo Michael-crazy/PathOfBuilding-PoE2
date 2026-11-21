@@ -764,3 +764,11 @@ function EditClass:RestoreUndoState(state)
 	end
 	self.lastUndoState = state
 end
+
+-- PoE2 assistant (V10): what the user types is drawn as typed (no draw-time lookup).
+local drawEdit = EditClass.Draw
+function EditClass:Draw(...)
+	uiText = uiText or LoadModule("Modules/AssistantUiText")
+	self.prompt = uiText.draw(self.prompt)
+	return uiText.raw(drawEdit, self, ...)
+end

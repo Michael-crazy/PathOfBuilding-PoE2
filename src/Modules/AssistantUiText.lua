@@ -985,10 +985,17 @@ function M.label(text)
     if not chinese or type(text) ~= "string" then
         return text
     end
+    -- Keys written with their colour code ("^7Tree set:") match the text as drawn.
+    if M.ui[text] then
+        return M.ui[text]
+    end
     local colour = text:match("^%^x%x%x%x%x%x%x") or text:match("^%^%d") or ""
     local plain = text:sub(#colour + 1)
     if M.ui[plain] then
         return colour .. M.ui[plain]
+    end
+    if M.ui[colour .. plain] == nil and M.ui["^7" .. plain] then
+        return colour .. M.ui["^7" .. plain]:gsub("^%^7", "")
     end
     for _, rule in ipairs(M.uiPatterns) do
         local out, count = plain:gsub(rule[1], rule[2])
@@ -1052,7 +1059,7 @@ end
 -- table, then the P10b fallback; multi-line text as a whole first, then line by line. Cached.
 local cache, cached = { }, 0
 local configText
-local function single(text)
+local function lookup(text)
     local out = M.label(text)
     if out == text then
         configText = configText or LoadModule("Modules/AssistantConfigText")
@@ -1070,6 +1077,240 @@ local function single(text)
     end
     return out
 end
+local function single(text)
+    local out = lookup(text)
+    if out == text then
+        out = M.joined(text)
+    end
+    return out
+end
+
+-- V10: the sidebar/calcs label table, PoE2DB names and the rules for text PoB joins at run time
+-- (Compare tab, power report, Trader query options), after the tables above found nothing.
+local calcLabel
+local function splitColour(text)
+    local colour = text:match("^%^x%x%x%x%x%x%x") or text:match("^%^%d") or ""
+    return colour, text:sub(#colour + 1)
+end
+-- One piece of text without colour codes: label tables, then game names. nil when not found.
+local function piece(text)
+    if text == "" then
+        return nil
+    end
+    local out = lookup(text)
+    if out ~= text then
+        return out
+    end
+    calcLabel = calcLabel or LoadModule("Modules/AssistantCalcLabels")
+    out = calcLabel(text)
+    if out ~= text then
+        return out
+    end
+    terms = terms or LoadModule("Modules/AssistantTerms")
+    out = terms.nameText(text)
+    if out ~= text then
+        return out
+    end
+    out = terms.skillNameLoose(text)
+    if out ~= text then
+        return out
+    end
+    return nil
+end
+M.piece = piece
+-- Trade site suffixes in the Trader query options (Tencent trade site wording).
+local tradeSuffix = { Implicit = "基底", Corrupted = "腐化", Pseudo = "综合", Explicit = "外延", Enchant = "附魔", Rune = "增幅器" }
+local function slotName(text)
+    local name, number = text:match("^(.-) (%d)$")
+    local swap = text:match("^(.-) Swap$")
+    if swap then
+        local inner = piece(swap) or slotName(swap)
+        return inner and inner .. "（副）"
+    end
+    if name then
+        local inner = piece(name)
+        return inner and inner .. " " .. number
+    end
+end
+M.joinRules = {
+    -- "Ring 1:", "Weapon 1 Swap:" and other "Label:" text
+    function(text)
+        local body = text:match("^(.-):$")
+        local out = body and (piece(body) or slotName(body))
+        return out and out:gsub("[:：]$", "") .. "："
+    end,
+    -- Slot names "Ring 1", "Weapon 1 Swap"
+    slotName,
+    -- Compare tab gem rows: "+ Barrage 19/5", "- Barrage", "Herald of Thunder 20/20", "Pierce I 0"
+    function(text)
+        local sign, name, level = text:match("^([%+%-] )(.-)( [%d/]+)$")
+        if not sign then
+            sign, name = text:match("^([%+%-] )(.+)$")
+        end
+        if not sign then
+            name, level = text:match("^(.-)( [%d/]+)$")
+        end
+        local out = name and piece(name)
+        return out and (sign or "") .. out .. (level or "")
+    end,
+    -- "Bow Shot (Weapon 1)", "Rite of Restoration (Body Armour)"
+    function(text)
+        local name, inner = text:match("^(.-) %(([^()]+)%)$")
+        local a, b = name and piece(name), inner and (piece(inner) or slotName(inner))
+        return a and b and a .. "（" .. b .. "）"
+    end,
+    -- Compare Config section headers "General  (1 diff)"
+    function(text)
+        local name, count = text:match("^(.-)%s+%((%d+) diffs?%)$")
+        local out = name and piece(name)
+        return out and out .. "（" .. count .. " 处差异）"
+    end,
+    -- Power report config rows "Is the enemy Shocked?  (Yes -> (not set))"
+    function(text)
+        local name, from, to = text:match("^(.-)  %((.-) %-> (.-)%)$")
+        local out = name and piece(name)
+        local function value(v)
+            return piece(v) or v
+        end
+        return out and out .. "  (" .. value(from) .. " -> " .. value(to) .. ")"
+    end,
+    -- "Aura/Buff Skills: Barrage, Herald of Thunder"
+    function(text)
+        local label, list = text:match("^([^:]+): (.+)$")
+        local out = label and piece(label .. ":")
+        if not out and label then
+            out = piece(label)
+            out = out and out .. "："
+        end
+        terms = terms or LoadModule("Modules/AssistantTerms")
+        return out and out .. terms.skillList(list)
+    end,
+    -- A trade suffix on its own: "(Corrupted)"
+    function(text)
+        local kind = text:match("^%((%a+)%)$")
+        return kind and tradeSuffix[kind] and "(" .. tradeSuffix[kind] .. ")"
+    end,
+    -- Power report metrics "Minion Life"
+    function(text)
+        local stat = text:match("^Minion (.+)$")
+        calcLabel = calcLabel or LoadModule("Modules/AssistantCalcLabels")
+        local out = stat and calcLabel(stat)
+        return out and out ~= stat and "召唤生物" .. out
+    end,
+    -- Trader query options: trade site mod text with '#', maybe "(Local)", and a coloured
+    -- " (Implicit)" / " ^7(Pseudo)" suffix
+    function(text)
+        local body, colour, kind = text:match("^(.-) (%^x%x%x%x%x%x%x)%((%a+)%)$")
+        if not body then
+            body, colour, kind = text:match("^(.-) (%^%d)%((%a+)%)$")
+        end
+        if not body then
+            body, kind = text:match("^(.-) %((%a+)%)$")
+            colour = ""
+        end
+        if body and tradeSuffix[kind] then
+            local out = M.joined(body)
+            if out == body then
+                out = piece(body)
+            end
+            return out and out .. " " .. colour .. "(" .. tradeSuffix[kind] .. ")"
+        end
+        terms = terms or LoadModule("Modules/AssistantTerms")
+        local out = terms.tradeModText(text)
+        return out ~= text and out
+    end,
+    -- Item mod lines with values ("12% reduced Cooldown Recovery Rate"): PoE2DB templates (P03)
+    function(text)
+        if not text:find("%d") then
+            return nil
+        end
+        terms = terms or LoadModule("Modules/AssistantTerms")
+        local out = terms.modLine(text)
+        return out ~= text and out
+    end,
+    -- Tree set titles with their version: "[0_3] Default"
+    function(text)
+        local version, title = text:match("^(%[[%w_]+%] )(.+)$")
+        local out = title and piece(title)
+        return out and version .. out
+    end,
+    -- Comma-joined names: "Foe Rosary, Stellar Amulet, Amulet" (power report items); every
+    -- part that has a name is replaced, the rest (rare names) is kept.
+    function(text)
+        if not text:find(", ", 1, true) then
+            return nil
+        end
+        local parts, changed = { }, false
+        for part in (text .. ", "):gmatch("(.-), ") do
+            local out = piece(part) or slotName(part)
+            changed = changed or out ~= nil
+            parts[#parts + 1] = out or part
+        end
+        return changed and table.concat(parts, ", ")
+    end,
+}
+local joining = 0
+local function joinPlain(plain)
+    local whole = piece(plain)
+    if whole then
+        return whole
+    end
+    for _, rule in ipairs(M.joinRules) do
+        local result = rule(plain)
+        if result then
+            return result
+        end
+    end
+end
+-- Text with colour codes inside ("+ ^x..Barrage^7 19/5", "^7Accuracy^7:"): each coloured
+-- segment is looked up on its own and the codes are kept.
+local function joinSegments(plain)
+    -- A line is only changed when every English part has a translation (no half-Chinese lines).
+    local parts, changed, missing, pos = { }, false, false, 1
+    local function segment(text)
+        local lead, body, trail = text:match("^(%s*)(.-)(%s*)$")
+        local out = body:find("%a%a") and joinPlain(body)
+        if out then
+            changed = true
+            return lead .. out .. trail
+        end
+        missing = missing or body:find("%a%a%a") ~= nil
+        return text
+    end
+    while true do
+        local s, e = plain:find("%^x%x%x%x%x%x%x", pos)
+        local s2, e2 = plain:find("%^%d", pos)
+        if s2 and (not s or s2 < s) then
+            s, e = s2, e2
+        end
+        if not s then
+            parts[#parts + 1] = segment(plain:sub(pos))
+            break
+        end
+        parts[#parts + 1] = segment(plain:sub(pos, s - 1))
+        parts[#parts + 1] = plain:sub(s, e)
+        pos = e + 1
+    end
+    return changed and not missing and table.concat(parts) or nil
+end
+function M.joined(text)
+    if not chinese or type(text) ~= "string" or text == "" or joining > 1 then
+        return text
+    end
+    local colour, plain = splitColour(text)
+    joining = joining + 1
+    local ok, out = pcall(function()
+        -- Inner colour codes: segment by segment first, so the codes stay where they were.
+        local out = plain:find("^", 1, true) and joinSegments(plain)
+        return out or joinPlain(plain)
+    end)
+    joining = joining - 1
+    if ok and out then
+        return colour .. out
+    end
+    return text
+end
+
 function M.draw(text)
     if not chinese or type(text) ~= "string" or text == "" then
         return text
@@ -1088,12 +1329,56 @@ function M.draw(text)
         end
         out = table.concat(lines, "\n")
     end
-    if cached > 5000 then
+    -- V10: every drawn string comes through here; keep more of them.
+    if cached > 20000 then
         cache, cached = { }, 0
     end
     cache[text] = out
     cached = cached + 1
     return out
+end
+
+-- V10: one lookup for every string PoB draws. Installed once from main:Init; wraps the engine's
+-- DrawString and DrawStringWidth so text drawn directly (Compare tab, list cells, power report,
+-- Trader popups) gets the same tables as the controls, and widths match the drawn text. Text that
+-- already has Chinese, has no English word, or is drawn while M.raw is set (EditControl: text
+-- the user types) is passed through unchanged.
+local state = rawget(_G, "assistantDrawText")
+if not state then
+    state = { raw = 0 }
+    rawset(_G, "assistantDrawText", state)
+end
+local function hooked(text)
+    if state.raw > 0 or type(text) ~= "string" or not text:find("%a%a") or text:find("[\228-\233][\128-\191][\128-\191]") then
+        return text
+    end
+    return M.draw(text)
+end
+M.hooked = hooked
+function M.installDrawHook()
+    if not chinese or state.installed or type(DrawString) ~= "function" then
+        return
+    end
+    state.installed = true
+    local drawString, drawStringWidth = DrawString, DrawStringWidth
+    DrawString = function(left, top, align, height, font, text, ...)
+        return drawString(left, top, align, height, font, hooked(text), ...)
+    end
+    if type(drawStringWidth) == "function" then
+        DrawStringWidth = function(height, font, text, ...)
+            return drawStringWidth(height, font, hooked(text), ...)
+        end
+    end
+end
+-- Call fn(...) with the draw hook off (user text).
+function M.raw(fn, ...)
+    state.raw = state.raw + 1
+    local results = { pcall(fn, ...) }
+    state.raw = state.raw - 1
+    if not results[1] then
+        error(results[2], 0)
+    end
+    return unpack(results, 2)
 end
 
 return M
