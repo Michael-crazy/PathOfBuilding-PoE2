@@ -1525,7 +1525,7 @@ function TradeQueryClass:GetTotalPriceString()
 		return self:ConvertCurrencyToDivs(currency, amount)
 	end)
 	if remaining then
-		text = text .. s_format(advisor.REMAINING_FORMAT, remaining)
+		text = text .. (text ~= "" and advisor.SEPARATOR or "") .. s_format(advisor.REMAINING_FORMAT, remaining)
 	end
 	return text
 end
