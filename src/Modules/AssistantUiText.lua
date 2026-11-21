@@ -892,6 +892,20 @@ M.ui = {
     ["No changes from allocating this node."] = "点亮此节点不会改变属性。",
     ["No changes from unallocating this node or the nodes leading to it."] = "取消点亮此节点及其前置节点不会改变属性。",
     ["No changes from allocating this node or the nodes leading to it."] = "点亮此节点及其前置节点不会改变属性。",
+    -- update check (R02: the package updates itself like an official PoB release)
+    ["Initialising..."] = "准备中...",
+    ["Checking..."] = "检查中...",
+    ["Updating..."] = "正在更新...",
+    ["Check for Update"] = "检查更新",
+    ["Update Ready"] = "更新已就绪",
+    ["Couldn't download version manifest."] = "无法下载版本清单。",
+    ["Check your internet connectivity."] = "请检查网络连接。",
+    ["If you are using a proxy, specify it in Options."] = "如果使用代理，请在“选项”里设置。",
+    ["One or more files couldn't be downloaded."] = "有文件没能下载。",
+    ["Check your internet connectivity,"] = "请检查网络连接，",
+    ["or try again later."] = "或稍后再试。",
+    ["Invalid remote manifest"] = "远端版本清单无效",
+    ["Invalid local manifest"] = "本地版本清单无效",
 }
 -- Words shared by many tabs and popups (buttons, popup titles, Party/Compare/Config tabs).
 M.common = {
@@ -971,6 +985,9 @@ M.uiPatterns = {
     { "^Socket #(%d+)$", "珠宝插槽 #%1" },
     { "^(%d+) Warnings?$", "%1 条警告" },
     { "^Version: (.+)$", "版本：%1" },
+    { "^Downloading (%d+)/(%d+)$", "下载中 %1/%2" },
+    { "^Reason: (.+)$", "原因：%1" },
+    { "^Version ([%d%.]+) %((.+)%)$", "版本 %1（%2）" },
     { "^Set (%d):$", "组 %1：" },
     { "^([%d,]+) Gold %^7required to unallocate this node$", "%1 金币^7：取消点亮此节点所需" },
     { "^([%d,]+) Gold %^7required to unallocate these nodes$", "%1 金币^7：取消点亮这些节点所需" },
