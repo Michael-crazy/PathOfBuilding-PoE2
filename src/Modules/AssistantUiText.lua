@@ -1250,6 +1250,18 @@ M.joinRules = {
     end,
 }
 local joining = 0
+-- A joined result that still has an English word is not shown: a line is either Chinese or left
+-- as PoB wrote it, never half and half ("Average: Modifiers will grant ..." -> "平均：Modifiers ...").
+-- Abbreviations and Roman numerals in skill names are not words here.
+local keptWords = { DPS = true, EHP = true, PoB = true, PoE = true, BD = true, ES = true, AoE = true }
+local function leftover(text)
+    for word in text:gsub("%^x%x%x%x%x%x%x", " "):gsub("%^%d", " "):gmatch("%a+") do
+        if #word >= 3 and not keptWords[word] and not word:match("^[IVX]+$") then
+            return true
+        end
+    end
+    return false
+end
 local function joinPlain(plain)
     local whole = piece(plain)
     if whole then
@@ -1305,7 +1317,7 @@ function M.joined(text)
         return out or joinPlain(plain)
     end)
     joining = joining - 1
-    if ok and out then
+    if ok and out and not leftover(out) then
         return colour .. out
     end
     return text
