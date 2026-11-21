@@ -35,7 +35,8 @@ M.BUDGET_LABEL = label("Budget (Divine):", "整套预算（神圣石）：")
 M.BUDGET_TOOLTIP = label(
 	"When set, Find best fills its maximum price with what is left of the budget after the other slots' chosen items.",
 	"填写后，“寻找最佳”的最高价格默认填入“预算 − 其他槽已选装备价格”（神圣石）。")
-M.REMAINING_FORMAT = label(", budget left %.1f divine", "，预算剩余 %.1f 神圣石")
+M.REMAINING_FORMAT = label("budget left %.1f divine", "预算剩余 %.1f 神圣石")
+M.SEPARATOR = label(", ", "，")
 
 -- Gaps of the build with `slotName` emptied: { { tradeId, value, name } } for the trade query.
 function M.GapFilters(calcFunc, slotName)
