@@ -1319,6 +1319,11 @@
    "zh_hans": "青铜须髯",
    "zh_hant": "銅鬚"
   },
+  "Brutus' Lead Sprinkler": {
+   "lines": {},
+   "zh_hans": "布鲁特斯的刑具",
+   "zh_hant": "布魯特斯的刑具"
+  },
   "Brynhand's Mark": {
    "lines": {
     "# to accuracy rating": {
@@ -6593,6 +6598,11 @@
    "zh_hans": "欧罗什的决心",
    "zh_hant": "奧爾羅斯的決心"
   },
+  "Olrovasara": {
+   "lines": {},
+   "zh_hans": "欧罗瓦萨拉",
+   "zh_hant": "歐洛瓦沙拉"
+  },
   "Opportunity": {
    "lines": {
     "#% increased amount recovered": {
@@ -9470,6 +9480,11 @@
    },
    "zh_hans": "落刃时刻",
    "zh_hant": "斧頭之隕"
+  },
+  "The Flesh Poppet": {
+   "lines": {},
+   "zh_hans": "血肉傀儡",
+   "zh_hant": "血肉傀儡"
   },
   "The Gnashing Sash": {
    "lines": {
