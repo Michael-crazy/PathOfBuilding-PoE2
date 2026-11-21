@@ -477,6 +477,10 @@
    "zh_hans": "冷却回复速度提高 #%",
    "zh_hant": "增加#%冷卻時間恢復率"
   },
+  "#% increased cooldown recovery rate for grenade skills": {
+   "zh_hans": "榴弹技能的冷却回复速度提高 #%",
+   "zh_hant": "增加#%擲彈技能冷卻時間恢復率"
+  },
   "#% increased cost efficiency": {
    "zh_hans": "消耗效能提高 #%",
    "zh_hant": "增加#%消耗效用"
@@ -1732,6 +1736,14 @@
   "grants #% of life recovery to minions": {
    "zh_hans": "给召唤生物提供 #% 生命恢复效果",
    "zh_hant": "得到#%召喚物生命恢復"
+  },
+  "grenade skills fire # additional projectiles": {
+   "zh_hans": "榴弹技能发射 # 个额外投射物",
+   "zh_hant": "擲彈技能發射額外#個投射物"
+  },
+  "grenade skills have # cooldown uses": {
+   "zh_hans": "榴弹技能拥有 +# 次冷却使用次数",
+   "zh_hant": "擲彈技能有+#次冷卻使用次數"
   },
   "grenades have #% chance to activate a second time": {
    "zh_hans": "榴弹有 #% 的几率再次激活",
@@ -17550,6 +17562,126 @@
      "key": "# to level of all trap skill gems",
      "zh_hans": "所有陷阱技能宝石等级提高 +#",
      "zh_hant": "全部陷阱技能寶石的等級+#"
+    }
+   ]
+  },
+  "GrenadeSkillAdditionalCooldownUse2": {
+   "affix": {
+    "en": "of Ordnance",
+    "zh_hans": "军火之",
+    "zh_hant": "軍火之"
+   },
+   "file": "ModItem",
+   "lines": [
+    {
+     "key": "grenade skills have # cooldown uses",
+     "zh_hans": "榴弹技能拥有 +# 次冷却使用次数",
+     "zh_hant": "擲彈技能有+#次冷卻使用次數"
+    }
+   ]
+  },
+  "GrenadeSkillAdditionalProjectile2": {
+   "affix": {
+    "en": "of Bombarding",
+    "zh_hans": "轰炸之",
+    "zh_hant": "轟炸之"
+   },
+   "file": "ModItem",
+   "lines": [
+    {
+     "key": "grenade skills fire # additional projectiles",
+     "zh_hans": "榴弹技能发射 # 个额外投射物",
+     "zh_hant": "擲彈技能發射額外#個投射物"
+    }
+   ]
+  },
+  "GrenadeSkillCooldownRecovery1": {
+   "affix": {
+    "en": "of Speed",
+    "zh_hans": "速度之",
+    "zh_hant": "速度之"
+   },
+   "file": "ModItem",
+   "lines": [
+    {
+     "key": "#% increased cooldown recovery rate for grenade skills",
+     "zh_hans": "榴弹技能的冷却回复速度提高 #%",
+     "zh_hant": "增加#%擲彈技能冷卻時間恢復率"
+    }
+   ]
+  },
+  "GrenadeSkillCooldownRecovery2": {
+   "affix": {
+    "en": "of Brevity",
+    "zh_hans": "简洁之",
+    "zh_hant": "急速之"
+   },
+   "file": "ModItem",
+   "lines": [
+    {
+     "key": "#% increased cooldown recovery rate for grenade skills",
+     "zh_hans": "榴弹技能的冷却回复速度提高 #%",
+     "zh_hant": "增加#%擲彈技能冷卻時間恢復率"
+    }
+   ]
+  },
+  "GrenadeSkillCooldownRecovery3": {
+   "affix": {
+    "en": "of Rapidity",
+    "zh_hans": "迅速之",
+    "zh_hant": "快速之"
+   },
+   "file": "ModItem",
+   "lines": [
+    {
+     "key": "#% increased cooldown recovery rate for grenade skills",
+     "zh_hans": "榴弹技能的冷却回复速度提高 #%",
+     "zh_hant": "增加#%擲彈技能冷卻時間恢復率"
+    }
+   ]
+  },
+  "GrenadeSkillCooldownRecovery4": {
+   "affix": {
+    "en": "of Swiftness",
+    "zh_hans": "迅疾之",
+    "zh_hant": "迅速之"
+   },
+   "file": "ModItem",
+   "lines": [
+    {
+     "key": "#% increased cooldown recovery rate for grenade skills",
+     "zh_hans": "榴弹技能的冷却回复速度提高 #%",
+     "zh_hant": "增加#%擲彈技能冷卻時間恢復率"
+    }
+   ]
+  },
+  "GrenadeSkillCooldownRecovery5": {
+   "affix": {
+    "en": "of Fleetness",
+    "zh_hans": "快捷之",
+    "zh_hant": "輕快之"
+   },
+   "file": "ModItem",
+   "lines": [
+    {
+     "key": "#% increased cooldown recovery rate for grenade skills",
+     "zh_hans": "榴弹技能的冷却回复速度提高 #%",
+     "zh_hant": "增加#%擲彈技能冷卻時間恢復率"
+    }
+   ]
+  },
+  "GrenadeSkillCooldownRecovery6": {
+   "affix": {
+    "en": "of Alacrity",
+    "zh_hans": "迅捷之",
+    "zh_hant": "敏捷之"
+   },
+   "file": "ModItem",
+   "lines": [
+    {
+     "key": "#% increased cooldown recovery rate for grenade skills",
+     "zh_hans": "榴弹技能的冷却回复速度提高 #%",
+     "zh_hant": "增加#%擲彈技能冷卻時間恢復率"
     }
    ]
   },
