@@ -22,7 +22,14 @@ local function dataDir()
 	if dir and dir ~= "" then
 		return dir
 	end
-	return (GetScriptPath and GetScriptPath() or ".") .. "/../poe2-assistant/terms"
+	-- Release layout (R02): poe2-assistant/ next to the scripts; repository layout: one level up.
+	local scripts = GetScriptPath and GetScriptPath() or "."
+	local file = io.open(scripts .. "/poe2-assistant/terms/source.json", "rb")
+	if file then
+		file:close()
+		return scripts .. "/poe2-assistant/terms"
+	end
+	return scripts .. "/../poe2-assistant/terms"
 end
 
 local tables = { }

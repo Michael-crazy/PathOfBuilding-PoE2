@@ -73,11 +73,18 @@ function M.fetch(code, callback)
 	end)
 end
 
--- Converter next to PoB: the package's embedded Python and backend scripts (U01 layout:
--- PoB/runtime -> ../../python, ../../backend/scripts). POE2_ASSISTANT_PYTHON and
--- POE2_ASSISTANT_BACKEND_SCRIPTS override both, for a development checkout.
+-- Converter next to PoB: the package's embedded Python and backend scripts (release layout,
+-- R02: PoB/python, PoB/backend/scripts; U01 repository layout: PoB/runtime -> ../../python,
+-- ../../backend/scripts). POE2_ASSISTANT_PYTHON and POE2_ASSISTANT_BACKEND_SCRIPTS override
+-- both, for a development checkout.
 function M.converter()
-	local root = GetRuntimePath() .. "/../../"
+	local root = GetRuntimePath() .. "/"
+	local probe = io.open(root .. "backend/scripts/wegame_import.py", "rb")
+	if probe then
+		probe:close()
+	else
+		root = GetRuntimePath() .. "/../../"
+	end
 	local python = os.getenv("POE2_ASSISTANT_PYTHON") or (root .. "python/pythonw.exe")
 	local scripts = os.getenv("POE2_ASSISTANT_BACKEND_SCRIPTS") or (root .. "backend/scripts")
 	local script = scripts .. "/wegame_import.py"
