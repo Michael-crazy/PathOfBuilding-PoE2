@@ -1355,7 +1355,7 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 		-- Autoequip it
 		local jewelNodeId = slotTbl.nodeId or slotTbl.selectedJewelNodeId
 		local slot = jewelNodeId and self.itemsTab.sockets[jewelNodeId] or self.itemsTab.slots[slotTbl.slotName]
-		if slot and (jewelNodeId or slotTbl.slotName == slot.label) and slot:IsShown() and self.itemsTab:IsItemValidForSlot(item, slot.slotName) then
+		if slot and (jewelNodeId or slotTbl.slotName == slot.label or slotTbl.slotName == slot.slotName) and slot:IsShown() and self.itemsTab:IsItemValidForSlot(item, slot.slotName) then
 			slot:SetSelItemId(item.id)
 			self.itemsTab:PopulateSlots()
 			self.itemsTab:AddUndoState()
