@@ -62,13 +62,17 @@ function launch:OnInit()
 		-- Enable dev mode to disable updates and set user path to be the script path
 		self.devMode = true
 	end
-	-- PoE2 assistant package (poe2-assistant/package-mode.txt): it runs from the repository
-	-- layout, so dev mode keeps user data next to the scripts and leaves upstream
-	-- updates off, but it is meant for normal use: hide developer-only behaviour.
-	local packageFile = io.open(GetScriptPath() .. "/../poe2-assistant/package-mode.txt", "r")
-	if packageFile then
-		packageFile:close()
-		self.assistantPackage = true
+	-- PoE2 assistant package (poe2-assistant/package-mode.txt): meant for normal use, so
+	-- developer-only behaviour stays hidden. The release layout (R02) has poe2-assistant/
+	-- next to the scripts and its manifest turns dev mode off and updates on; a repository
+	-- checkout has it one level up and stays in dev mode (user data next to the scripts).
+	for _, dir in ipairs({ GetScriptPath() .. "/poe2-assistant", GetScriptPath() .. "/../poe2-assistant" }) do
+		local packageFile = io.open(dir .. "/package-mode.txt", "r")
+		if packageFile then
+			packageFile:close()
+			self.assistantPackage = true
+			break
+		end
 	end
 	local installedFile = io.open("installed.cfg", "r")
 	if installedFile then
@@ -92,8 +96,13 @@ function launch:OnInit()
 
 	-- PoE2 assistant hook (ops/hook_pob_assistant.py)
 	do
-		local assistant = GetRuntimePath() .. "/../../assistant/Exiled Exchange 2.exe"
+		-- Release layout: PoB/assistant-app; repository layout: PoB/runtime/../../assistant.
+		local assistant = GetRuntimePath() .. "/assistant-app/Exiled Exchange 2.exe"
 		local file = io.open(assistant, "rb")
+		if not file then
+			assistant = GetRuntimePath() .. "/../../assistant/Exiled Exchange 2.exe"
+			file = io.open(assistant, "rb")
+		end
 		if file then
 			file:close()
 			local ffi = require("ffi")
