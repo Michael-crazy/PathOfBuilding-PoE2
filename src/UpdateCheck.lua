@@ -22,6 +22,7 @@ local function downloadFileText(source, file)
 		local escapedUrl = source..easy:escape(file)
 		easy:setopt_url(escapedUrl)
 		easy:setopt(curl.OPT_ACCEPT_ENCODING, "")
+		easy:setopt(curl.OPT_FOLLOWLOCATION, 1) -- PoE2 assistant (R02): GitHub Release downloads redirect
 		if connectionProtocol then
 			easy:setopt(curl.OPT_IPRESOLVE, connectionProtocol)
 		end
@@ -58,6 +59,7 @@ local function downloadFile(source, file, outName)
 		local escapedUrl = source..easy:escape(file)
 		easy:setopt_url(escapedUrl)
 		easy:setopt(curl.OPT_ACCEPT_ENCODING, "")
+		easy:setopt(curl.OPT_FOLLOWLOCATION, 1) -- PoE2 assistant (R02): GitHub Release downloads redirect
 		if connectionProtocol then
 			easy:setopt(curl.OPT_IPRESOLVE, connectionProtocol)
 		end
@@ -229,11 +231,25 @@ for index, data in ipairs(updateFiles) do
 	data.updateFileName = fileName
 	local zipName = source:match("/([^/]+%.zip)$")
 	if zipName then
-		if not zipFiles[zipName] then
+		if zipFiles[zipName] == nil then -- PoE2 assistant (R02): false = tried, download once
 			ConPrintf("Downloading %s...", zipName)
 			local zipFileName = scriptPath.."/Update/"..zipName
 			downloadFile(source, "", zipFileName)
-			zipFiles[zipName] = lzip.open(zipFileName)
+			-- PoE2 assistant (R02): lzip opens paths in the ANSI code page and crashes when it
+			-- cannot open one (a Chinese install path, a missing file). The working directory is
+			-- the program directory, so check with Lua's (UTF-8) io.open and hand lzip a relative path.
+			local zipPath = "Update/"..zipName
+			local probe = io.open(zipPath, "rb")
+			if not probe and not zipFileName:find("[\128-\255]") then
+				zipPath = zipFileName
+				probe = io.open(zipPath, "rb")
+			end
+			if probe then
+				probe:close()
+				zipFiles[zipName] = lzip.open(zipPath) or false
+			else
+				zipFiles[zipName] = false
+			end
 		end
 		local zip = zipFiles[zipName]
 		if zip then
@@ -278,7 +294,9 @@ for index, data in ipairs(updateFiles) do
 	end
 end
 for name, zip in pairs(zipFiles) do
-	zip:Close()
+	if zip then
+		zip:Close()
+	end
 	os.remove(scriptPath.."/Update/"..name)
 end
 if failedFile then
@@ -303,6 +321,15 @@ xml.SaveXMLFile(localManXML, scriptPath.."/Update/manifest.xml")
 local updateMode = "normal"
 local ops = { }
 local opsRuntime = { }
+-- PoE2 assistant (R02): Update.exe runs the runtime operations on plain Lua 5.1, which opens
+-- files in the ANSI code page and fails on a Chinese install path. It runs in the program
+-- directory, so give it paths relative to that (the package's file names are ASCII).
+local function relative(path)
+	if path:sub(1, #scriptPath + 1) == scriptPath.."/" then
+		return path:sub(#scriptPath + 2)
+	end
+	return path
+end
 for _, data in pairs(updateFiles) do
 	-- Ensure that the destination path of this file exists
 	local dirStr = data.fullPath:sub(1,1) == "/" and "/" or ""
@@ -310,11 +337,13 @@ for _, data in pairs(updateFiles) do
 		dirStr = dirStr .. dir
 		MakeDir(dirStr)
 	end
-	if data.part == "runtime" then
+	-- PoE2 assistant (R02): the assistant and the package's Python run while PoB does (their
+	-- exe and DLLs are locked), so they are replaced like runtime files, after PoB exits.
+	if data.part == "runtime" or data.part == "assistant" or data.part == "python" then
 		-- Core runtime file, will need to update from the basic environment
 		-- These files will be updated on the second pass of the update script, with the first pass being run within the normal environment
 		updateMode = "basic"
-		table.insert(opsRuntime, 'move "'..data.updateFileName..'" "'..data.fullPath..'"')
+		table.insert(opsRuntime, 'move "'..relative(data.updateFileName)..'" "'..relative(data.fullPath)..'"')
 	else
 		table.insert(ops, 'move "'..data.updateFileName..'" "'..data.fullPath..'"')
 	end
@@ -325,7 +354,7 @@ end
 table.insert(ops, 'move "'..scriptPath..'/Update/manifest.xml" "'..scriptPath..'/manifest.xml"')
 if updateMode == "basic" then
 	-- Update script will need to relaunch the normal environment after updating
-	table.insert(opsRuntime, 'start "'..runtimeExecutable..'"')
+	table.insert(opsRuntime, 'start "'..relative(runtimeExecutable)..'"')
 	local opRuntimeFile = io.open(scriptPath.."/Update/opFileRuntime.txt", "w+")
 	opRuntimeFile:write(table.concat(opsRuntime, "\n"))
 	opRuntimeFile:close()

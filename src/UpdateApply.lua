@@ -28,8 +28,14 @@ for _, line in ipairs(lines) do
 		local srcFile = io.open(src, "rb")
 			assert(srcFile, "couldn't open " .. src)
 		local dstFile
-		while not dstFile do
+		-- PoE2 assistant (R02): wait for a locked file (a process still exiting) for about a
+		-- minute, not forever; a file left behind fails the next check's hash and is fetched again.
+		local deadline = os.time() + 60
+		while not dstFile and os.time() < deadline do
 			dstFile = io.open(dst, "w+b")
+		end
+		if not dstFile then
+			print("Couldn't replace '" .. dst .. "' (in use)")
 		end
 		if dstFile then
 			dstFile:write(srcFile:read("*a"))
