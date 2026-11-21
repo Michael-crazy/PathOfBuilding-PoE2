@@ -455,7 +455,30 @@ end
 
 -- Number of rows S.AddOptions adds (for the popup's height budget).
 function S.Rows()
-	return #S.settings + 3
+	return #S.settings + 4
+end
+
+-- M09b: asks the running assistant to open its own trade window (the trade site of its
+-- current server, with the evaluation next to each result), through the local bridge of
+-- the Tencent Trader (M04, EE2 main/src/PobTrade.ts). onDone(message) reports the result.
+local BRIDGE_HEADER = "Content-Type: application/json\nX-PoB-Trade: 1"
+function S.OpenMarket(onDone, status)
+	status = status or S.ReadStatus()
+	if status.state ~= "running" then
+		return onDone(uiLabel("^1The assistant is not running: start it first.", "^1助手未运行：请先启动游戏内助手。"))
+	end
+	if type(status.port) ~= "number" then
+		return onDone(uiLabel("^1This assistant version has no trade window.", "^1当前助手版本没有市集窗口，请使用同一安装包里的助手。"))
+	end
+	launch:DownloadPage(string.format("http://127.0.0.1:%d/pob-trade/market", status.port), function(response, errMsg)
+		local answer = not errMsg and response and type(response.body) == "string" and dkjson.decode(response.body)
+		if type(answer) ~= "table" or answer.state ~= "opened" then
+			return onDone(uiLabel("^1Could not open the trade window: ", "^1没能打开市集窗口：") .. tostring(errMsg or (response and response.body) or "?"))
+		end
+		onDone(answer.realm == "pc-tencent"
+			and uiLabel("^7Opened the Tencent trade window.", "^7已在助手里打开国服市集窗口。")
+			or uiLabel("^7Opened the international trade window.", "^7已在助手里打开国际服市集窗口。"))
+	end, { header = BRIDGE_HEADER })
 end
 
 -- Adds the group to the Options popup. `position()` returns the current x and
@@ -471,6 +494,25 @@ function S.AddOptions(controls, position, nextRow, drawSectionHeader, labelX, la
 	local x, y = position()
 	controls.assistantStatus = new("LabelControl"):LabelControl({ "TOPLEFT", anchor, "TOPLEFT" }, { x + labelX, y, 0, 16 }, statusText)
 	controls.assistantStatusLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.assistantStatus, "LEFT" }, { labelSpacing, 0, 0, 16 }, uiLabel("^7Status:", "^7状态："))
+
+	-- M09b: the assistant's own trade window.
+	nextRow()
+	x, y = position()
+	local marketUi = ui
+	controls.assistantMarket = new("ButtonControl"):ButtonControl({ "TOPLEFT", anchor, "TOPLEFT" }, { x + labelX, y, 100, 18 },
+		uiLabel("Open", "打开市集"), function()
+			marketUi.marketMessage = uiLabel("^8Opening...", "^8正在打开…")
+			S.OpenMarket(function(message)
+				marketUi.marketMessage = message
+			end)
+		end)
+	controls.assistantMarket.tooltipText = uiLabel(
+		"Opens the trade site of the assistant's current server in the assistant's own window, with the evaluation next to each result. On the Tencent server it uses the assistant's Tencent login; on the international server pass the site's check and log in in that window.",
+		"在助手自己的窗口里打开当前服的市集网页（国服或国际服），每条结果旁显示试算。国服用助手里的国服登录；国际服请在该窗口里自己通过人机验证并登录。")
+	controls.assistantMarketLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.assistantMarket, "LEFT" }, { labelSpacing, 0, 0, 16 }, uiLabel("^7Trade window:", "^7市集窗口："))
+	controls.assistantMarketResult = new("LabelControl"):LabelControl({ "LEFT", controls.assistantMarket, "RIGHT" }, { 8, 0, 0, 14 }, function()
+		return marketUi.marketMessage or ""
+	end)
 
 	for _, setting in ipairs(S.settings) do
 		if present[setting.id] then
