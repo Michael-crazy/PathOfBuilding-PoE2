@@ -1135,9 +1135,10 @@ function TradeQueryClass:SortFetchResults(row_idx, mode)
 			if value == nil then
 				return nil, "MissingConversionRates"
 			end
-			t_insert(newTbl, { outputAttr = value, index = result_index })
+			t_insert(newTbl, { outputAttr = value, index = result_index, divines = divines or math.huge })
 		end
-		table.sort(newTbl, function(a,b) return a.outputAttr > b.outputAttr end)
+		-- equal gains (e.g. no DPS change at all): the cheaper item first
+		table.sort(newTbl, function(a,b) return a.outputAttr > b.outputAttr or (a.outputAttr == b.outputAttr and a.divines < b.divines) end)
 	else
 		return nil, "InvalidSort"
 	end
