@@ -666,4 +666,143 @@ function M.itemMatches(item, search)
 	return false
 end
 
+-- Gem tooltips (D02) ---------------------------------------------------------------------------
+-- gem_tooltips.json (scripts/pob_gem_tooltips.py): per granted effect the stat/quality line
+-- templates and the description, plus tags, header labels, header values and statSet labels.
+-- GemTooltip.lua hands its tooltip to M.gemTooltip(tooltip, grantedEffect); the returned object
+-- passes everything through to the tooltip and only rewrites AddLine text, by colour:
+--   GEM          statSet / additional skill titles   -> gem names, then statset_labels
+--   GEMINFO      "   Label: ^7value" header lines    -> labels + values; type line -> tags
+--   ^x7F7F7F     tag line "Spell, AoE, Fire"           -> tags, one by one
+--   GEMDESCRIPTION  description                       -> effects[id].description
+--   anything else   stat and quality lines            -> effects[id].lines / quality
+-- Not found means English; header lines with an unknown value are left whole for P10b.
+local gemTipData
+local function gemTips()
+	if gemTipData == nil then
+		gemTipData = load("gem_tooltips") or false
+	end
+	return gemTipData or nil
+end
+
+local function spaces(text)
+	return (text:gsub("%s+", " "):match("^ ?(.-) ?$"))
+end
+
+local function tipValue(t, value)
+	if not value:find("%a") then
+		return value
+	end
+	local entry = t.values[M.numberKey(value)]
+	local filled = entry and zh(entry) and M.fill(value, zh(entry), entry.order)
+	-- Category values are gem family names ("Fork").
+	local name = M.gemNameText(value)
+	return filled or t.tags[value] or t.statset_labels[value] or (name ~= value and name or nil)
+end
+
+local uiTextModule
+local function tipHeader(t, colour, line)
+	local indent, label, value = line:match("^(%s*)([^:%^]+): %^7(.*)$")
+	local zhLabel = label and t.labels[label]
+	if not zhLabel then
+		return nil
+	end
+	local valueColour = ""
+	while true do
+		local code = value:match("^%^x%x%x%x%x%x%x") or value:match("^%^%d")
+		if not code then
+			break
+		end
+		valueColour = valueColour .. code
+		value = value:sub(#code + 1)
+	end
+	local zhValue = tipValue(t, value)
+	if not zhValue then
+		-- A value PoE2DB has no text for ("20 (Max)", "Instant"): when P10b knows the whole
+		-- line it draws it in Tooltip:AddLine; otherwise only the label is translated.
+		uiTextModule = uiTextModule or LoadModule("Modules/AssistantUiText")
+		if uiTextModule.draw(colour .. line) ~= colour .. line then
+			return nil
+		end
+		zhValue = value
+	end
+	return colour .. indent .. zhLabel .. "：^7" .. valueColour .. zhValue
+end
+
+local function tipTags(t, text)
+	local parts = { }
+	for part in (text .. ", "):gmatch("(.-), ") do
+		parts[#parts + 1] = t.tags[part] or part
+	end
+	return table.concat(parts, ", ")
+end
+
+local GEM_COLOUR, INFO_COLOUR, DESC_COLOUR, TAG_COLOUR = "^x74CABF", "^x6F9A98", "^xBAAD85", "^x7F7F7F"
+
+-- One line as GemTooltip draws it -> display line (English when not covered).
+function M.gemTooltipLine(text, grantedEffect)
+	if not M.enabled or type(text) ~= "string" then
+		return text
+	end
+	local t = gemTips()
+	if not t then
+		return text
+	end
+	local colour = text:match("^%^x%x%x%x%x%x%x") or ""
+	local body = text:sub(#colour + 1)
+	if colour == GEM_COLOUR then
+		local indent, name = body:match("^(%s*)(.-)$")
+		local out = M.gemNameText(name)
+		out = out ~= name and out or t.statset_labels[name] or t.tags[name]
+		return out and colour .. indent .. out or text
+	elseif colour == INFO_COLOUR then
+		local out = tipHeader(t, colour, body)
+		if out then
+			return out
+		end
+		local indent, word = body:match("^(%s*)(%a[%a ]*)$")
+		return word and t.tags[word] and colour .. indent .. t.tags[word] or text
+	elseif colour == "" and body:match("^%s*%^x7F7F7F[^:]+$") then
+		local indent, rest = body:match("^(%s*)%^x7F7F7F(.*)$")
+		return indent .. TAG_COLOUR .. tipTags(t, rest)
+	end
+	local effect = grantedEffect and t.effects[grantedEffect.id]
+	if not effect then
+		return text
+	end
+	if colour == DESC_COLOUR then
+		-- 1.0 descriptions that differ from PoB's (older) text stay English: the Chinese would
+		-- describe a different mechanic than the numbers PoB shows next to it.
+		local d = effect.description
+		if d and d.zh_hans and grantedEffect.description and spaces(grantedEffect.description) == spaces(d.en) and spaces(body) == spaces(d.en) then
+			return colour .. d.zh_hans
+		end
+		return text
+	end
+	return localizeWith(text, effect.lines, effect.quality)
+end
+
+-- Tooltip wrapper for GemTooltip.lua. English mode gets the tooltip itself back.
+local wrapped = setmetatable({ }, { __mode = "k" })
+function M.gemTooltip(tooltip, grantedEffect)
+	if not M.enabled or not gemTips() then
+		return tooltip
+	end
+	local inner = wrapped[tooltip] and wrapped[tooltip].tooltip or tooltip
+	local function addLine(self, size, text, ...)
+		return inner:AddLine(size, M.gemTooltipLine(text, grantedEffect), ...)
+	end
+	local proxy = setmetatable({ }, {
+		__index = function(_, key)
+			if key == "AddLine" then
+				return addLine
+			end
+			return inner[key]
+		end,
+		__newindex = inner,
+	})
+	wrapped[proxy] = { tooltip = inner }
+	return proxy
+end
+
 return M

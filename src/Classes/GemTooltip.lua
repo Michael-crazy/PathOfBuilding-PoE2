@@ -43,6 +43,7 @@ local function getDisplayInstance(gemInstance)
 end
 
 local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, addReq, levelRange)
+	tooltip = terms.gemTooltip(tooltip, grantedEffect)
 	local fontSizeBig = getFontSizes()
 	local displayInstance = getDisplayInstance(gemInstance)
 	local levelStats = grantedEffect.levels[levelRange and 1 or displayInstance.level] or { }
@@ -224,6 +225,7 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 end
 
 local function addStatSetInfo(tooltip, build, gemInstance, grantedEffect, statSet, noLabel, index, levelRange)
+	tooltip = terms.gemTooltip(tooltip, grantedEffect)
 	local fontSizeBig, fontSizeTitle = getFontSizes()
 	local displayInstance = getDisplayInstance(gemInstance)
 	local includeAltQualityStats = build.calcsTab.mainEnv.modDB:Flag(nil, "GemlingQuality")
@@ -277,6 +279,7 @@ local function addEffectStats(tooltip, build, gemInstance, grantedEffect, noLabe
 end
 
 local function addQualityRangeInfo(tooltip, build, grantedEffect, addedHeader, includeAltQualityStats)
+	tooltip = terms.gemTooltip(tooltip, grantedEffect)
 	-- Quality ranges are tree-only. SkillsTab shows the 20 quality value separately, but tree nodes need the 0-20 range inline.
 	local qualityStats = { }
 	for _, stat in ipairs(grantedEffect.qualityStats or { }) do
@@ -333,6 +336,7 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 
 	local grantedEffect = gemInstance.gemData.grantedEffect
 	local additionalEffects = gemInstance.gemData.additionalGrantedEffects
+	tooltip = terms.gemTooltip(tooltip, grantedEffect)
 
 	if grantedEffect.isLineage then
 		tooltip.isUniqueGem = true
