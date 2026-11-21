@@ -1,0 +1,32 @@
+﻿PoE2 助手 v0.1.0
+
+用法
+1. 先退出旧版助手（托盘图标 → 退出），以免两个助手抢快捷键。
+2. 双击“启动中文PoB.cmd”。PoB 以简体中文打开，游戏内助手在后台启动，托盘里出现它的图标。
+3. 在 PoB 里打开（或导入）要用的 BD。助手评估的是 PoB 当前打开的 BD，没保存的修改也算在内；
+   PoB 关着时用最近打开的 BD 文件。BD 默认存在 PoB\Builds，可在 PoB 的“选项”里改 BD 目录。
+4. 进游戏，鼠标指向背包、仓库或市集里的装备，按 Ctrl+Shift+D，弹出中文评估浮层。
+   腾讯服需要管理员权限时，助手会提示，点按钮经 UAC 以管理员重启。
+5. 关掉 PoB，助手随之退出。
+
+更新
+- PoB 启动时在后台检查更新，左下角出现“更新已就绪”时点它，再点“更新”。PoB 会关闭、替换文件后自动重开；
+  也可以点左下角“检查更新”手动检查。左下角显示当前版本号。
+- 更新只替换程序文件，你的 BD（PoB\Builds）和设置（PoB\Settings.xml、助手设置）不受影响。
+- 助手有新版本时要下载一个较大的文件（约 150 MB），只改 PoB 时只下载改动的文件。
+
+在 AI 助手里问 BD（POBG，MCP）
+- 双击“显示MCP配置.cmd”，按你用的客户端照着加一次配置，重启客户端。列出了 Claude Code、Claude 桌面版、
+  Cursor、VS Code、Gemini CLI、Codex CLI、ChatGPT 桌面版、Cherry Studio 的写法，内容同时存到 PoB\MCP配置.txt；
+  其他支持本地（stdio）MCP 的客户端按“通用”一节填命令和参数。挪动文件夹后要重新运行它并更新配置。
+- 之后可以用中文问：技能、天赋、装备词缀、章节与引路石；让它出一个 BD（带 PoB 导入码）；
+  或问“我 PoB 里当前 BD 的 DPS 和抗性”。数字由包里的 PoB 引擎计算：PoB 开着时用当前打开的 BD
+  （含未保存的修改），关着时用最近打开的 BD 文件。
+- 资料来自 poe2db.tw（简体中文，CC BY-NC-SA）、Path of Building 与 poe.ninja，见 PoB\pobg\README.zh-CN.md。
+- 更新 Python 或 POBG 依赖时，如果 AI 客户端正开着 POBG，要先关掉客户端再更新。
+
+说明
+- 包里自带 Python（官方嵌入版），不需要另装。
+- 助手的设置和日志在 %APPDATA%\exiled-exchange-2，与旧版助手共用。
+- 不要把这个文件夹放在需要管理员权限才能写入的位置（如 C:\Program Files），否则无法更新。
+- 许可：本项目代码 MIT，编年史数据 CC BY-NC-SA（仅限非商业），第三方组件见 PoB\licenses。

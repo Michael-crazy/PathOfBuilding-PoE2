@@ -1,0 +1,4 @@
+# Marks a PoE2 assistant package: PoB keeps user data next to the scripts and no
+# upstream updates, but turns developer-only behaviour off (banner, dev autosave,
+# Alt debug info, F5/F6, ...; src/Launch.lua and the launch.assistantPackage checks).
+# Delete this file to get upstream dev mode back.

@@ -1,0 +1,10 @@
+{
+  "command": "../python/python.exe",
+  "args": [
+    "-B",
+    "backend/scripts/assistant_backend.py",
+    "--engine",
+    "."
+  ],
+  "cwd": ".."
+}
