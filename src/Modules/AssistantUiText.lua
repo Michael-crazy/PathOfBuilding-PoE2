@@ -1234,8 +1234,37 @@ M.joinRules = {
         local out = title and piece(title)
         return out and version .. out
     end,
-    -- Comma-joined names: "Foe Rosary, Stellar Amulet, Amulet" (power report items); every
-    -- part that has a name is replaced, the rest (rare names) is kept.
+    -- Item names "Hate Chant, Chiming Staff", in the power report with ", Weapon 1" after them
+    -- (user decision 2026-11-21, #23): uniques by their PoE2DB name; rare and magic random names
+    -- have no translation and are kept, followed by the PoE2DB base name ("Hate Chant 鸣谐长杖").
+    function(text)
+        local title, base, slot = text:match("^(.-), (.-), (.-)$")
+        if not title then
+            title, base = text:match("^(.-), (.+)$")
+        end
+        if not title or title == "" then
+            return nil
+        end
+        local slotOut = slot and (piece(slot) or slotName(slot))
+        if slot and not slotOut then
+            return nil
+        end
+        terms = terms or LoadModule("Modules/AssistantTerms")
+        local name = terms.uniqueName(title)
+        if name == title then
+            local zhBase = terms.baseName(base)
+            if zhBase == base then
+                return nil
+            end
+            name = title .. " " .. zhBase
+            for word in title:gmatch("%a+") do
+                M.keptWords[word] = true
+            end
+        end
+        return name .. (slotOut and ", " .. slotOut or "")
+    end,
+    -- Comma-joined names: every part that has a name is replaced (all of them, or the line
+    -- stays English, see leftover below).
     function(text)
         if not text:find(", ", 1, true) then
             return nil
@@ -1250,13 +1279,14 @@ M.joinRules = {
     end,
 }
 local joining = 0
+M.keptWords = { }
 -- A joined result that still has an English word is not shown: a line is either Chinese or left
 -- as PoB wrote it, never half and half ("Average: Modifiers will grant ..." -> "平均：Modifiers ...").
 -- Abbreviations and Roman numerals in skill names are not words here.
 local keptWords = { DPS = true, EHP = true, PoB = true, PoE = true, BD = true, ES = true, AoE = true }
 local function leftover(text)
     for word in text:gsub("%^x%x%x%x%x%x%x", " "):gsub("%^%d", " "):gmatch("%a+") do
-        if #word >= 3 and not keptWords[word] and not word:match("^[IVX]+$") then
+        if #word >= 3 and not keptWords[word] and not M.keptWords[word] and not word:match("^[IVX]+$") then
             return true
         end
     end
@@ -1310,6 +1340,9 @@ function M.joined(text)
         return text
     end
     local colour, plain = splitColour(text)
+    if joining == 0 then
+        M.keptWords = { } -- rare item names a rule kept on purpose, for leftover()
+    end
     joining = joining + 1
     local ok, out = pcall(function()
         -- Inner colour codes: segment by segment first, so the codes stay where they were.
