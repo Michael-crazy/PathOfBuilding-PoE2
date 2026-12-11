@@ -1,10 +1,10 @@
 {
-  "version": "0.1.0",
-  "date": "2026/11/21",
-  "project_commit": "58aca536ca9247b319fcf469d6fef0e0d56fc29f",
+  "version": "0.1.1",
+  "date": "2026/12/11",
+  "project_commit": "bfb9fa636755d916281fbac492c87194bd5c070b",
   "project_dirty": false,
-  "pob_commit": "ef1793233e94ae5c92122f21e0927a1d29cd748c",
-  "ee2_commit": "fdddf1c9cd81c1d12cc39e7d58cb3bca1d5c3345",
+  "pob_commit": "74e3be7327759e0d7a6fc79ab543a09e29ed3b23",
+  "ee2_commit": "adde5a539263fd95017301db8202871bc835d55e",
   "pobg_commit": "0f6366e99097f6cd6c83158a0a4a778fe4c7bca1",
   "python": {
     "version": "3.12.10",
@@ -14,6 +14,6 @@
   "update": {
     "branch": "assistant-release",
     "files": "https://raw.githubusercontent.com/Michael-crazy/PathOfBuilding-PoE2/{branch}/",
-    "assistant": "https://github.com/Michael-crazy/PoE2-Build-Assistant/releases/download/v0.1.0/assistant-fdddf1c9cd81.zip"
+    "assistant": "https://github.com/Michael-crazy/PoE2-Build-Assistant/releases/download/v0.1.1/assistant-adde5a539263.zip"
   }
 }
