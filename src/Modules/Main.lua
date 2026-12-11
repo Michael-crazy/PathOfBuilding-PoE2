@@ -1071,6 +1071,7 @@ function main:OpenOptionsPopup(savedState)
 	controls.betaTest = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 20 }, "^7Opt-in to weekly beta test builds:", function(state)
 		self.betaTest = state
 	end)
+	controls.betaTest.shown = false -- PoE2 assistant (R06): no beta branch; see the save handler
 
 	nextRow()
 	controls.edgeSearchHighlight = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 20 }, "^7Show search circles at viewport edge", function(state)
@@ -1243,9 +1244,9 @@ function main:OpenOptionsPopup(savedState)
 		if self.mode == "LIST" then
 			self.modes.LIST:BuildList()
 		end
-		if not launch.devMode then
-			main:SetManifestBranch(self.betaTest and "beta" or "master")
-		end
+		-- PoE2 assistant (R06): releases come from one branch (assistant-release). Upstream sets the
+		-- manifest's branch to "master"/"beta" here; with that, the next update fetched upstream's
+		-- English build and deleted the assistant's files. Leave the manifest alone.
 		SetDPIScaleOverridePercent(self.dpiScaleOverridePercent)
 		assistantOptions.Save()
 		main:ClosePopup()
