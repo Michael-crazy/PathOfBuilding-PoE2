@@ -7,6 +7,11 @@
 --   {"protocol":"pob-command/1","seq":N,"status":"added"|"exists"|"error",...}
 -- "add-item" adds the item to the build's item list without equipping it and
 -- selects it there; the build becomes unsaved and is never written here.
+-- "replace-item" (M12) also equips it in the slot the overlay names
+-- ({"slot":"Ring 1",...}; also "Weapon 1 Swap", "Jewel <node>") with one undo state for both, so Ctrl+Z on the
+-- items tab puts the previous item back and takes the new one off the list:
+--   {"status":"replaced"|"equipped"|"error","itemId","slot","previous"}
+-- "equipped": the same item already is in that slot (nothing changed).
 --
 -- SimpleGraphic stops running frames while the window is in the background
 -- (ui_main.cpp Frame) unless a Lua coroutine is suspended, so while a build is
@@ -121,6 +126,69 @@ local function addItem(build, text)
 	return { status = "added", itemId = item.id }
 end
 
+-- The item in the list with the same raw text, or the new item added to it.
+local function findOrAdd(itemsTab, item)
+	local raw = item:BuildRaw()
+	for _, id in ipairs(itemsTab.itemOrderList) do
+		local existing = itemsTab.items[id]
+		if existing and existing:BuildRaw() == raw then
+			return existing, false
+		end
+	end
+	itemsTab:AddItem(item, true) -- noAutoEquip: equipped below, in the named slot only
+	return item, true
+end
+
+local function itemSummary(item)
+	if not item then
+		return nil
+	end
+	return { name = item.name, title = item.title, baseName = item.baseName, rarity = item.rarity }
+end
+
+local function replaceItem(build, text, slotName)
+	local itemsTab = build.itemsTab
+	local slot = type(slotName) == "string" and itemsTab.slots[slotName]
+	if not slot then
+		return { status = "error", code = "unknown-slot", message = "PoB 没有这个槽位：" .. tostring(slotName) }
+	end
+	local item = new("Item"):Item(text)
+	if not item.base then
+		return { status = "error", code = "unknown-base", message = "PoB 不认识这件装备的基底，无法替换" }
+	end
+	-- Weapon swap slots count while the items tab shows the other weapon set;
+	-- other slots must be in use (Ring 3 needs its passive, for example).
+	if not slot.weaponSet and not slot:GetProperty("shown") then
+		return { status = "error", code = "slot-unavailable", message = "当前 BD 没有启用这个槽位，无法替换" }
+	end
+	if not itemsTab:IsItemValidForSlot(item, slotName) then
+		return { status = "error", code = "slot-mismatch", message = "这件装备不能放进这个槽位" }
+	end
+	local previous = itemsTab.items[slot.selItemId]
+	local target, added = findOrAdd(itemsTab, item)
+	if previous and previous.id == target.id then
+		selectItem(itemsTab, target.id)
+		return { status = "equipped", itemId = target.id, slot = slotName }
+	end
+	slot:SetSelItemId(target.id)
+	-- As PoB's own equipping (ItemsTab:EquipItemInSet): a two-handed weapon
+	-- takes the off hand item off.
+	local offHand = slot.weaponSet and itemsTab.slots[slotName:gsub("Weapon 1", "Weapon 2")]
+	local displaced
+	if offHand and offHand ~= slot and itemsTab.items[offHand.selItemId]
+			and not itemsTab:IsItemValidForSlot(itemsTab.items[offHand.selItemId], offHand.slotName) then
+		displaced = itemSummary(itemsTab.items[offHand.selItemId])
+		displaced.slot = offHand.slotName
+		offHand:SetSelItemId(0)
+	end
+	itemsTab:PopulateSlots()
+	itemsTab:AddUndoState() -- one state for list and slot; marks the build unsaved
+	build.buildFlag = true
+	selectItem(itemsTab, target.id)
+	return { status = "replaced", itemId = target.id, slot = slotName, added = added,
+		previous = itemSummary(previous), displaced = displaced }
+end
+
 local function run(build, request)
 	if type(request) ~= "table" or request.protocol ~= PROTOCOL or type(request.seq) ~= "number" then
 		return nil
@@ -129,6 +197,9 @@ local function run(build, request)
 	if request.command == "add-item" and type(request.item_text) == "string" then
 		local ok, value = pcall(addItem, build, request.item_text)
 		result = ok and value or { status = "error", code = "add-failed", message = "PoB 加入装备时出错：" .. tostring(value) }
+	elseif request.command == "replace-item" and type(request.item_text) == "string" then
+		local ok, value = pcall(replaceItem, build, request.item_text, request.slot)
+		result = ok and value or { status = "error", code = "replace-failed", message = "PoB 替换装备时出错：" .. tostring(value) }
 	else
 		result = { status = "error", code = "unknown-command", message = "PoB 不认识这个命令：" .. tostring(request.command) }
 	end
