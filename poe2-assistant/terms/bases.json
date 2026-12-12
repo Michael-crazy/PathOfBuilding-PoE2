@@ -40,6 +40,10 @@
    "zh_hans": "信徒之衣",
    "zh_hant": "信徒之衣"
   },
+  "Adorned Coat": {
+   "zh_hans": "华丽外套",
+   "zh_hant": "飾裝大衣"
+  },
   "Adorned Gloves": {
    "zh_hans": "华饰手套",
    "zh_hant": "奢華手套"
@@ -55,6 +59,10 @@
   "Aegis Quarterstaff": {
    "zh_hans": "神盾节杖",
    "zh_hant": "神禦細杖"
+  },
+  "Aeonic Quarterstaff": {
+   "zh_hans": "亘古节杖",
+   "zh_hant": "亙古細杖"
   },
   "Aged Cuffs": {
    "zh_hans": "风霜袖带",
@@ -96,6 +104,10 @@
    "zh_hans": "紫晶戒指",
    "zh_hant": "紫晶戒指"
   },
+  "Amphora Trap": {
+   "zh_hans": "土罐陷阱",
+   "zh_hant": "陶罐陷阱"
+  },
   "Ancestor Tower Shield": {
    "zh_hans": "先祖塔盾",
    "zh_hant": "先祖塔盾"
@@ -103,6 +115,10 @@
   "Ancestral Mail": {
    "zh_hans": "先祖锁甲",
    "zh_hant": "先祖鎖甲"
+  },
+  "Ancestral Sword": {
+   "zh_hans": "先祖之剑",
+   "zh_hant": "先祖之劍"
   },
   "Ancestral Tiara": {
    "zh_hans": "先祖冠冕",
@@ -124,10 +140,6 @@
    "zh_hans": "远古护手",
    "zh_hant": "遠古護手"
   },
-  "Ancient Greatblade": {
-   "zh_hans": "上古巨剑",
-   "zh_hant": "遠古巨刃"
-  },
   "Ancient Leggings": {
    "zh_hans": "远古护腿",
    "zh_hant": "遠古護腿"
@@ -143,6 +155,10 @@
   "Ancient Visor": {
    "zh_hans": "远古面甲",
    "zh_hant": "遠古護面盔"
+  },
+  "Anemic Flask": {
+   "zh_hans": "贫血药剂",
+   "zh_hant": "貧血藥劑"
   },
   "Anima Quarterstaff": {
    "zh_hans": "心能节杖",
@@ -164,21 +180,17 @@
    "zh_hans": "使徒护腿",
    "zh_hant": "使徒護腿"
   },
-  "Arcane Dirk": {
-   "zh_hans": "秘术短匕",
-   "zh_hant": "奧術短刀"
-  },
   "Arcane Raiment": {
    "zh_hans": "秘法之衣",
    "zh_hant": "奧術之衣"
   },
+  "Arced Blade": {
+   "zh_hans": "弧刃长剑",
+   "zh_hant": "弧形彎刀"
+  },
   "Arced Claw": {
    "zh_hans": "弧形利爪",
    "zh_hant": "弧形爪"
-  },
-  "Arced Longsword": {
-   "zh_hans": "弧刃长剑",
-   "zh_hant": "弧形長劍"
   },
   "Arched Greataxe": {
    "zh_hans": "弧刃大斧",
@@ -192,17 +204,13 @@
    "zh_hans": "弧影节杖",
    "zh_hant": "電弧細杖"
   },
-  "Armoured Cap": {
-   "zh_hans": "覆甲帽",
-   "zh_hant": "裝甲便帽"
+  "Arming Longsword": {
+   "zh_hans": "护身长剑",
+   "zh_hant": "武裝長劍"
   },
   "Armoured Claw": {
    "zh_hans": "重装利爪",
    "zh_hant": "裝甲爪"
-  },
-  "Armoured Vest": {
-   "zh_hans": "铠装背心",
-   "zh_hant": "裝甲背心"
   },
   "Aromatic Sceptre": {
    "zh_hans": "芳香权杖",
@@ -215,6 +223,10 @@
   "Arrayed Focus": {
    "zh_hans": "排列法器",
    "zh_hant": "陣列法器"
+  },
+  "Arsonist's Trap": {
+   "zh_hans": "纵火陷阱",
+   "zh_hant": "縱火陷阱"
   },
   "Artillery Bow": {
    "zh_hans": "轰击弓",
@@ -272,6 +284,10 @@
    "zh_hans": "碧蓝项链",
    "zh_hant": "蒼藍項鍊"
   },
+  "Balanced Longsword": {
+   "zh_hans": "平衡长剑",
+   "zh_hant": "平衡長劍"
+  },
   "Bandage Wraps": {
    "zh_hans": "绷带裹手",
    "zh_hant": "繃帶裹手"
@@ -324,6 +340,14 @@
    "zh_hans": "护身节杖",
    "zh_hant": "屏障細杖"
   },
+  "Basket Trap": {
+   "zh_hans": "篮式陷阱",
+   "zh_hant": "編籠陷阱"
+  },
+  "Bastard Sword": {
+   "zh_hans": "步兵巨剑",
+   "zh_hant": "半手劍"
+  },
   "Bastion Sabatons": {
    "zh_hans": "坚城壁垒战靴",
    "zh_hant": "堅堡鎧靴"
@@ -347,6 +371,10 @@
   "Bearskin Mantle": {
    "zh_hans": "熊皮斗篷",
    "zh_hant": "熊皮披肩"
+  },
+  "Belted Coat": {
+   "zh_hans": "束带外套",
+   "zh_hant": "束帶外套"
   },
   "Biostatic Ring": {
    "zh_hans": "生息戒指",
@@ -384,6 +412,10 @@
    "zh_hans": "嵌刃便鞋",
    "zh_hant": "片狀輕鞋"
   },
+  "Bladed Spear": {
+   "zh_hans": "剑刃长矛",
+   "zh_hant": "劍刃長矛"
+  },
   "Bladed Trap": {
    "zh_hans": "利刃陷阱",
    "zh_hant": "刀刃陷阱"
@@ -399,10 +431,6 @@
   "Bleak Crossbow": {
    "zh_hans": "刺骨战弩",
    "zh_hant": "無情十字弓"
-  },
-  "Blessed Claymore": {
-   "zh_hans": "蒙福大剑",
-   "zh_hant": "祝福大劍"
   },
   "Bloodletting Dagger": {
    "zh_hans": "放血匕首",
@@ -480,6 +508,10 @@
    "zh_hans": "分叉战矛",
    "zh_hant": "分支長矛"
   },
+  "Brazier Trap": {
+   "zh_hans": "火盆陷阱",
+   "zh_hant": "火盆陷阱"
+  },
   "Breach Ring": {
    "zh_hans": "裂隙戒指",
    "zh_hant": "裂痕戒指"
@@ -495,10 +527,6 @@
   "Brimmed Helm": {
    "zh_hans": "宽沿之盔",
    "zh_hant": "邊緣之盔"
-  },
-  "Broad Greatsword": {
-   "zh_hans": "阔刃巨剑",
-   "zh_hant": "闊刃巨劍"
   },
   "Broad Spear": {
    "zh_hans": "宽首长矛",
@@ -612,6 +640,10 @@
    "zh_hans": "易形魔符",
    "zh_hant": "變形魔符"
   },
+  "Charged Dirk": {
+   "zh_hans": "充能短剑",
+   "zh_hant": "充能短劍"
+  },
   "Charmed Shoes": {
    "zh_hans": "魅力便鞋",
    "zh_hant": "護符輕鞋"
@@ -620,9 +652,17 @@
    "zh_hans": "焦痕短剑",
    "zh_hant": "焦黑短劍"
   },
+  "Chieftain Bow": {
+   "zh_hans": "酋长之弓",
+   "zh_hant": "酋長長弓"
+  },
   "Chieftain Cuirass": {
    "zh_hans": "酋长胸甲",
    "zh_hant": "酋長胸甲"
+  },
+  "Chieftain Sword": {
+   "zh_hans": "酋长之剑",
+   "zh_hant": "酋長長劍"
   },
   "Chiming Staff": {
    "zh_hans": "鸣谐长杖",
@@ -631,6 +671,10 @@
   "Chiseled Targe": {
    "zh_hans": "镌凿圆盾",
    "zh_hant": "鑿刻圓盾"
+  },
+  "Chronal Sceptre": {
+   "zh_hans": "时序权杖",
+   "zh_hant": "時序權杖"
   },
   "Cinched Boots": {
    "zh_hans": "束带长靴",
@@ -660,6 +704,10 @@
    "zh_hans": "黏土陷阱",
    "zh_hant": "黏土陷阱"
   },
+  "Claymore": {
+   "zh_hans": "双刃砍刀",
+   "zh_hant": "雙手大劍"
+  },
   "Cleansing Charm": {
    "zh_hans": "净化咒符",
    "zh_hant": "淨化護符"
@@ -672,6 +720,10 @@
    "zh_hans": "披风锁甲",
    "zh_hant": "斗篷鎖甲"
   },
+  "Clockwork Trap": {
+   "zh_hans": "发条陷阱",
+   "zh_hant": "發條陷阱"
+  },
   "Closed Helm": {
    "zh_hans": "封闭之盔",
    "zh_hant": "緊閉之盔"
@@ -679,10 +731,6 @@
   "Coiled Buckler": {
    "zh_hans": "盘曲轻盾",
    "zh_hant": "盤繞輕盾"
-  },
-  "Coiled Trap": {
-   "zh_hans": "盘曲陷阱",
-   "zh_hant": "纏繞陷阱"
   },
   "Colossal Life Flask": {
    "zh_hans": "高阶生命药剂",
@@ -716,6 +764,10 @@
    "zh_hans": "罪孽魔符",
    "zh_hant": "譴責魔符"
   },
+  "Conduit Trap": {
+   "zh_hans": "导管陷阱",
+   "zh_hant": "導能陷阱"
+  },
   "Conjurer Mantle": {
    "zh_hans": "咒者斗篷",
    "zh_hant": "巫術師披肩"
@@ -723,6 +775,10 @@
   "Conqueror Plate": {
    "zh_hans": "霸王战铠",
    "zh_hant": "征服者鎧甲"
+  },
+  "Conscripted Instrument": {
+   "zh_hans": "征召之器",
+   "zh_hant": "徵召樂器"
   },
   "Construct Crossbow": {
    "zh_hans": "构造战弩",
@@ -772,6 +828,10 @@
    "zh_hans": "匿踪兜帽",
    "zh_hant": "隱蔽兜帽"
   },
+  "Covetous Blade": {
+   "zh_hans": "贪欲之刃",
+   "zh_hant": "貪婪之劍"
+  },
   "Cowled Helm": {
    "zh_hans": "掩面之盔",
    "zh_hant": "斗篷之盔"
@@ -783,6 +843,10 @@
   "Crescent Axe": {
    "zh_hans": "月牙斧",
    "zh_hant": "新月斧"
+  },
+  "Crescent Dagger": {
+   "zh_hans": "新月匕首",
+   "zh_hant": "新月匕首"
   },
   "Crescent Quarterstaff": {
    "zh_hans": "月牙节杖",
@@ -876,6 +940,10 @@
    "zh_hans": "重装战弩",
    "zh_hant": "笨重十字弓"
   },
+  "Cursed Blade": {
+   "zh_hans": "诅咒之刃",
+   "zh_hant": "詛咒之刃"
+  },
   "Cursespeaker's Robe": {
    "zh_hans": "诅咒术士长袍",
    "zh_hant": "詛咒語者長袍"
@@ -895,10 +963,6 @@
   "Dark Staff": {
    "zh_hans": "暗黑长杖",
    "zh_hant": "黑暗長杖"
-  },
-  "Dart Trap": {
-   "zh_hans": "飞镖陷阱",
-   "zh_hant": "飛鏢陷阱"
   },
   "Dastard Armour": {
    "zh_hans": "懦夫护甲",
@@ -960,6 +1024,10 @@
    "zh_hans": "苍凉战弩",
    "zh_hant": "蒼涼十字弓"
   },
+  "Destroyer Mitts": {
+   "zh_hans": "毁灭护手",
+   "zh_hant": "殘毀手套"
+  },
   "Detailed Mitts": {
    "zh_hans": "精工护手",
    "zh_hant": "精細長手套"
@@ -971,10 +1039,6 @@
   "Devouring Sceptre": {
    "zh_hans": "吞噬权杖",
    "zh_hant": "吞噬權杖"
-  },
-  "Devout Garb": {
-   "zh_hans": "虔心束衣",
-   "zh_hant": "虔誠裝束"
   },
   "Diamond": {
    "zh_hans": "宝钻",
@@ -1024,6 +1088,10 @@
    "zh_hans": "恐惧手斧",
    "zh_hant": "驚懼符文"
   },
+  "Dread Longsword": {
+   "zh_hans": "恐惧长剑",
+   "zh_hant": "恐懼長劍"
+  },
   "Dreaming Quarterstaff": {
    "zh_hans": "梦境节杖",
    "zh_hant": "夢境細杖"
@@ -1039,6 +1107,10 @@
   "Druidic Focus": {
    "zh_hans": "德鲁伊法器",
    "zh_hant": "德魯伊法器"
+  },
+  "Druidic Staff": {
+   "zh_hans": "德鲁伊长杖",
+   "zh_hant": "德魯伊長杖"
   },
   "Dualstring Bow": {
    "zh_hans": "双弦弓",
@@ -1087,10 +1159,6 @@
   "Elegant Crossbow": {
    "zh_hans": "典雅战弩",
    "zh_hant": "優雅十字弓"
-  },
-  "Elegant Focus": {
-   "zh_hans": "优雅法器",
-   "zh_hant": "高雅法器"
   },
   "Elegant Glaive": {
    "zh_hans": "典雅战刃",
@@ -1224,6 +1292,10 @@
    "zh_hans": "长柄战斧",
    "zh_hant": "加長砍斧"
   },
+  "Extravagant Crossbow": {
+   "zh_hans": "奢华战弩",
+   "zh_hant": "奢華十字弓"
+  },
   "Face Mask": {
    "zh_hans": "覆颜面具",
    "zh_hant": "護臉之面"
@@ -1284,6 +1356,10 @@
    "zh_hans": "羽饰冠冕",
    "zh_hant": "羽毛頭冠"
   },
+  "Featherweight Boots": {
+   "zh_hans": "轻羽长靴",
+   "zh_hant": "羽翼輕鞋"
+  },
   "Felled Greatclub": {
    "zh_hans": "伐采巨棍",
    "zh_hant": "墮落巨棍棒"
@@ -1316,9 +1392,9 @@
    "zh_hans": "石拳",
    "zh_hant": "磐石之拳"
   },
-  "Flanged Greatblade": {
-   "zh_hans": "焰刃巨剑",
-   "zh_hant": "凸緣巨刃"
+  "Flamberge": {
+   "zh_hans": "焰形长剑",
+   "zh_hant": "焰形巨劍"
   },
   "Flanged Mace": {
    "zh_hans": "钉头锤",
@@ -1343,6 +1419,10 @@
   "Flexile Sabatons": {
    "zh_hans": "灵便战靴",
    "zh_hant": "易曲鎧靴"
+  },
+  "Flourished Longsword": {
+   "zh_hans": "华彩长剑",
+   "zh_hant": "華飾長劍"
   },
   "Flowing Raiment": {
    "zh_hans": "飘逸之衣",
@@ -1544,6 +1624,10 @@
    "zh_hans": "金色之刃",
    "zh_hant": "黃金之刃"
   },
+  "Golden Bracers": {
+   "zh_hans": "黄金臂甲",
+   "zh_hant": "黃金臂甲"
+  },
   "Golden Caligae": {
    "zh_hans": "黄金缠鞋",
    "zh_hant": "黃金纏鞋"
@@ -1555,6 +1639,10 @@
   "Golden Flame": {
    "zh_hans": "黄金圣炎",
    "zh_hant": "黃金聖炎"
+  },
+  "Golden Greaves": {
+   "zh_hans": "金色护胫",
+   "zh_hant": "黃金脛甲"
   },
   "Golden Hoop": {
    "zh_hans": "金环",
@@ -1571,6 +1659,14 @@
   "Golden Obi": {
    "zh_hans": "金羽腰带",
    "zh_hant": "金羽腰帶"
+  },
+  "Golden Plate": {
+   "zh_hans": "金耀之铠",
+   "zh_hant": "黃金鎧甲"
+  },
+  "Golden Shield": {
+   "zh_hans": "金辉盾牌",
+   "zh_hant": "黃金盾牌"
   },
   "Golden Targe": {
    "zh_hans": "耀金圆盾",
@@ -1600,6 +1696,10 @@
    "zh_hans": "哥特节杖",
    "zh_hant": "歌德細杖"
   },
+  "Gothic Sword": {
+   "zh_hans": "哥特长剑",
+   "zh_hant": "歌德長劍"
+  },
   "Graceful Quarterstaff": {
    "zh_hans": "风雅节杖",
    "zh_hant": "優雅細杖"
@@ -1623,10 +1723,6 @@
   "Grand Manchettes": {
    "zh_hans": "恢弘袖口",
    "zh_hant": "宏偉手鐲"
-  },
-  "Grand Mitts": {
-   "zh_hans": "堂皇护手",
-   "zh_hant": "宏偉長手套"
   },
   "Grand Regalia": {
    "zh_hans": "恢弘盛装",
@@ -1671,6 +1767,10 @@
   "Greatmace": {
    "zh_hans": "狼牙巨锤",
    "zh_hant": "巨釘錘"
+  },
+  "Greatsword": {
+   "zh_hans": "双手巨剑",
+   "zh_hant": "宏偉巨劍"
   },
   "Grim Gloves": {
    "zh_hans": "冷酷手套",
@@ -1780,6 +1880,10 @@
    "zh_hans": "重型战铠",
    "zh_hant": "重型鎧甲"
   },
+  "Heavy Trap": {
+   "zh_hans": "重型陷阱",
+   "zh_hant": "重型陷阱"
+  },
   "Hefty Quarterstaff": {
    "zh_hans": "沉重节杖",
    "zh_hant": "堅固細杖"
@@ -1808,6 +1912,10 @@
    "zh_hans": "凿制之面",
    "zh_hant": "粗製之面"
   },
+  "Hexed Blade": {
+   "zh_hans": "巫蛊之刃",
+   "zh_hant": "詛咒之刃"
+  },
   "Hexer's Robe": {
    "zh_hans": "魔蛊长袍",
    "zh_hant": "咒術師長袍"
@@ -1816,9 +1924,17 @@
    "zh_hans": "神祝连枷",
    "zh_hant": "神聖鏈錘"
   },
+  "Holy Longsword": {
+   "zh_hans": "神祝长剑",
+   "zh_hant": "神聖長劍"
+  },
   "Homeguard Greathelm": {
    "zh_hans": "族卫巨盔",
    "zh_hant": "家園守衛巨盔"
+  },
+  "Honed Dagger": {
+   "zh_hans": "磨砺匕首",
+   "zh_hant": "砥鋒匕首"
   },
   "Hooded Mask": {
    "zh_hans": "兜帽之面",
@@ -1827,6 +1943,10 @@
   "Hook Axe": {
    "zh_hans": "钩斧",
    "zh_hant": "鉤斧"
+  },
+  "Hook Trap": {
+   "zh_hans": "钩式陷阱",
+   "zh_hant": "鉤索陷阱"
   },
   "Hooked Claw": {
    "zh_hans": "钩齿利爪",
@@ -1839,6 +1959,10 @@
   "Howling Talisman": {
    "zh_hans": "怒嚎魔符",
    "zh_hant": "狂嚎魔符"
+  },
+  "Hungering Longsword": {
+   "zh_hans": "饥渴长剑",
+   "zh_hant": "饑渴長劍"
   },
   "Hunter Hood": {
    "zh_hans": "猎者兜帽",
@@ -1876,9 +2000,13 @@
    "zh_hans": "帝国长袍",
    "zh_hant": "帝國長袍"
   },
-  "Incense Trap": {
-   "zh_hans": "熏香陷阱",
-   "zh_hant": "香爐陷阱"
+  "Imperial Sword": {
+   "zh_hans": "帝国长剑",
+   "zh_hant": "帝國之劍"
+  },
+  "Infernal Crossbow": {
+   "zh_hans": "炼狱战弩",
+   "zh_hant": "煉獄十字弓"
   },
   "Inquisitor Crown": {
    "zh_hans": "判官王冠",
@@ -1888,13 +2016,13 @@
    "zh_hans": "精巧纹章盾",
    "zh_hant": "錯綜紋章盾"
   },
+  "Intricate Crossbow": {
+   "zh_hans": "精工战弩",
+   "zh_hant": "錯綜十字弓"
+  },
   "Intricate Gloves": {
    "zh_hans": "精致手套",
    "zh_hant": "精妙手套"
-  },
-  "Intricate Trap": {
-   "zh_hans": "巧妙陷阱",
-   "zh_hant": "複雜陷阱"
   },
   "Invoking Belt": {
    "zh_hans": "祈求腰带",
@@ -1915,10 +2043,6 @@
   "Iron Flail": {
    "zh_hans": "钢铁连枷",
    "zh_hant": "鋼鐵鏈錘"
-  },
-  "Iron Greatsword": {
-   "zh_hans": "钢铁巨剑",
-   "zh_hant": "鍛鐵巨劍"
   },
   "Iron Greaves": {
    "zh_hans": "铁锻胫甲",
@@ -1980,6 +2104,10 @@
    "zh_hans": "锯齿战矛",
    "zh_hant": "鋸齒長矛"
   },
+  "Jaw Trap": {
+   "zh_hans": "颚式陷阱",
+   "zh_hant": "捕獸陷阱"
+  },
   "Jewelled Gloves": {
    "zh_hans": "宝石手套",
    "zh_hant": "寶石手套"
@@ -2012,17 +2140,21 @@
    "zh_hans": "卡古兰锻造锤",
    "zh_hant": "卡爾葛鍛造錘"
   },
+  "Kalguuran Shortsword": {
+   "zh_hans": "卡古兰短剑",
+   "zh_hant": "卡爾葛短劍"
+  },
   "Kamasan Tiara": {
    "zh_hans": "卡马萨冠冕",
    "zh_hant": "卡瑪薩頭冠"
   },
-  "Keen Greatsword": {
-   "zh_hans": "寒芒巨剑",
-   "zh_hant": "鋒利巨劍"
-  },
   "Keth Raiment": {
    "zh_hans": "克斯之衣",
    "zh_hant": "凱斯之衣"
+  },
+  "Khanda": {
+   "zh_hans": "坎达之剑",
+   "zh_hant": "坎達劍"
   },
   "Kinetic Ring": {
    "zh_hans": "动能戒指",
@@ -2036,9 +2168,9 @@
    "zh_hans": "骑士护手",
    "zh_hant": "騎士長手套"
   },
-  "Kris Knife": {
-   "zh_hans": "波刃小刀",
-   "zh_hant": "波刃刀"
+  "Kopis": {
+   "zh_hans": "双刃弯刀",
+   "zh_hant": "柯庇斯彎刀"
   },
   "Lace Hood": {
    "zh_hans": "花边兜帽",
@@ -2120,6 +2252,10 @@
    "zh_hans": "次级魔力药剂",
    "zh_hant": "低階魔力藥劑"
   },
+  "Lethal Trap": {
+   "zh_hans": "致命陷阱",
+   "zh_hant": "致命陷阱"
+  },
   "Leyline Focus": {
    "zh_hans": "荒凉原野法器",
    "zh_hant": "地脈法器"
@@ -2140,6 +2276,10 @@
    "zh_hans": "狮心胫甲",
    "zh_hant": "獅心脛甲"
   },
+  "Lithe Blade": {
+   "zh_hans": "轻盈之刃",
+   "zh_hant": "輕盈之刃"
+  },
   "Lizardscale Boots": {
    "zh_hans": "蜥鳞靴",
    "zh_hant": "蜥蜴鱗長靴"
@@ -2147,6 +2287,10 @@
   "Lizardscale Coat": {
    "zh_hans": "蜥鳞外套",
    "zh_hant": "蜥蜴鱗外套"
+  },
+  "Loaded Belt": {
+   "zh_hans": "满载腰带",
+   "zh_hant": "負載重腰"
   },
   "Long Belt": {
    "zh_hans": "加长腰带",
@@ -2184,9 +2328,9 @@
    "zh_hans": "奢华便鞋",
    "zh_hant": "奢華便鞋"
   },
-  "Magus Focus": {
-   "zh_hans": "术士法器",
-   "zh_hant": "瑪格思法器"
+  "Machete": {
+   "zh_hans": "开山砍刀",
+   "zh_hant": "彎刀"
   },
   "Magus Tiara": {
    "zh_hans": "术士冠冕",
@@ -2200,10 +2344,6 @@
    "zh_hans": "拆信刀",
    "zh_hant": "鎖甲破壞者"
   },
-  "Mail Coat": {
-   "zh_hans": "锁环外套",
-   "zh_hant": "鎖甲外套"
-  },
   "Mail Sabatons": {
    "zh_hans": "锁链战靴",
    "zh_hant": "鎖甲鎧靴"
@@ -2215,6 +2355,10 @@
   "Mailed Crown": {
    "zh_hans": "锁甲王冠",
    "zh_hant": "鎖甲之冠"
+  },
+  "Maji Platemail": {
+   "zh_hans": "众神板甲",
+   "zh_hant": "聖賢重鎧"
   },
   "Maji Talisman": {
    "zh_hans": "众神魔符",
@@ -2268,6 +2412,14 @@
    "zh_hans": "重型战矛",
    "zh_hant": "巨型長矛"
   },
+  "Masterwork Trap": {
+   "zh_hans": "大师陷阱",
+   "zh_hant": "傑作陷阱"
+  },
+  "Mechanised Trap": {
+   "zh_hans": "机械陷阱",
+   "zh_hant": "機械陷阱"
+  },
   "Medallion Trap": {
    "zh_hans": "纹章陷阱",
    "zh_hant": "獎章陷阱"
@@ -2296,6 +2448,10 @@
    "zh_hans": "匠工塔盾",
    "zh_hant": "金屬塔盾"
   },
+  "Midnight Dirk": {
+   "zh_hans": "午夜短剑",
+   "zh_hant": "午夜短劍"
+  },
   "Militant Bow": {
    "zh_hans": "军用战弓",
    "zh_hant": "好戰者之弓"
@@ -2308,9 +2464,17 @@
    "zh_hans": "熔火之锤",
    "zh_hant": "熔火之錘"
   },
+  "Molten Shortsword": {
+   "zh_hans": "熔岩短剑",
+   "zh_hant": "熔火短劍"
+  },
   "Monastic Garb": {
    "zh_hans": "修行束衣",
    "zh_hant": "僧侶裝束"
+  },
+  "Montante": {
+   "zh_hans": "蒙坦特剑",
+   "zh_hant": "蒙坦特大劍"
   },
   "Monument Greataxe": {
    "zh_hans": "丰碑大斧",
@@ -2327,6 +2491,10 @@
   "Morning Star": {
    "zh_hans": "流星锤",
    "zh_hant": "晨星"
+  },
+  "Mortuary Sword": {
+   "zh_hans": "殓骨之剑",
+   "zh_hant": "哀悼長劍"
   },
   "Mosaic Targe": {
    "zh_hans": "厚装圆盾",
@@ -2384,10 +2552,6 @@
    "zh_hans": "黑曜石匕首",
    "zh_hant": "黑曜石匕首"
   },
-  "Obsidian Greatsword": {
-   "zh_hans": "黑曜巨剑",
-   "zh_hant": "黑曜石巨劍"
-  },
   "Occultist Mantle": {
    "zh_hans": "秘术家斗篷",
    "zh_hant": "秘術披肩"
@@ -2424,6 +2588,10 @@
    "zh_hans": "丰裕手套",
    "zh_hant": "奢靡手套"
   },
+  "Oracular Focus": {
+   "zh_hans": "神谕法器",
+   "zh_hant": "神諭法器"
+  },
   "Orichalcum Spear": {
    "zh_hans": "奥利哈刚战矛",
    "zh_hant": "山銅長矛"
@@ -2448,6 +2616,14 @@
    "zh_hans": "华丽胫甲",
    "zh_hant": "華麗脛甲"
   },
+  "Ornate Knife": {
+   "zh_hans": "华丽小刀",
+   "zh_hant": "華麗獵刀"
+  },
+  "Ornate Longsword": {
+   "zh_hans": "华丽长剑",
+   "zh_hant": "華貴長劍"
+  },
   "Ornate Mitts": {
    "zh_hans": "华丽护手",
    "zh_hant": "華麗長手套"
@@ -2459,6 +2635,10 @@
   "Ornate Ringmail": {
    "zh_hans": "华饰环甲",
    "zh_hant": "華貴環甲"
+  },
+  "Overclad Armour": {
+   "zh_hans": "厚重护甲",
+   "zh_hant": "超載護甲"
   },
   "Padded Leggings": {
    "zh_hans": "衬垫绑腿",
@@ -2556,6 +2736,10 @@
    "zh_hans": "方阵塔盾",
    "zh_hant": "方陣塔盾"
   },
+  "Phantom Kris": {
+   "zh_hans": "幻影短剑",
+   "zh_hant": "幻影曲刃"
+  },
   "Pict Claw": {
    "zh_hans": "绘彩利爪",
    "zh_hant": "皮克特爪"
@@ -2576,9 +2760,9 @@
    "zh_hans": "虔信护腿",
    "zh_hant": "虔誠護腿"
   },
-  "Pious Sceptre": {
-   "zh_hans": "虔信权杖",
-   "zh_hant": "敬神權杖"
+  "Pious Quarterstaff": {
+   "zh_hans": "虔信节杖",
+   "zh_hant": "虔誠細杖"
   },
   "Plate Belt": {
    "zh_hans": "嵌板腰带",
@@ -2587,6 +2771,10 @@
   "Plate Gauntlets": {
    "zh_hans": "铁板护手",
    "zh_hant": "鎧甲護手"
+  },
+  "Plate Piercer": {
+   "zh_hans": "破甲刺刃",
+   "zh_hant": "穿甲匕首"
   },
   "Plated Buckler": {
    "zh_hans": "嵌板轻盾",
@@ -2608,13 +2796,13 @@
    "zh_hans": "坚铁护手",
    "zh_hant": "鎧甲長手套"
   },
-  "Plated Raiment": {
-   "zh_hans": "嵌板之衣",
-   "zh_hant": "鎧甲之衣"
-  },
   "Plated Vestments": {
    "zh_hans": "嵌板长衣",
    "zh_hant": "鎧甲法衣"
+  },
+  "Plumed Cap": {
+   "zh_hans": "羽饰便帽",
+   "zh_hant": "羽毛便帽"
   },
   "Plumed Focus": {
    "zh_hans": "彩羽法器",
@@ -2651,6 +2839,10 @@
   "Primed Quiver": {
    "zh_hans": "精工箭袋",
    "zh_hant": "灌注箭袋"
+  },
+  "Primordial Blade": {
+   "zh_hans": "始源之刃",
+   "zh_hant": "原始大劍"
   },
   "Primordial Wand": {
    "zh_hans": "始源法杖",
@@ -2691,6 +2883,10 @@
   "Rabid Talisman": {
    "zh_hans": "狂犬魔符",
    "zh_hant": "狂暴魔符"
+  },
+  "Radiant Focus": {
+   "zh_hans": "辉光法器",
+   "zh_hant": "輝耀法器"
   },
   "Raider Plate": {
    "zh_hans": "劫掠之铠",
@@ -2739,6 +2935,10 @@
   "Reaver Glaive": {
    "zh_hans": "掠夺者战刃",
    "zh_hant": "收割者長柄刀"
+  },
+  "Reckoner Jacket": {
+   "zh_hans": "清算外衣",
+   "zh_hant": "制裁者外衣"
   },
   "Recurve Bow": {
    "zh_hans": "反曲弓",
@@ -2820,9 +3020,17 @@
    "zh_hans": "环锁手甲",
    "zh_hant": "環鎖護手"
   },
-  "Rippled Greatsword": {
-   "zh_hans": "波纹巨剑",
-   "zh_hant": "波紋巨劍"
+  "Rippled Longsword": {
+   "zh_hans": "涟漪长剑",
+   "zh_hant": "波紋長劍"
+  },
+  "Ritual Dagger": {
+   "zh_hans": "仪式匕首",
+   "zh_hant": "儀式匕首"
+  },
+  "Ritual Sword": {
+   "zh_hans": "仪式之剑",
+   "zh_hant": "祭儀長劍"
   },
   "River Raiment": {
    "zh_hans": "河流之衣",
@@ -2855,6 +3063,10 @@
   "Rotted Hood": {
    "zh_hans": "腐烂兜帽",
    "zh_hant": "破爛兜帽"
+  },
+  "Rotwood Oar": {
+   "zh_hans": "朽木长桨",
+   "zh_hant": "腐木槳"
   },
   "Rough Greaves": {
    "zh_hans": "粗制胫甲",
@@ -2903,6 +3115,10 @@
   "Runeforged Adherent's Raiment": {
    "zh_hans": "符文信徒之衣",
    "zh_hant": "符鍛信徒之衣"
+  },
+  "Runeforged Adorned Coat": {
+   "zh_hans": "符文华丽外套",
+   "zh_hant": "符鍛飾裝大衣"
   },
   "Runeforged Adorned Gloves": {
    "zh_hans": "符文华饰手套",
@@ -2964,17 +3180,13 @@
    "zh_hans": "符文秘法之衣",
    "zh_hant": "符鍛奧術之衣"
   },
+  "Runeforged Arced Blade": {
+   "zh_hans": "符文弧刃长剑",
+   "zh_hant": "符鍛弧形彎刀"
+  },
   "Runeforged Archon Crown": {
    "zh_hans": "符文执政官王冠",
    "zh_hant": "符鍛統治者之冠"
-  },
-  "Runeforged Armoured Cap": {
-   "zh_hans": "符文覆甲帽",
-   "zh_hant": "符鍛裝甲便帽"
-  },
-  "Runeforged Armoured Vest": {
-   "zh_hans": "符文铠装背心",
-   "zh_hant": "符鍛裝甲背心"
   },
   "Runeforged Array Buckler": {
    "zh_hans": "符文阵列轻盾",
@@ -3032,6 +3244,10 @@
    "zh_hans": "符文障壁塔盾",
    "zh_hant": "符鍛障壁塔盾"
   },
+  "Runeforged Bastard Sword": {
+   "zh_hans": "符文步兵巨剑",
+   "zh_hant": "符鍛半手劍"
+  },
   "Runeforged Bastion Sabatons": {
    "zh_hans": "符文坚城壁垒战靴",
    "zh_hant": "符鍛堅堡鎧靴"
@@ -3039,6 +3255,10 @@
   "Runeforged Beaded Circlet": {
    "zh_hans": "符文珠饰头冠",
    "zh_hant": "符鍛串珠頭環"
+  },
+  "Runeforged Belted Coat": {
+   "zh_hans": "符文束带外套",
+   "zh_hant": "符鍛束帶外套"
   },
   "Runeforged Blacksteel Crest Shield": {
    "zh_hans": "符文黑钢纹章盾",
@@ -3356,13 +3576,13 @@
    "zh_hans": "符文沙漠帽",
    "zh_hant": "符鍛沙漠便帽"
   },
+  "Runeforged Destroyer Mitts": {
+   "zh_hans": "符文毁灭护手",
+   "zh_hant": "符鍛殘毀手套"
+  },
   "Runeforged Detailed Mitts": {
    "zh_hans": "符文精工护手",
    "zh_hant": "符鍛精細長手套"
-  },
-  "Runeforged Devout Garb": {
-   "zh_hans": "符文虔心束衣",
-   "zh_hant": "符鍛虔誠裝束"
   },
   "Runeforged Divine Crown": {
    "zh_hans": "符文神礼王冠",
@@ -3688,10 +3908,6 @@
    "zh_hans": "符文恢弘袖口",
    "zh_hant": "符鍛宏偉手鐲"
   },
-  "Runeforged Grand Mitts": {
-   "zh_hans": "符文堂皇护手",
-   "zh_hant": "符鍛宏偉長手套"
-  },
   "Runeforged Grand Regalia": {
    "zh_hans": "符文恢弘盛装",
    "zh_hant": "符鍛宏偉華服"
@@ -3996,10 +4212,6 @@
    "zh_hans": "符文术士冠冕",
    "zh_hant": "符鍛瑪格思頭冠"
   },
-  "Runeforged Mail Coat": {
-   "zh_hans": "符文锁环外套",
-   "zh_hant": "符鍛鎖甲外套"
-  },
   "Runeforged Mail Sabatons": {
    "zh_hans": "符文锁链战靴",
    "zh_hant": "符鍛鎖甲鎧靴"
@@ -4128,6 +4340,10 @@
    "zh_hans": "符文华丽战铠",
    "zh_hant": "符鍛華麗鎧甲"
   },
+  "Runeforged Overclad Armour": {
+   "zh_hans": "符文厚重护甲",
+   "zh_hant": "符鍛處刑者護甲"
+  },
   "Runeforged Padded Leggings": {
    "zh_hans": "符文衬垫绑腿",
    "zh_hant": "符鍛襯墊護腿"
@@ -4188,13 +4404,13 @@
    "zh_hans": "符文嵌板轻盾",
    "zh_hant": "符鍛鋼板輕盾"
   },
-  "Runeforged Plated Raiment": {
-   "zh_hans": "符文嵌板之衣",
-   "zh_hant": "符鍛鎧甲之衣"
-  },
   "Runeforged Plated Vestments": {
    "zh_hans": "符文嵌板长衣",
    "zh_hant": "符鍛鎧甲法衣"
+  },
+  "Runeforged Plumed Cap": {
+   "zh_hans": "符文羽饰便帽",
+   "zh_hant": "符鍛羽毛便帽"
   },
   "Runeforged Plumed Focus": {
    "zh_hans": "符文彩羽法器",
@@ -4243,6 +4459,10 @@
   "Runeforged Rawhide Boots": {
    "zh_hans": "符文生皮短靴",
    "zh_hant": "符鍛生皮長靴"
+  },
+  "Runeforged Reckoner Jacket": {
+   "zh_hans": "符文清算外衣",
+   "zh_hant": "符鍛苦難外衣"
   },
   "Runeforged Recurve Bow": {
    "zh_hans": "符文反曲弓",
@@ -4356,6 +4576,10 @@
    "zh_hans": "符文猎头者外衣",
    "zh_hant": "符鍛投機者外衣"
   },
+  "Runeforged Scholar's Raiment": {
+   "zh_hans": "符文学者法衣",
+   "zh_hant": "符鍛學士法衣"
+  },
   "Runeforged Scoundrel Jacket": {
    "zh_hans": "符文流贼外衣",
    "zh_hant": "符鍛流氓外衣"
@@ -4464,10 +4688,6 @@
    "zh_hans": "符文天冠冠冕",
    "zh_hant": "符鍛天冠頭冠"
   },
-  "Runeforged Slayer Armour": {
-   "zh_hans": "符文惩罚者护甲",
-   "zh_hant": "符鍛處刑者護甲"
-  },
   "Runeforged Sleek Jacket": {
    "zh_hans": "符文滑布外衣",
    "zh_hant": "符鍛光滑外衣"
@@ -4571,10 +4791,6 @@
   "Runeforged Steelpoint Shoes": {
    "zh_hans": "符文钢缘便鞋",
    "zh_hant": "符鍛鋼尖輕鞋"
-  },
-  "Runeforged Steeltoe Boots": {
-   "zh_hans": "符文钢趾靴",
-   "zh_hant": "符鍛鐵趾長靴"
   },
   "Runeforged Stitched Gloves": {
    "zh_hans": "符文缝合手套",
@@ -4700,10 +4916,6 @@
    "zh_hans": "符文音调法器",
    "zh_hant": "符鍛音調法器"
   },
-  "Runeforged Torment Jacket": {
-   "zh_hans": "符文磨难外衣",
-   "zh_hant": "符鍛苦難外衣"
-  },
   "Runeforged Torn Gloves": {
    "zh_hans": "符文破碎手套",
    "zh_hant": "符鍛撕裂手套"
@@ -4747,6 +4959,10 @@
   "Runeforged Twilight Tiara": {
    "zh_hans": "符文暮光冠冕",
    "zh_hant": "符鍛暮光頭冠"
+  },
+  "Runeforged Umbral Garb": {
+   "zh_hans": "符文黑影束衣",
+   "zh_hant": "符鍛虔誠裝束"
   },
   "Runeforged Utility Wraps": {
    "zh_hans": "符文万用裹手",
@@ -4960,6 +5176,10 @@
    "zh_hans": "符文师匠畸变巨锤",
    "zh_hant": "符煉怪異攻城錘"
   },
+  "Runemastered Adorned Coat": {
+   "zh_hans": "符文师匠华丽外套",
+   "zh_hant": "符煉飾裝大衣"
+  },
   "Runemastered Aged Cuffs": {
    "zh_hans": "符文师匠风霜袖带",
    "zh_hant": "符煉陳舊腕帶"
@@ -4992,13 +5212,9 @@
    "zh_hans": "符文师匠鹿角法器",
    "zh_hant": "符煉靈鹿法器"
   },
-  "Runemastered Armoured Cap": {
-   "zh_hans": "符文师匠覆甲帽",
-   "zh_hant": "符煉裝甲便帽"
-  },
-  "Runemastered Armoured Vest": {
-   "zh_hans": "符文师匠铠装背心",
-   "zh_hant": "符煉裝甲背心"
+  "Runemastered Arcane Raiment": {
+   "zh_hans": "符文师匠秘法之衣",
+   "zh_hant": "符煉奧術之衣"
   },
   "Runemastered Array Buckler": {
    "zh_hans": "符文师匠阵列轻盾",
@@ -5047,6 +5263,10 @@
   "Runemastered Bronze Greaves": {
    "zh_hans": "符文师匠青铜胫甲",
    "zh_hant": "符煉青銅脛甲"
+  },
+  "Runemastered Buckled Wraps": {
+   "zh_hans": "符文师匠扣带裹手",
+   "zh_hant": "符煉帶扣裹手"
   },
   "Runemastered Burnished Gauntlets": {
    "zh_hans": "符文师匠冷芒手甲",
@@ -5151,10 +5371,6 @@
   "Runemastered Engraved Focus": {
    "zh_hans": "符文师匠铭刻法器",
    "zh_hant": "符煉紋刻法器"
-  },
-  "Runemastered Enlightened Robe": {
-   "zh_hans": "符文师匠启迪长袍",
-   "zh_hant": "符煉啟蒙長袍"
   },
   "Runemastered Explorer Armour": {
    "zh_hans": "符文师匠探索者护甲",
@@ -5368,6 +5584,10 @@
    "zh_hans": "符文师匠骑士护甲",
    "zh_hant": "符煉騎士護甲"
   },
+  "Runemastered Lace Hood": {
+   "zh_hans": "符文师匠花边兜帽",
+   "zh_hant": "符煉綁帶兜帽"
+  },
   "Runemastered Laced Boots": {
    "zh_hans": "符文师匠花边靴",
    "zh_hant": "符煉飾帶長靴"
@@ -5476,9 +5696,9 @@
    "zh_hans": "符文师匠嵌板轻盾",
    "zh_hant": "符煉鋼板輕盾"
   },
-  "Runemastered Plated Raiment": {
-   "zh_hans": "符文师匠嵌板之衣",
-   "zh_hant": "符煉鎧甲之衣"
+  "Runemastered Plumed Cap": {
+   "zh_hans": "符文师匠羽饰便帽",
+   "zh_hant": "符煉羽毛便帽"
   },
   "Runemastered Plumed Focus": {
    "zh_hans": "符文师匠彩羽法器",
@@ -5559,6 +5779,10 @@
   "Runemastered Scalper's Jacket": {
    "zh_hans": "符文师匠猎头者外衣",
    "zh_hant": "符煉投機者外衣"
+  },
+  "Runemastered Scholar's Raiment": {
+   "zh_hans": "符文师匠学者法衣",
+   "zh_hant": "符煉學士法衣"
   },
   "Runemastered Scout's Vest": {
    "zh_hans": "符文师匠斥候背心",
@@ -5652,10 +5876,6 @@
    "zh_hans": "符文师匠冷钢之铠",
    "zh_hant": "符煉堅鋼鎧甲"
   },
-  "Runemastered Steeltoe Boots": {
-   "zh_hans": "符文师匠钢趾靴",
-   "zh_hant": "符煉鐵趾長靴"
-  },
   "Runemastered Stitched Gloves": {
    "zh_hans": "符文师匠缝合手套",
    "zh_hant": "符煉縫合手套"
@@ -5675,6 +5895,10 @@
   "Runemastered Strider Vest": {
    "zh_hans": "符文师匠疾行者背心",
    "zh_hant": "符煉疾行者背心"
+  },
+  "Runemastered Studded Boots": {
+   "zh_hans": "符文师匠镶钉长靴",
+   "zh_hant": "符煉鉚釘長靴"
   },
   "Runemastered Studded Greatclub": {
    "zh_hans": "符文师匠镶钉巨棍",
@@ -5723,6 +5947,10 @@
   "Runemastered Torment Club": {
    "zh_hans": "符文师匠劫难战棒",
    "zh_hant": "符煉磨難棍棒"
+  },
+  "Runemastered Torment Jacket": {
+   "zh_hans": "符文师匠磨难外衣",
+   "zh_hant": "符煉苦難外衣"
   },
   "Runemastered Torn Gloves": {
    "zh_hans": "符文师匠破碎手套",
@@ -5868,6 +6096,10 @@
    "zh_hans": "锈蚀巨盔",
    "zh_hant": "鏽蝕巨盔"
   },
+  "Sabre": {
+   "zh_hans": "骑兵马刀",
+   "zh_hant": "軍刀"
+  },
   "Sacral Quiver": {
    "zh_hans": "圣骨箭袋",
    "zh_hant": "聖禮箭袋"
@@ -5904,6 +6136,10 @@
    "zh_hans": "神圣长杖",
    "zh_hant": "神化長杖"
   },
+  "Sanctuary Sword": {
+   "zh_hans": "庇护之剑",
+   "zh_hant": "聖域之劍"
+  },
   "Sandsworn Cuirass": {
    "zh_hans": "沙誓胸甲",
    "zh_hant": "沙誓胸甲"
@@ -5932,6 +6168,10 @@
    "zh_hans": "狂放大斧",
    "zh_hant": "野蠻巨斧"
   },
+  "Saw Blade": {
+   "zh_hans": "锯刃长剑",
+   "zh_hant": "鋸齒大劍"
+  },
   "Scale Mail": {
    "zh_hans": "嵌鳞锁甲",
    "zh_hant": "鱗片鎖甲"
@@ -5939,6 +6179,14 @@
   "Scalper's Jacket": {
    "zh_hans": "猎头者外衣",
    "zh_hant": "投機者外衣"
+  },
+  "Scarlet Pendant": {
+   "zh_hans": "猩红坠饰",
+   "zh_hant": "緋紅吊墜"
+  },
+  "Scholar's Raiment": {
+   "zh_hans": "学者法衣",
+   "zh_hant": "學士法衣"
   },
   "Scimitar": {
    "zh_hans": "弯刀",
@@ -5959,6 +6207,10 @@
   "Seaglass Spear": {
    "zh_hans": "海琉长矛",
    "zh_hant": "海玻璃長矛"
+  },
+  "Searing Wand": {
+   "zh_hans": "灼热法杖",
+   "zh_hant": "熾炎法杖"
   },
   "Seastorm Mantle": {
    "zh_hans": "海洋风暴斗篷",
@@ -6040,10 +6292,6 @@
    "zh_hans": "短剑",
    "zh_hant": "短劍"
   },
-  "Shrapnel Trap": {
-   "zh_hans": "破片陷阱",
-   "zh_hant": "彈片陷阱"
-  },
   "Shrine Sceptre": {
    "zh_hans": "圣地权杖",
    "zh_hant": "神殿權杖"
@@ -6124,9 +6372,9 @@
    "zh_hans": "天冠冠冕",
    "zh_hant": "天冠頭冠"
   },
-  "Slayer Armour": {
-   "zh_hans": "惩罚者护甲",
-   "zh_hant": "處刑者護甲"
+  "Slaughter Blade": {
+   "zh_hans": "杀戮之刃",
+   "zh_hant": "殘暴之刃"
   },
   "Sleek Boots": {
    "zh_hans": "滑布长靴",
@@ -6171,6 +6419,10 @@
   "Snakewood Shortbow": {
    "zh_hans": "蛇纹短弓",
    "zh_hant": "蛇木短弓"
+  },
+  "Snare Trap": {
+   "zh_hans": "套索陷阱",
+   "zh_hant": "絆索陷阱"
   },
   "Soaring Mask": {
    "zh_hans": "翱翔面具",
@@ -6219,6 +6471,10 @@
   "Sorcerous Tiara": {
    "zh_hans": "法术冠冕",
    "zh_hant": "巫術頭冠"
+  },
+  "Spectral Kris": {
+   "zh_hans": "灵体短剑",
+   "zh_hant": "靈體曲刃"
   },
   "Spike Trap": {
    "zh_hans": "尖刺陷阱",
@@ -6276,10 +6532,6 @@
    "zh_hans": "裂刃大斧",
    "zh_hant": "分裂巨斧"
   },
-  "Spriggan Staff": {
-   "zh_hans": "鬼灵长杖",
-   "zh_hant": "狡詐長杖"
-  },
   "Stacked Sabatons": {
    "zh_hans": "层钢战靴",
    "zh_hant": "疊層鎧靴"
@@ -6324,10 +6576,6 @@
    "zh_hans": "钢缘便鞋",
    "zh_hant": "鋼尖輕鞋"
   },
-  "Steeltoe Boots": {
-   "zh_hans": "钢趾靴",
-   "zh_hant": "鐵趾長靴"
-  },
   "Stellar Amulet": {
    "zh_hans": "星辉项链",
    "zh_hant": "恆星項鍊"
@@ -6360,10 +6608,6 @@
    "zh_hans": "巨石连枷",
    "zh_hant": "岩石鏈錘"
   },
-  "Stone Greatsword": {
-   "zh_hans": "磐石巨剑",
-   "zh_hant": "岩石巨劍"
-  },
   "Stone Greaves": {
    "zh_hans": "坚石胫甲",
    "zh_hant": "岩石脛甲"
@@ -6375,6 +6619,10 @@
   "Stone Tower Shield": {
    "zh_hans": "坚石塔盾",
    "zh_hant": "岩石塔盾"
+  },
+  "Storm Dagger": {
+   "zh_hans": "风暴匕首",
+   "zh_hant": "風暴匕首"
   },
   "Stout Crossbow": {
    "zh_hans": "粗壮战弩",
@@ -6452,10 +6700,6 @@
    "zh_hans": "迅捷潜行者外套",
    "zh_hant": "迅疾潛獵者外套"
   },
-  "Sword Spear": {
-   "zh_hans": "剑刃长矛",
-   "zh_hant": "劍刃長矛"
-  },
   "Talon Claw": {
    "zh_hans": "猛禽利爪",
    "zh_hant": "猛禽爪"
@@ -6499,6 +6743,14 @@
   "Temple Maul": {
    "zh_hans": "神殿巨锤",
    "zh_hant": "神殿重錘"
+  },
+  "Temple Spear": {
+   "zh_hans": "圣殿战矛",
+   "zh_hant": "神廟長矛"
+  },
+  "Temporal Blade": {
+   "zh_hans": "时光之刃",
+   "zh_hant": "時空之刃"
   },
   "Tenebrous Amulet": {
    "zh_hans": "暗黑项链",
@@ -6580,10 +6832,6 @@
    "zh_hans": "劫难战棒",
    "zh_hant": "磨難棍棒"
   },
-  "Torment Jacket": {
-   "zh_hans": "磨难外衣",
-   "zh_hant": "苦難外衣"
-  },
   "Torn Gloves": {
    "zh_hans": "破碎手套",
    "zh_hant": "撕裂手套"
@@ -6656,6 +6904,10 @@
    "zh_hans": "枝条法器",
    "zh_hant": "枝條法器"
   },
+  "Twilight Longsword": {
+   "zh_hans": "暮光长剑",
+   "zh_hant": "暮光長劍"
+  },
   "Twilight Tiara": {
    "zh_hans": "暮光冠冕",
    "zh_hant": "暮光頭冠"
@@ -6688,6 +6940,10 @@
    "zh_hans": "双玉戒指",
    "zh_hant": "雙玉戒指"
   },
+  "Tyrant Blade": {
+   "zh_hans": "暴君之刃",
+   "zh_hant": "暴君重劍"
+  },
   "Ultimate Life Flask": {
    "zh_hans": "终极生命药剂",
    "zh_hant": "終極生命藥劑"
@@ -6696,9 +6952,9 @@
    "zh_hans": "终极魔力药剂",
    "zh_hant": "終極魔力藥劑"
   },
-  "Ultra Greatsword": {
-   "zh_hans": "超凡巨剑",
-   "zh_hant": "終極巨劍"
+  "Umbral Garb": {
+   "zh_hans": "黑影束衣",
+   "zh_hant": "虔誠裝束"
   },
   "Unset Ring": {
    "zh_hans": "潜能之戒",
@@ -6752,9 +7008,13 @@
    "zh_hans": "漂泊者护甲",
    "zh_hant": "流浪者護甲"
   },
-  "Vampiric Blade": {
-   "zh_hans": "喋血之刃",
-   "zh_hant": "嗜血之刃"
+  "Vampiric Longsword": {
+   "zh_hans": "吸血长剑",
+   "zh_hant": "吸血長劍"
+  },
+  "Vampiric Sword": {
+   "zh_hans": "吸血之剑",
+   "zh_hant": "血族長劍"
   },
   "Varnished Crossbow": {
    "zh_hans": "浸漆战弩",
@@ -6832,6 +7092,10 @@
    "zh_hans": "雷霆长杖",
    "zh_hant": "電流長杖"
   },
+  "Voltaic Trap": {
+   "zh_hans": "电能陷阱",
+   "zh_hant": "電流陷阱"
+  },
   "Voltfang Talisman": {
    "zh_hans": "电牙魔符",
    "zh_hant": "伏特之牙魔符"
@@ -6859,6 +7123,10 @@
   "War Wraps": {
    "zh_hans": "战争裹手",
    "zh_hant": "戰爭裹手"
+  },
+  "Warbow": {
+   "zh_hans": "战弓",
+   "zh_hant": "戰弓"
   },
   "Warded Helm": {
    "zh_hans": "掩蔽头盔",
@@ -6940,6 +7208,10 @@
    "zh_hans": "翼振魔符",
    "zh_hant": "振翼魔符"
   },
+  "Winged Dagger": {
+   "zh_hans": "翼形匕首",
+   "zh_hant": "羽翼匕首"
+  },
   "Winged Spear": {
    "zh_hans": "飞翼长矛",
    "zh_hant": "羽翅長矛"
@@ -7000,10 +7272,6 @@
    "zh_hans": "花环法器",
    "zh_hant": "花環法器"
   },
-  "Wyrm Quarterstaff": {
-   "zh_hans": "腾龙节杖",
-   "zh_hant": "蠕蟲細杖"
-  },
   "Wyrmscale Coat": {
    "zh_hans": "巨龙鳞外套",
    "zh_hant": "龍鱗外套"
@@ -7034,6 +7302,6 @@
   "zh_hans",
   "zh_hant"
  ],
- "pob_commit": "9a094f80853e72e5ca4a71530363dd5ea478dcb0",
+ "pob_commit": "63297b17c6e29e346ce0db3cccc4a8b1691f0991",
  "terms_version": "poe2db-1.0"
 }

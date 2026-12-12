@@ -2,39 +2,39 @@
  "task": "P03, P10, D02",
  "description": "PoE2DB (编年史) Simplified/Traditional Chinese display tables for gems, gem tooltip text, mods, bases, uniques and passive nodes; read by src/Modules/AssistantTerms.lua. Display only.",
  "generator": "scripts/pob_localization.py (PoE2-Build-Assistant)",
- "project_commit": "85d91b64e806e57726e7168d61e28e0842eed3de",
+ "project_commit": "18664e41aed326191771cf0cb440c24d10520868",
  "project_path": "data/terms/pob-localization/",
  "command": "python3 -B scripts/pob_localization.py --terms data/terms/poe2db-1.0 --pob /tmp/poe2-pob-source --out data/terms/pob-localization --tree ~/.local/state/poe2-assistant/poe2db-cache/tree",
  "files": {
   "bases.json": {
-   "sha256": "86ce3cf95383a37da3d0647319474fdb52141188d8b8953c5044749d68217235",
+   "sha256": "e704adac000ce366eaabca857cbfeaadaa0503c7954fd590121f4833b04b83e4",
    "format": "poe2-pob-localization/1",
    "terms_version": "poe2db-1.0",
-   "pob_commit": "9a094f80853e72e5ca4a71530363dd5ea478dcb0"
+   "pob_commit": "63297b17c6e29e346ce0db3cccc4a8b1691f0991"
   },
   "gems.json": {
-   "sha256": "5e9b8be5b06d4fd98d22b16faf0d588af20fd2b0c318243645d74b43107e80c7",
+   "sha256": "48cbf62cdae20f89159f457377eb4ecaad24695af3c68a85a0741d445bb1b55c",
    "format": "poe2-pob-localization/1",
    "terms_version": "poe2db-1.0",
-   "pob_commit": "9a094f80853e72e5ca4a71530363dd5ea478dcb0"
+   "pob_commit": "63297b17c6e29e346ce0db3cccc4a8b1691f0991"
   },
   "mods.json": {
-   "sha256": "5092eb19a8de56d3bb0c9b493a51c7dd68d920bb6770d66218476186d01702a8",
+   "sha256": "27a62fd6a71ab118f2e1a5060e7f629a058a20fbc4fc1577072d35ec8e2d0693",
    "format": "poe2-pob-localization/1",
    "terms_version": "poe2db-1.0",
-   "pob_commit": "9a094f80853e72e5ca4a71530363dd5ea478dcb0"
+   "pob_commit": "63297b17c6e29e346ce0db3cccc4a8b1691f0991"
   },
   "passives.json": {
-   "sha256": "499080a177cb92a90db0d8dc573aac8412e873e4c09104803232187a28edd313",
+   "sha256": "cd93147ced30ffaf82268dbfaf3af12509ff6f347f98eb091c130ac1eb75974b",
    "format": "poe2-pob-localization/1",
    "terms_version": "poe2db-1.0",
-   "pob_commit": "9a094f80853e72e5ca4a71530363dd5ea478dcb0"
+   "pob_commit": "63297b17c6e29e346ce0db3cccc4a8b1691f0991"
   },
   "uniques.json": {
-   "sha256": "6e247d15f11e4e757ce09c4912c33781fd86cad3df467388c10b5d0e3ef7ff5b",
+   "sha256": "8dab1505d0ba25e5202e7db0e80efd9482445c7a5837eccb1bdda64a7ffcacfd",
    "format": "poe2-pob-localization/1",
    "terms_version": "poe2db-1.0",
-   "pob_commit": "9a094f80853e72e5ca4a71530363dd5ea478dcb0"
+   "pob_commit": "63297b17c6e29e346ce0db3cccc4a8b1691f0991"
   },
   "gem_tooltips.json": {
    "sha256": "10025e3ae66def5e1cb17b3bb58359f88dd862d03fe87618c9e51df9b81fdf37",
