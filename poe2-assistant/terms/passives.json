@@ -11848,31 +11848,11 @@
    "en": "Embrace the Night",
    "kind": "keystone",
    "lines": [
-    {
-     "key": "you have no spirit",
-     "zh_hans": "You have no Spirit",
-     "zh_hant": "You have no Spirit"
-    },
-    {
-     "key": "base maximum nightguard is #",
-     "zh_hans": "Base Maximum Nightguard is #",
-     "zh_hant": "Base Maximum Nightguard is #"
-    },
-    {
-     "key": "# to maximum nightguard per level",
-     "zh_hans": "# to Maximum Nightguard per Level",
-     "zh_hant": "# to Maximum Nightguard per Level"
-    },
-    {
-     "key": "if you would lose energy shield or life from taking damage, reserve that much nightguard instead if able",
-     "zh_hans": "If you would lose Energy Shield or Life from taking Damage, Reserve that much Nightguard instead if able",
-     "zh_hant": "If you would lose Energy Shield or Life from taking Damage, Reserve that much Nightguard instead if able"
-    },
-    {
-     "key": "nightguard reservation lasts for # seconds",
-     "zh_hans": "Nightguard Reservation lasts for # seconds",
-     "zh_hant": "Nightguard Reservation lasts for # seconds"
-    }
+    null,
+    null,
+    null,
+    null,
+    null
    ],
    "zh_hans": "擁抱黑夜",
    "zh_hant": "擁抱黑夜"
@@ -14013,11 +13993,7 @@
    "en": "Movement Penalty with Raised Shield",
    "kind": "small",
    "lines": [
-    {
-     "key": "#% reduced movement speed penalty while blocking",
-     "zh_hans": "#% reduced Movement Speed Penalty while Blocking",
-     "zh_hant": "#% reduced Movement Speed Penalty while Blocking"
-    }
+    null
    ],
    "zh_hans": "舉盾時移動懲罰",
    "zh_hant": "舉盾時移動懲罰"
@@ -19726,11 +19702,7 @@
    "en": "Movement Penalty with Raised Shield",
    "kind": "small",
    "lines": [
-    {
-     "key": "#% reduced movement speed penalty while blocking",
-     "zh_hans": "#% reduced Movement Speed Penalty while Blocking",
-     "zh_hant": "#% reduced Movement Speed Penalty while Blocking"
-    }
+    null
    ],
    "zh_hans": "舉盾時移動懲罰",
    "zh_hant": "舉盾時移動懲罰"
@@ -20875,11 +20847,7 @@
      "zh_hans": "無法對已受到非壞死中毒影響的目標造成非壞死中毒",
      "zh_hant": "無法對已受到非壞死中毒影響的目標造成非壞死中毒"
     },
-    {
-     "key": "non-necrotic poison you inflict has #% chance to be re-inflicted as necrotic poison after expiring, with an unscalable duration of # seconds",
-     "zh_hans": "Non-Necrotic Poison you inflict has #% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of # seconds",
-     "zh_hant": "Non-Necrotic Poison you inflict has #% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of # seconds"
-    }
+    null
    ],
    "zh_hans": "致命毒液",
    "zh_hant": "致命毒液"
@@ -22462,11 +22430,7 @@
      "zh_hans": "布琳洛特電弧會額外連鎖一次",
      "zh_hant": "布琳洛特電弧會額外連鎖一次"
     },
-    {
-     "key": "conduit of the stormy seas creates two conduits",
-     "zh_hans": "Conduit of the Stormy Seas creates two Conduits",
-     "zh_hant": "Conduit of the Stormy Seas creates two Conduits"
-    }
+    null
    ],
    "zh_hans": "致命電流",
    "zh_hant": "致命電流"
@@ -57207,16 +57171,8 @@
    "en": "Commandments of Silence",
    "kind": "notable",
    "lines": [
-    {
-     "key": "#% increased blind effect per darkness spent in the last # seconds up to #%",
-     "zh_hans": "#% Increased Blind Effect per Darkness spent in the last # seconds up to #%",
-     "zh_hant": "#% Increased Blind Effect per Darkness spent in the last # seconds up to #%"
-    },
-    {
-     "key": "#% increased chaos damage per darkness spent in the last # seconds up to #%",
-     "zh_hans": "#% Increased Chaos Damage per Darkness spent in the last # seconds up to #%",
-     "zh_hant": "#% Increased Chaos Damage per Darkness spent in the last # seconds up to #%"
-    }
+    null,
+    null
    ],
    "zh_hans": "沉默誡律",
    "zh_hant": "沉默誡律"
@@ -68114,11 +68070,7 @@
      "zh_hans": "增加#%格擋機率",
      "zh_hant": "增加#%格擋機率"
     },
-    {
-     "key": "#% reduced movement speed penalty while blocking",
-     "zh_hans": "#% reduced Movement Speed Penalty while Blocking",
-     "zh_hant": "#% reduced Movement Speed Penalty while Blocking"
-    }
+    null
    ],
    "zh_hans": "舉盾時格擋以及移動懲罰",
    "zh_hant": "舉盾時格擋以及移動懲罰"
@@ -81614,6 +81566,5 @@
  "pob_commit": "9a094f80853e72e5ca4a71530363dd5ea478dcb0",
  "pob_tree_version": "1_0",
  "poe2db_tree": "https://poe2db.tw/data/passive-skill-tree/1.0/data_{us,cn,tw}.json",
- "terms_version": "poe2db-1.0",
- "zh_hans_from_zh_hant": true
+ "terms_version": "poe2db-1.0"
 }
