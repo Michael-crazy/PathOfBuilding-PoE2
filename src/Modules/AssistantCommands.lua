@@ -158,6 +158,11 @@ local function replaceItem(build, text, slotName)
 	end
 	-- Weapon swap slots count while the items tab shows the other weapon set;
 	-- other slots must be in use (Ring 3 needs its passive, for example).
+	-- Socket visibility is refreshed when the items tab draws; PoB may be on
+	-- another tab, so refresh it here as the trial engine does.
+	if slot.nodeId then
+		itemsTab:UpdateSockets()
+	end
 	if not slot.weaponSet and not slot:GetProperty("shown") then
 		return { status = "error", code = "slot-unavailable", message = "当前 BD 没有启用这个槽位，无法替换" }
 	end
