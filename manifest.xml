@@ -1,23 +1,23 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <PoBVersion>
-	<Version number="0.1.3" platform="win32" branch="assistant-release" />
+	<Version number="0.1.4" platform="win32" branch="assistant-release" />
 	<Source part="default" url="https://raw.githubusercontent.com/Michael-crazy/PathOfBuilding-PoE2/{branch}/" />
 	<Source part="program" url="https://raw.githubusercontent.com/Michael-crazy/PathOfBuilding-PoE2/{branch}/" />
 	<Source part="tree" url="https://raw.githubusercontent.com/Michael-crazy/PathOfBuilding-PoE2/{branch}/" />
 	<Source part="runtime" url="https://raw.githubusercontent.com/Michael-crazy/PathOfBuilding-PoE2/{branch}/" platform="win32" />
 	<Source part="backend" url="https://raw.githubusercontent.com/Michael-crazy/PathOfBuilding-PoE2/{branch}/" />
 	<Source part="python" url="https://raw.githubusercontent.com/Michael-crazy/PathOfBuilding-PoE2/{branch}/" />
-	<Source part="assistant" url="https://github.com/Michael-crazy/PoE2-Build-Assistant/releases/download/v0.1.1/assistant-adde5a539263.zip" />
+	<Source part="assistant" url="https://github.com/Michael-crazy/PoE2-Build-Assistant/releases/download/v0.1.4/assistant-fe2ccd3c70b4.zip" />
 	<File name="assistant-app/chrome_100_percent.pak" part="assistant" sha1="0a10b55daf24c7f9fff1b22f853dd87a98433b7d" />
 	<File name="assistant-app/chrome_200_percent.pak" part="assistant" sha1="bb6debc27ed4e2f20149a17e36a24ef4482a96a7" />
 	<File name="assistant-app/d3dcompiler_47.dll" part="assistant" sha1="8556531bd06691ce0f8b7d83814c867a420526a4" />
-	<File name="assistant-app/dxcompiler.dll" part="assistant" sha1="22df043ba3cb61fa5a26a8eabad93bdc7d72a9ac" />
+	<File name="assistant-app/dxcompiler.dll" part="assistant" sha1="71403f9c8689a7006a5ba40651764ddd4aa1659c" />
 	<File name="assistant-app/dxil.dll" part="assistant" sha1="961d9012b6d79e2e3c28b310a80ba3ab36e2c559" />
-	<File name="assistant-app/Exiled{space}Exchange{space}2.exe" part="assistant" sha1="9bbc9d0b38ded5e128bbdef2eea67ba0704381dc" />
-	<File name="assistant-app/ffmpeg.dll" part="assistant" sha1="e1ecb0b70079c3d4a91941c4dd79c2528d2ee7df" />
+	<File name="assistant-app/Exiled{space}Exchange{space}2.exe" part="assistant" sha1="10d785b75f575d31547f94b322401b0cd68c6a0e" />
+	<File name="assistant-app/ffmpeg.dll" part="assistant" sha1="d78fed931d846be33fd2a505c73a63faf335db3f" />
 	<File name="assistant-app/icudtl.dat" part="assistant" sha1="c58567f7fe308ccd43f406b70aa8bf6fdbea4f3a" />
-	<File name="assistant-app/libEGL.dll" part="assistant" sha1="a99618053a9b3107faf27bf3ab666598a8596f2f" />
-	<File name="assistant-app/libGLESv2.dll" part="assistant" sha1="2cccb437151ebab6f0c09d24f784f53b971e9550" />
+	<File name="assistant-app/libEGL.dll" part="assistant" sha1="cb68378213af69be56255c55df9d50ab5d91db1a" />
+	<File name="assistant-app/libGLESv2.dll" part="assistant" sha1="630e139cc13f9a23d962668d26fac5e48ce4af1d" />
 	<File name="assistant-app/LICENSE.electron.txt" part="assistant" sha1="2b21ec5f20fe961d15f2b58efb1368e66d202e5c" />
 	<File name="assistant-app/LICENSES.chromium.html" part="assistant" sha1="62d8d66952166c8c32de54aef13ab57bb7b6afa1" />
 	<File name="assistant-app/locales/af.pak" part="assistant" sha1="bec1cfc82a629ab6944a8015ec0fbc9326cae292" />
@@ -76,24 +76,24 @@
 	<File name="assistant-app/locales/zh-CN.pak" part="assistant" sha1="c5b7cb8954a9efea37f733279f6a4b1afb7305b2" />
 	<File name="assistant-app/locales/zh-TW.pak" part="assistant" sha1="7b529a2174a1d9dea1cff44463eabde9c470521a" />
 	<File name="assistant-app/resources.pak" part="assistant" sha1="5295df24f07c21049b9fb98a2bfed64fed52c37a" />
-	<File name="assistant-app/resources/app.asar" part="assistant" sha1="4dab6e6e61abd4df1e2ce05c441738ce735a7ab0" />
-	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/dist/index.js" part="assistant" sha1="aa756f0a96c4631f9556252fa69a4f9fb9f4146e" />
-	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/dist/index.js.map" part="assistant" sha1="53e5462e9d7d38e273cdf1aff42ec46362b35275" />
+	<File name="assistant-app/resources/app.asar" part="assistant" sha1="bbdceb594daa5e495477611ac275aecaf7674c73" />
+	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/dist/index.js" part="assistant" sha1="d8ccc40f8a45d83e98d0705a59a9556b46a17be3" />
+	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/dist/index.js.map" part="assistant" sha1="6da0a724b0111606d9e208bebc05132aa0df00e0" />
 	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/LICENSE" part="assistant" sha1="9dbb571d5a3060fe411d0b3e7a99bc65a074c5c9" />
-	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/package.json" part="assistant" sha1="dc391001961958ae6f0d9b6c6ae32d7a3685638e" />
-	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/prebuilds/darwin-arm64/electron-overlay-window.node" part="assistant" sha1="9fdea6b4584776aeb9d1d1abf16856c4f4e89cab" />
-	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/prebuilds/darwin-x64/electron-overlay-window.node" part="assistant" sha1="dd5dbc9733dc3d8e38789b0bf24ab1c38ab0f9f9" />
-	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/prebuilds/linux-x64/electron-overlay-window.node" part="assistant" sha1="53bcb9c3052c47732d7e03c08412201cfc31c8c5" />
-	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/prebuilds/win32-x64/electron-overlay-window.node" part="assistant" sha1="9b5d794d13d1d6bc609b9224fc292ffc873908bc" />
-	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/src/lib/addon.c" part="assistant" sha1="928bcdd2f90e1b3f400af01654a2e9c871f66078" />
+	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/package.json" part="assistant" sha1="ec8dfc14ae371fa112bd478c4856037392c7dc84" />
+	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/prebuilds/darwin-arm64/electron-overlay-window.node" part="assistant" sha1="6fae4c7926b5e444e2ca0f6ff060d57b9e9f6909" />
+	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/prebuilds/darwin-x64/electron-overlay-window.node" part="assistant" sha1="fdc586162c50b00c194089ba6e8c3ee912d950cc" />
+	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/prebuilds/linux-x64/electron-overlay-window.node" part="assistant" sha1="b40bf9d04e304b8c775aadf5af40cd70f1b81e0a" />
+	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/prebuilds/win32-x64/electron-overlay-window.node" part="assistant" sha1="5d7ee2a62de2e76226d17f787ed6a44390bbfd38" />
+	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/src/lib/addon.c" part="assistant" sha1="011c9f7a598d1d6d69ba58e77932c57d6e5a0a75" />
 	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/src/lib/mac.mm" part="assistant" sha1="0a0c5c04db5285f3b746c0b542b4be43817dee0d" />
 	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/src/lib/mac/OWFullscreenObserver.h" part="assistant" sha1="84803c979053e46fa2edf7cc2d7c1a6441d21126" />
 	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/src/lib/mac/OWFullscreenObserver.mm" part="assistant" sha1="e8e39472b24c01c656beb7e61d1e448592833bd6" />
 	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/src/lib/napi_helpers.c" part="assistant" sha1="e8ac70a0e964b89f343e9d68209ff97f1235d4fc" />
 	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/src/lib/napi_helpers.h" part="assistant" sha1="a2637ec29094689acdce572372550f53fceb48d8" />
-	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/src/lib/overlay_window.h" part="assistant" sha1="7914b969dc7703c925dfbcc3b1af58f1dcd5c3ef" />
+	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/src/lib/overlay_window.h" part="assistant" sha1="648d2f3081104052e253ed2966d62a9e3df05f80" />
 	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/src/lib/windows.c" part="assistant" sha1="39b83cad77f3c11ee3eb46748ca68e4cf964cc0f" />
-	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/src/lib/x11.c" part="assistant" sha1="6948cb300c49d6b7de0c9dcb5656f5dabde35b16" />
+	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/src/lib/x11.c" part="assistant" sha1="dbb35af5085f707b326e20466d319d784446139c" />
 	<File name="assistant-app/resources/app.asar.unpacked/node_modules/uiohook-napi/dist/index.js" part="assistant" sha1="b19abbfb128c0f47c782a2935ff95006957e73b9" />
 	<File name="assistant-app/resources/app.asar.unpacked/node_modules/uiohook-napi/dist/index.js.map" part="assistant" sha1="38f226596de160f168c2fc4fe6cc7e9cbbe4a12b" />
 	<File name="assistant-app/resources/app.asar.unpacked/node_modules/uiohook-napi/dist/prebuild-test-noop.js" part="assistant" sha1="5bfcf7d8f8ea1c85664a1bef83da9ede191e121c" />
@@ -133,11 +133,11 @@
 	<File name="assistant-app/resources/app.asar.unpacked/node_modules/uiohook-napi/src/lib/uiohook_worker.h" part="assistant" sha1="1447e9ec8bb281a9fe936f4c1e4483f4d4c79306" />
 	<File name="assistant-app/snapshot_blob.bin" part="assistant" sha1="f478683ddc64c84c1a02eb09cb58a6175a435257" />
 	<File name="assistant-app/v8_context_snapshot.bin" part="assistant" sha1="f3cc60f86dc2b5ef5f7f0cd0933ae4ffe24c57cc" />
-	<File name="assistant-app/vk_swiftshader.dll" part="assistant" sha1="63b7fd764260c4bc8b35a7416251e9de198bd3e1" />
+	<File name="assistant-app/vk_swiftshader.dll" part="assistant" sha1="92141e92873c30c9a30fa0eba6a82264615fe87e" />
 	<File name="assistant-app/vk_swiftshader_icd.json" part="assistant" sha1="9c06735c31cec00600fd763a92f8112d085bd12a" />
-	<File name="assistant-app/vulkan-1.dll" part="assistant" sha1="44718031d6159e489fd89e89bde43a56c10acf1b" />
+	<File name="assistant-app/vulkan-1.dll" part="assistant" sha1="c2b2a441a31a9ce99064661fed6d4a5c48dada77" />
 	<File name="assistant-app/assistant-backend.json" part="backend" sha1="0d669ce6f8c194db92d3e5ac3bacb800db1b3968" />
-	<File name="backend/data/terms/pob-localization/passives.json" part="backend" sha1="b597a924fc9a9b829608a7ff60d50f91ec663e8c" />
+	<File name="backend/data/terms/pob-localization/passives.json" part="backend" sha1="8831ea82d65e6714b6f0571d7185466c00faf2ff" />
 	<File name="backend/data/terms/poe2db-1.0/amulets.json" part="backend" sha1="39c63d00999df7c29a1dcb7fa0be75aca4da609d" />
 	<File name="backend/data/terms/poe2db-1.0/augment.json" part="backend" sha1="8fccbb4ff9d63ba7897b6e0be6a3fd5b5d1eca06" />
 	<File name="backend/data/terms/poe2db-1.0/belts.json" part="backend" sha1="8a34bbe0b5466079c37f509a352435936e37491c" />
@@ -191,7 +191,7 @@
 	<File name="backend/scripts/tencent_trade.py" part="backend" sha1="346ff18675fd3ba53dc580fc1a875570b2c7d814" />
 	<File name="backend/scripts/web_preview.py" part="backend" sha1="56b5ffb272f2a5f992ad3b3f1e08984b435cb021" />
 	<File name="backend/scripts/wegame_import.py" part="backend" sha1="39fedb773c21a0de1c92158b4e432c9801411464" />
-	<File name="backend/sources/pob-branch.json" part="backend" sha1="d7a109958f5db7cd4fb429252a88cc9b3cae41ad" />
+	<File name="backend/sources/pob-branch.json" part="backend" sha1="ea4345c5fb7232c4a87f0733db1d82b52a9b309f" />
 	<File name="backend/sources/pob.json" part="backend" sha1="796a98f77a595e610a81d40d30ff602388a3ffb6" />
 	<File name="licenses/DATA-LICENSE.md" part="backend" sha1="9e7dbdbbca76c697847057f42d884ed0de310055" />
 	<File name="licenses/LICENSE-PathOfBuilding.md" part="backend" sha1="e81bd01e60cdf8646f3308ec71fa0e8e638d544e" />
@@ -204,6 +204,8 @@
 	<File name="pobg/data/campaign/rules.json" part="backend" sha1="4d5739de5c4de840bd1ebb4fa17a190d983df8a9" />
 	<File name="pobg/data/campaign/stages.jsonl" part="backend" sha1="c57814bcaaa30a4c8b882c89c59700fe8e285d2b" />
 	<File name="pobg/data/catalog/entity_index.jsonl" part="backend" sha1="e9162bd0771eefd7c3a8f5d98ea4f66ff396102e" />
+	<File name="pobg/data/codex/articles.jsonl" part="backend" sha1="fcd4dcabcc4f6758d3d14b718f35ad9d9ca9d367" />
+	<File name="pobg/data/codex/SOURCE.md" part="backend" sha1="d1ef31399a1e9ed9e58278f9321f6140347b07e6" />
 	<File name="pobg/data/community_builds/poe_ninja_builds.jsonl" part="backend" sha1="f95f1b076087b1468dc3cd6329669a2b8641de32" />
 	<File name="pobg/data/currency/currency.jsonl" part="backend" sha1="a730584924b15e10fe4adf4e907b6cfa7291854a" />
 	<File name="pobg/data/items/bases.jsonl" part="backend" sha1="b2591e29ae51853412e51939178ca43fa595dcf9" />
@@ -244,17 +246,18 @@
 	<File name="pobg/data/zh_cn/passive_tree/passive_nodes.jsonl" part="backend" sha1="2bf67193c857bb0330c5f591b7c0b81014be38fb" />
 	<File name="pobg/LICENSE" part="backend" sha1="f0f4f55104872abdd20cfd556def8c528ade5b9a" />
 	<File name="pobg/mcp_config.py" part="backend" sha1="323719215fe2cb48e16847cb71e4e06ba7abc94d" />
-	<File name="pobg/pyproject.toml" part="backend" sha1="2adc1cce766387b764d5a2661206d4de09067e70" />
-	<File name="pobg/README.md" part="backend" sha1="ee241d5f526d81c24846971dfbafc0202152c8de" />
+	<File name="pobg/pyproject.toml" part="backend" sha1="34e7c0e1d7e0d0738c11373d876574cbe894f048" />
+	<File name="pobg/README.md" part="backend" sha1="ec4b1f39596c781aa6fe0a70381293527c21260e" />
 	<File name="pobg/README.zh-CN.md" part="backend" sha1="df5feba3b28ed320d8633057ea09660e03e63e09" />
-	<File name="pobg/README.zh-TW.md" part="backend" sha1="48c01439d6996f11635db110edc0a16abaeba3de" />
+	<File name="pobg/README.zh-TW.md" part="backend" sha1="1bec96d1c1fb7ae89fee784137dbdb9f8caacfa0" />
 	<File name="pobg/run_pobg.py" part="backend" sha1="6ad22346920c77aab57f668613d7a84e945ee7e7" />
-	<File name="pobg/src/__init__.py" part="backend" sha1="0942106ef7e617a3ac957835e16c2a415f834413" />
+	<File name="pobg/src/__init__.py" part="backend" sha1="6b82ff08c183c10d17d23873485256ba4eddf944" />
 	<File name="pobg/src/assistant_pob.py" part="backend" sha1="09797426a5d08c497f0dc54a54c7d90480547aa1" />
 	<File name="pobg/src/catalog/__init__.py" part="backend" sha1="980c1a28a29c5a0088484d917e5c59d95cbc4689" />
 	<File name="pobg/src/catalog/entity_index.py" part="backend" sha1="ae6edd9007fb1daaa0646d2659c6bda7ca867f92" />
 	<File name="pobg/src/catalog/poe2db_sources.json" part="backend" sha1="12fadb6c5f4e3c516c0592d1df5cb2a039ff7450" />
 	<File name="pobg/src/catalog/probe.py" part="backend" sha1="0bed85158f164cdb4ac08f1f648fbe945c000770" />
+	<File name="pobg/src/catalog/skill_fit.json" part="backend" sha1="691c49c4c4d5dabd8dbb3a83f09189c016dfe225" />
 	<File name="pobg/src/catalog/spec.py" part="backend" sha1="0798f958fbfa3915f84e4bda3590288d1ec54c2d" />
 	<File name="pobg/src/fetch_poe_ninja_builds.py" part="backend" sha1="2b3b6628bfd987d65f63ed89f31b238c99ea21d4" />
 	<File name="pobg/src/kg/__init__.py" part="backend" sha1="8781988c1782252c523c69eb13322d2281c73da4" />
@@ -263,12 +266,13 @@
 	<File name="pobg/src/pob_gems.py" part="backend" sha1="04dc0ece889522bcb127dc393f8d396b7fc2739c" />
 	<File name="pobg/src/scrapers/collect_atlas.py" part="backend" sha1="90f6add564f60632ffc34486481fd4d42f341246" />
 	<File name="pobg/src/scrapers/collect_campaign.py" part="backend" sha1="f17bddef04aba3db0bb318a7d58a558999c9c142" />
+	<File name="pobg/src/scrapers/collect_codex.py" part="backend" sha1="69110bc139087e4acc4a68649e79f636b35e28a4" />
 	<File name="pobg/src/scrapers/collect_currency.py" part="backend" sha1="285d0893f2639740f48cca3c59a2415e6423fc8e" />
 	<File name="pobg/src/scrapers/collect_gems.py" part="backend" sha1="b725e91e53ebaea1a33283f3e71a6c71844a9ca8" />
 	<File name="pobg/src/scrapers/collect_glossary.py" part="backend" sha1="3b81546a56272a735575ea4d46b810280da1d40d" />
 	<File name="pobg/src/scrapers/collect_items.py" part="backend" sha1="43a95eef540f09fdd0ab3943d2f25eae8a840df7" />
 	<File name="pobg/src/scrapers/collect_passives.py" part="backend" sha1="d37319594451e75b738d93c1a12f16a83004122d" />
-	<File name="pobg/src/scrapers/common.py" part="backend" sha1="3fc7c3ee21dd8766a3e1f60db64e694bfb9637de" />
+	<File name="pobg/src/scrapers/common.py" part="backend" sha1="7b308fd6b78ffa0b880e8fc6f05caf2b3865b108" />
 	<File name="pobg/src/scrapers/gem_detail.py" part="backend" sha1="4dc1d7deefc8c9ad763d1cb8fd4e1865ad203f7d" />
 	<File name="pobg/src/scrapers/gem_listing.py" part="backend" sha1="3c30a1b3eef86edce8e1f59885e4574e157a5da4" />
 	<File name="pobg/src/scrapers/hover.py" part="backend" sha1="951c7492bfc6ee1e4a11c322537a19ad9b1d29a9" />
@@ -277,19 +281,23 @@
 	<File name="pobg/src/scrapers/passive_tree_data.py" part="backend" sha1="baea84b67c2b27cd70e5fc17deef97c6bda650c7" />
 	<File name="pobg/src/tools/__init__.py" part="backend" sha1="c36dd175a340f1f15736758658cb8acd0ab18083" />
 	<File name="pobg/src/tools/atlas.py" part="backend" sha1="ea49f4d8811b2f641be6a298647bc97cbb03ab80" />
-	<File name="pobg/src/tools/build_tools.py" part="backend" sha1="bc9fe4f9e2265e9d129ae2b9b246ccdb8e88c3f4" />
-	<File name="pobg/src/tools/build_workflow.py" part="backend" sha1="52b792bebe7dba0e1bc5b1d41dc2b3df7166b8bb" />
+	<File name="pobg/src/tools/build_tools.py" part="backend" sha1="95eb3e28b09f15d84a39bbceb767d842d6c12591" />
+	<File name="pobg/src/tools/build_workflow.py" part="backend" sha1="ce6c8bba9234eba1073ae4cf30c56f9493baef3f" />
 	<File name="pobg/src/tools/campaign.py" part="backend" sha1="458c9211c53ebfe152415616feb1e5aac21c3052" />
+	<File name="pobg/src/tools/codex.py" part="backend" sha1="4d51affe1ce3f9007048922d7f3213846c5531a1" />
 	<File name="pobg/src/tools/currency.py" part="backend" sha1="290e4ea19a8d3254539db1fdeea864349a3ee9e8" />
 	<File name="pobg/src/tools/install_desktop.py" part="backend" sha1="c3a521c9ec4eb62406745afd0e26ac56bad2f6bb" />
 	<File name="pobg/src/tools/items.py" part="backend" sha1="2f8a639436d98a416741c4a03142c5d725eff513" />
 	<File name="pobg/src/tools/lookup.py" part="backend" sha1="256275332d6de9dc2db8ffb976bd0de394ed5181" />
-	<File name="pobg/src/tools/maintenance.py" part="backend" sha1="5f3b5db178242a06cab24aa7a7e36e9024f0a4b1" />
-	<File name="pobg/src/tools/mcp_server.py" part="backend" sha1="aa793f1368364b0a391aadfded0be8ee99ffd015" />
+	<File name="pobg/src/tools/maintenance.py" part="backend" sha1="63651d6bf6b3d64c097da64982d09f2c463ac8af" />
+	<File name="pobg/src/tools/mcp_server.py" part="backend" sha1="8d3cd98cc7a75a493ed0e30b47d22cbcdf3a19d2" />
 	<File name="pobg/src/tools/pathing.py" part="backend" sha1="af94678676800e59fc0444016173f4e9f2c1242a" />
+	<File name="pobg/src/tools/pob_check.py" part="backend" sha1="bbb151ef57ade2816c851929b7b1e390c65fec77" />
 	<File name="pobg/src/tools/pob_export.py" part="backend" sha1="61ac0dd7207685c223c24adc02056ec9782c3635" />
+	<File name="pobg/src/tools/pob_headless.py" part="backend" sha1="913a3b7468d1a829c8939c088732883b102d005d" />
 	<File name="pobg/src/tools/pob_update.py" part="backend" sha1="667076a2d2eb305a44d0df947cfb21d8fb0b3762" />
 	<File name="pobg/src/tools/search_string.py" part="backend" sha1="d0b81bc40b46fb1e3fb88806765e3c0217310855" />
+	<File name="pobg/src/tools/skill_fit.py" part="backend" sha1="edf4398cdbdb180161ea7dd76d8a501a88768d9c" />
 	<File name="pobg/src/zh_cn/__init__.py" part="backend" sha1="719c20e79234cbd7043b8ad9765e35e4a523e32f" />
 	<File name="pobg/src/zh_cn/catalog.json" part="backend" sha1="2286ff5313427fceceda24fb9824d8d3413e3bc6" />
 	<File name="pobg/src/zh_cn/keywords_page.py" part="backend" sha1="3d670fe5593e301abea4816e7a5f8a70037e6ecd" />
@@ -298,12 +306,12 @@
 	<File name="pobg/src/zh_cn/README.md" part="backend" sha1="8703e48a46acdfb908b70533d48a42b83a234bee" />
 	<File name="pobg/src/zh_cn/shared_cache.py" part="backend" sha1="1f1e6cc0ec02c61e5826872bda6e6d0d678664a2" />
 	<File name="pobg/src/zh_cn/text.py" part="backend" sha1="73b71d7551e665e8b0fec2d2a4e4fffacbaf0e28" />
-	<File name="使用说明.txt" part="backend" sha1="9365981e279a94ddf31797f6dfa37c9a9641940a" />
-	<File name="版本.json" part="backend" sha1="ec019e94ae7fcda7d4c5e3082f5afa98d1989ece" />
-	<File name="changelog.txt" part="default" sha1="c13dd99ac9bc1551fb10a4c57300569b5c0f3bc9" />
+	<File name="使用说明.txt" part="backend" sha1="0a3c3994517134bcac88636dd6368cc7d7d04623" />
+	<File name="版本.json" part="backend" sha1="dbccf3c5eacc9169ca4003d6ae7b06cbcc9317d6" />
+	<File name="changelog.txt" part="default" sha1="bf622edc1988e31b5ceeaf59128b257930ca0099" />
 	<File name="help.txt" part="default" sha1="5d25d243bee80902be94305994b32e3c5d507c67" />
 	<File name="LICENSE.md" part="default" sha1="e81bd01e60cdf8646f3308ec71fa0e8e638d544e" />
-	<File name=".pob-commit" part="program" sha1="361a3d6452093d8c6a5533f6c549dccaa0dad7c9" />
+	<File name=".pob-commit" part="program" sha1="bf763c6f712d8592803b965979981f0f26221785" />
 	<File name="_SimpleGraphic.def.lua" part="program" sha1="39415077d4c99791384ed1e7c003207b18f4ecbc" />
 	<File name="Assets/ascendancypassiveheaderleft.png" part="program" sha1="c1c73a71cc742de4f2964da78e9ed8841ab7039d" />
 	<File name="Assets/ascendancypassiveheadermiddle.png" part="program" sha1="7fdf2e33023dd056dc97aea1ff40326798b18acf" />
@@ -1414,8 +1422,8 @@
 	<File name="poe2-assistant/terms/gem_tooltips.json" part="program" sha1="7c49437e4b015c16ef956b11a56cf82c83c5440d" />
 	<File name="poe2-assistant/terms/gems.json" part="program" sha1="8b3d5938889b9e53b6695e1b37d36b1a73919bc0" />
 	<File name="poe2-assistant/terms/mods.json" part="program" sha1="59ff7f40781aff8983dc4e037fc68003915a4d1a" />
-	<File name="poe2-assistant/terms/passives.json" part="program" sha1="b597a924fc9a9b829608a7ff60d50f91ec663e8c" />
-	<File name="poe2-assistant/terms/source.json" part="program" sha1="dab585bc3762d30608563c57c6c9bf2bbb3f6b84" />
+	<File name="poe2-assistant/terms/passives.json" part="program" sha1="8831ea82d65e6714b6f0571d7185466c00faf2ff" />
+	<File name="poe2-assistant/terms/source.json" part="program" sha1="03a5f1ec707710682e350f550f36380680b49d8a" />
 	<File name="poe2-assistant/terms/uniques.json" part="program" sha1="a7f2183038e7bb3e64ede5d0c1255b2d68ba2440" />
 	<File name="UpdateApply.lua" part="program" sha1="5164d466efe2d1f5d4a9d41b91597e0998bff174" />
 	<File name="UpdateCheck.lua" part="program" sha1="b88ba64fca74af05c1b42c880ee628735649f7c6" />
@@ -1549,17 +1557,17 @@
 	<File name="pobg/lib/beautifulsoup4-4.15.0.dist-info/RECORD" part="python" sha1="eb406fde8ae82e502a7bfbd55459c32564eb1cda" />
 	<File name="pobg/lib/beautifulsoup4-4.15.0.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/beautifulsoup4-4.15.0.dist-info/WHEEL" part="python" sha1="07311208d4849f821e8af25a89a9985c4503fbd8" />
-	<File name="pobg/lib/bin/cffi-gen-src.exe" part="python" sha1="cccbca67bbf6709425f3776fa7a35fa412bb26cf" />
-	<File name="pobg/lib/bin/httpx2.exe" part="python" sha1="d4074de91f9eb968a6c10033a91cdd1d6a9498dc" />
-	<File name="pobg/lib/bin/idna.exe" part="python" sha1="d87d3045af3603f1c9b83524ce4a324d4c9b6009" />
-	<File name="pobg/lib/bin/jsonschema.exe" part="python" sha1="2697741d4a0694f6fd78fa546b8226ffbf535d9c" />
-	<File name="pobg/lib/bin/mcp.exe" part="python" sha1="c5603629f4b6d78a02991c32fe264a2c5229273e" />
-	<File name="pobg/lib/bin/normalizer.exe" part="python" sha1="767e2427b18759f419888ed659f3887aaec6f67d" />
-	<File name="pobg/lib/bin/pywin32_postinstall.exe" part="python" sha1="22b454285f3df890726224591c1ad8393a445276" />
+	<File name="pobg/lib/bin/cffi-gen-src.exe" part="python" sha1="7199f448b71ad0518fcb21bd0c92cf32fea50571" />
+	<File name="pobg/lib/bin/httpx2.exe" part="python" sha1="7e3f00d51f913822805933fa2b42f0ade812edf0" />
+	<File name="pobg/lib/bin/idna.exe" part="python" sha1="212a19fc156e855be428ca33340ec6606710714a" />
+	<File name="pobg/lib/bin/jsonschema.exe" part="python" sha1="9e013842ed1bffdc392104722464a24870596459" />
+	<File name="pobg/lib/bin/mcp.exe" part="python" sha1="061f1693c278e28b4efa2525db670546032416ee" />
+	<File name="pobg/lib/bin/normalizer.exe" part="python" sha1="ff74e6a353adb412633fd6123ba784b0798120ef" />
+	<File name="pobg/lib/bin/pywin32_postinstall.exe" part="python" sha1="0853e7a2c2b53b3ad198454f3679156e7e65a21f" />
 	<File name="pobg/lib/bin/pywin32_postinstall.py" part="python" sha1="5fcd5439e7abdd5c549f70fe7b7b4bd10062040e" />
-	<File name="pobg/lib/bin/pywin32_testall.exe" part="python" sha1="e58e37351ac084d5831b1e7dc98b48b2f418a816" />
+	<File name="pobg/lib/bin/pywin32_testall.exe" part="python" sha1="ab6e173a514c142123f0a583086cb316b5d89414" />
 	<File name="pobg/lib/bin/pywin32_testall.py" part="python" sha1="7626cf53d5eab9ef4d3adcbfceccf68ec28639a6" />
-	<File name="pobg/lib/bin/uvicorn.exe" part="python" sha1="37da968711ba75191a7dfa41672e0245c5df4380" />
+	<File name="pobg/lib/bin/uvicorn.exe" part="python" sha1="0abb85de862b1cb30cf5e57ad474a9c86a0764fd" />
 	<File name="pobg/lib/bs4/__init__.py" part="python" sha1="d244e4a6b2c044d03ccd567c9b8cd1a6453be4f9" />
 	<File name="pobg/lib/bs4/_deprecation.py" part="python" sha1="4ce423636a2aeb7587bbc9e583c693fb2d370dc7" />
 	<File name="pobg/lib/bs4/_typing.py" part="python" sha1="a14547f728811a3a439e8c4d7d276d604956733b" />
@@ -1594,7 +1602,7 @@
 	<File name="pobg/lib/cffi-2.1.1.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
 	<File name="pobg/lib/cffi-2.1.1.dist-info/licenses/LICENSE" part="python" sha1="2c228c0055247f8ee4ee8a979ca5df1a84aac034" />
 	<File name="pobg/lib/cffi-2.1.1.dist-info/METADATA" part="python" sha1="0ff428d6882c22d3f510430a9c66e24f80f2d8b3" />
-	<File name="pobg/lib/cffi-2.1.1.dist-info/RECORD" part="python" sha1="977946292733f4bd478dc93de15f5820eb8d77ad" />
+	<File name="pobg/lib/cffi-2.1.1.dist-info/RECORD" part="python" sha1="73ae8015b3f007b7b3a0e4554b93dbaef3d70df9" />
 	<File name="pobg/lib/cffi-2.1.1.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/cffi-2.1.1.dist-info/top_level.txt" part="python" sha1="5a38c6f6b4ba1cf98f2377db77f55a568089d94c" />
 	<File name="pobg/lib/cffi-2.1.1.dist-info/WHEEL" part="python" sha1="3001c1d418ade84a037bd35a0470d090d2d3e94d" />
@@ -1626,7 +1634,7 @@
 	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
 	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/licenses/LICENSE" part="python" sha1="918d8e0fb2605e762e1fde0b8a38c471174aba87" />
 	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/METADATA" part="python" sha1="c1702197b0b250aa99b58b1501528d0debe9c9df" />
-	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/RECORD" part="python" sha1="3577228dc5b4f0426fbe360ff507934cfc105eb8" />
+	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/RECORD" part="python" sha1="eacbadf44027eee3f80c37d8d3f5d858e58a4efc" />
 	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/top_level.txt" part="python" sha1="dae3ebdcc69b477d630cd238ad44582110512f1f" />
 	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/WHEEL" part="python" sha1="32764a4b8f40909275d62f8b5cf66eb975b1c84c" />
@@ -1852,7 +1860,7 @@
 	<File name="pobg/lib/httpx2-2.16.0.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
 	<File name="pobg/lib/httpx2-2.16.0.dist-info/licenses/LICENSE.md" part="python" sha1="6a1231aa6229329c73453b75b7d72dc3b549b79b" />
 	<File name="pobg/lib/httpx2-2.16.0.dist-info/METADATA" part="python" sha1="6e186a8a3bc9947e8a97011f53a00003ad7eb747" />
-	<File name="pobg/lib/httpx2-2.16.0.dist-info/RECORD" part="python" sha1="0dffac6222b751b44eaf58e4116a37cf960bac60" />
+	<File name="pobg/lib/httpx2-2.16.0.dist-info/RECORD" part="python" sha1="fd65e42c95fdf77511e749d9ce17e2326165ebd0" />
 	<File name="pobg/lib/httpx2-2.16.0.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/httpx2-2.16.0.dist-info/WHEEL" part="python" sha1="c1c2f8ffb8e518dc23238f8d784f21d2b963b161" />
 	<File name="pobg/lib/httpx2/__init__.py" part="python" sha1="d84ba2793e105f9e1184686daf365ded612a4de9" />
@@ -1891,7 +1899,7 @@
 	<File name="pobg/lib/idna-3.20.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
 	<File name="pobg/lib/idna-3.20.dist-info/licenses/LICENSE.md" part="python" sha1="95117033b352ad106d7100c3734afd7586b489ab" />
 	<File name="pobg/lib/idna-3.20.dist-info/METADATA" part="python" sha1="87f7ee3eff90651bc93b49565c95ec526a2f9f5f" />
-	<File name="pobg/lib/idna-3.20.dist-info/RECORD" part="python" sha1="31af3fa7bbe4b510eebd8b1cc16d905e47bfdcc6" />
+	<File name="pobg/lib/idna-3.20.dist-info/RECORD" part="python" sha1="75e2da2d086bc36333fd4f0db08f15bdf83eda5c" />
 	<File name="pobg/lib/idna-3.20.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/idna-3.20.dist-info/WHEEL" part="python" sha1="6944bfe4305af86d898e2d9c1df80a8cdb803a63" />
 	<File name="pobg/lib/idna/__init__.py" part="python" sha1="164b53c9d0c51fab912582f76b5f2e67163396c8" />
@@ -1925,7 +1933,7 @@
 	<File name="pobg/lib/jsonschema-4.26.0.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
 	<File name="pobg/lib/jsonschema-4.26.0.dist-info/licenses/COPYING" part="python" sha1="2de1a0a3674903238a664ace5d3acc66a7d546c7" />
 	<File name="pobg/lib/jsonschema-4.26.0.dist-info/METADATA" part="python" sha1="94b3d1a46cf55d74e42c401eaf4a4b71c76cee31" />
-	<File name="pobg/lib/jsonschema-4.26.0.dist-info/RECORD" part="python" sha1="c5224376efa4f827a924af20ad32c06efa417523" />
+	<File name="pobg/lib/jsonschema-4.26.0.dist-info/RECORD" part="python" sha1="5cdaed8abcc6c138d0d496a136c6aec614468861" />
 	<File name="pobg/lib/jsonschema-4.26.0.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/jsonschema-4.26.0.dist-info/WHEEL" part="python" sha1="7450c22d7710acb7cb144713244efa10f9ec5fc8" />
 	<File name="pobg/lib/jsonschema/__init__.py" part="python" sha1="b8af1d5ead9765be0bb52bd78fdbf5bb810c097d" />
@@ -2009,11 +2017,27 @@
 	<File name="pobg/lib/jwt/types.py" part="python" sha1="baae63af23c4f222ecb4907d2d93a9a95acb1b2f" />
 	<File name="pobg/lib/jwt/utils.py" part="python" sha1="45cde965805ae97ef7b7bd5369a1b3ed4fba348a" />
 	<File name="pobg/lib/jwt/warnings.py" part="python" sha1="5e0d7bab238bdbb92b964e5b32718a21ce3240ce" />
+	<File name="pobg/lib/lupa-2.8.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
+	<File name="pobg/lib/lupa-2.8.dist-info/licenses/LICENSE.txt" part="python" sha1="a4464ff16222d21f0c3c7f7157aa71bae0944c08" />
+	<File name="pobg/lib/lupa-2.8.dist-info/METADATA" part="python" sha1="4bb810a37d4c249f1ab16e286fd02cbc06e3f4ff" />
+	<File name="pobg/lib/lupa-2.8.dist-info/RECORD" part="python" sha1="dc8ce2c5569dcc4513aaff7370c8c10707dec36a" />
+	<File name="pobg/lib/lupa-2.8.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
+	<File name="pobg/lib/lupa-2.8.dist-info/top_level.txt" part="python" sha1="f58a9d0ddc3bc50618f2baa3c12ef612fd36dc7e" />
+	<File name="pobg/lib/lupa-2.8.dist-info/WHEEL" part="python" sha1="fdd34fa1a3b656e7f48a2df15cec0970307b0177" />
+	<File name="pobg/lib/lupa/__init__.py" part="python" sha1="ba94d1b2fb4f60b41420379f18bcdad7037ab2c9" />
+	<File name="pobg/lib/lupa/lua51.cp312-win_amd64.pyd" part="python" sha1="0e1886b16c3490049e365db1aea36c8e84b52f45" />
+	<File name="pobg/lib/lupa/lua52.cp312-win_amd64.pyd" part="python" sha1="d6c09789c931feedb74312dd2b920b7347602ddc" />
+	<File name="pobg/lib/lupa/lua53.cp312-win_amd64.pyd" part="python" sha1="707ea0046d70880bbd7d638192f8770c3646f0de" />
+	<File name="pobg/lib/lupa/lua54.cp312-win_amd64.pyd" part="python" sha1="ebfbc3ad24bca6d7cfe18f11c4c48850a0a82336" />
+	<File name="pobg/lib/lupa/lua55.cp312-win_amd64.pyd" part="python" sha1="1ff8f706d43eab955c804d17226e46528be4140d" />
+	<File name="pobg/lib/lupa/luajit20.cp312-win_amd64.pyd" part="python" sha1="9c9a0ac309c8eb817fddfece4898932596341ffb" />
+	<File name="pobg/lib/lupa/luajit21.cp312-win_amd64.pyd" part="python" sha1="c67b50fe98950ae466c10a993641d93af569073d" />
+	<File name="pobg/lib/lupa/version.py" part="python" sha1="85c8ad047603512941f441729ac7d3267bbcaf65" />
 	<File name="pobg/lib/mcp-2.3.0.dist-info/entry_points.txt" part="python" sha1="8508127713d87eaceb07a67c8616b3402b5131c2" />
 	<File name="pobg/lib/mcp-2.3.0.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
 	<File name="pobg/lib/mcp-2.3.0.dist-info/licenses/LICENSE" part="python" sha1="c552ee2660879887c55dc4f6b2acc546e5df0763" />
 	<File name="pobg/lib/mcp-2.3.0.dist-info/METADATA" part="python" sha1="3adc42b1f5841fcd0eb1e272d62d0d74959e4dd1" />
-	<File name="pobg/lib/mcp-2.3.0.dist-info/RECORD" part="python" sha1="8e9dfad2fee91db44ab0a7eb1d60d75180ed0588" />
+	<File name="pobg/lib/mcp-2.3.0.dist-info/RECORD" part="python" sha1="8795a18ca2615c5f9af1cd8de743139e1d388408" />
 	<File name="pobg/lib/mcp-2.3.0.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/mcp-2.3.0.dist-info/WHEEL" part="python" sha1="c0469b77bdc66a90f54f6456522a384c7d92728c" />
 	<File name="pobg/lib/mcp/__init__.py" part="python" sha1="838ba2a2cd7c8f767c77d77851e51c76ab45692e" />
@@ -3103,7 +3127,7 @@
 	<File name="pobg/lib/pywin32-312.dist-info/licenses/pythonwin/Scintilla/License.txt" part="python" sha1="8c2dc01e0944c5c1c6d357ed63e5c75bb8c49ce5" />
 	<File name="pobg/lib/pywin32-312.dist-info/licenses/win32/License.txt" part="python" sha1="7863834dff9485494b0e7d70cdfe00ca7509c811" />
 	<File name="pobg/lib/pywin32-312.dist-info/METADATA" part="python" sha1="7fb5de60a4da1d86622fdad98d004c8dbd8c5fb8" />
-	<File name="pobg/lib/pywin32-312.dist-info/RECORD" part="python" sha1="839feabb4a5d3f6ea7329cdf0ff730f54091c8c1" />
+	<File name="pobg/lib/pywin32-312.dist-info/RECORD" part="python" sha1="5de75f228d5f6ca5e7db92b2d5f85f3ef262bcd8" />
 	<File name="pobg/lib/pywin32-312.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/pywin32-312.dist-info/top_level.txt" part="python" sha1="b5d04fb3d9182561b59224e4de88730624c8a76c" />
 	<File name="pobg/lib/pywin32-312.dist-info/WHEEL" part="python" sha1="fdd34fa1a3b656e7f48a2df15cec0970307b0177" />
@@ -3321,7 +3345,7 @@
 	<File name="pobg/lib/uvicorn-0.54.0.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
 	<File name="pobg/lib/uvicorn-0.54.0.dist-info/licenses/LICENSE.md" part="python" sha1="b53c8c5d5df0d8435935e171266a7cba56ec00d5" />
 	<File name="pobg/lib/uvicorn-0.54.0.dist-info/METADATA" part="python" sha1="1b48dec46cb4803e85281953954c2ae33823911d" />
-	<File name="pobg/lib/uvicorn-0.54.0.dist-info/RECORD" part="python" sha1="7e5c2ef3e81e528ce937597d94976da934eaaa0e" />
+	<File name="pobg/lib/uvicorn-0.54.0.dist-info/RECORD" part="python" sha1="1ff1943eea7852afac7b7a90bb77c42c6b4328b3" />
 	<File name="pobg/lib/uvicorn-0.54.0.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/uvicorn-0.54.0.dist-info/WHEEL" part="python" sha1="f41d637f2f158f94c7d82ddb7ef8e748af00b732" />
 	<File name="pobg/lib/uvicorn/__init__.py" part="python" sha1="a5ad0e4043545f91b9369b365a29692bad75e0ce" />
