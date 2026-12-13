@@ -180,6 +180,24 @@ function calcs.createActiveSkill(activeEffect, supportList, env, actor, socketGr
 	-- Some 1.0 skill stats ship with empty baseFlags. Fall back to the skill type so
 	-- these attacks still get their weapon flags and the mods that use them.
 	skillFlags.attack = skillFlags.attack or (not skillFlags.nonWeaponAttack and activeSkill.skillTypes[SkillType.Attack])
+	-- PoE2 assistant R13: those attack stat sets also lose their area and melee flags, so
+	-- Area and Melee damage mods did not apply (Shadow Assault, Cyclone, ...). Area from the
+	-- set's is_area_damage stat; melee from the Melee skill type, unless the set is a ranged
+	-- projectile attack without area damage. Checked against the sets that have flags:
+	-- area 304/316, melee 291/316 agree (most of the rest are follow-up shockwaves).
+	if statSet and skillFlags.attack and next(statSet.baseFlags or { }) == nil then
+		local setStats = { }
+		for _, stat in ipairs(statSet.stats or { }) do
+			setStats[stat] = true
+		end
+		local types = activeSkill.skillTypes
+		if setStats["is_area_damage"] then
+			skillFlags.area = true
+		end
+		if types[SkillType.Melee] and not (types[SkillType.Projectile] and types[SkillType.RangedAttack] and not setStats["is_area_damage"]) then
+			skillFlags.melee = true
+		end
+	end
 
 	-- Process support skills
 	activeSkill.effectList = { activeEffect }
