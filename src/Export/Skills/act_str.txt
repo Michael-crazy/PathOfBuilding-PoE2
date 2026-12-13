@@ -489,6 +489,9 @@ statMap = {
 #set HeraldOfBloodPlayer
 #flags auto
 statMap = {
+	["herald_of_blood_bleeding_effect_granted_+%"] = {
+		mod("AilmentMagnitude", "INC", nil, 0, KeywordFlag.Bleed, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Blood" }),
+	},
 	["display_herald_of_blood_behaviour"] = {
 		flag("Condition:EnemiesExplode", { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Blood" } ),
 	},
@@ -499,6 +502,11 @@ statMap = {
 #mods
 #set HeraldOfBloodExplosionPlayer
 #flags auto
+statMap = {
+	["herald_of_blood_bleeding_effect_granted_+%"] = {
+		mod("AilmentMagnitude", "INC", nil, 0, KeywordFlag.Bleed, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Blood" }),
+	},
+},
 #mods
 #skillEnd
 
