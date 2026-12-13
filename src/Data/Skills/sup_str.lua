@@ -3207,6 +3207,11 @@ skills["SupportElementalArmamentPlayerThree"] = {
 			label = "Elemental Confluence",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_attack_skills_elemental_damage_+%_final"] = {
+					mod("ElementalDamage", "MORE", nil, ModFlag.Attack),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -4300,6 +4305,9 @@ skills["SupportFreshClipPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastEightSeconds" }),
+				},
 				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastSixSeconds" } ),
 				},

@@ -265,6 +265,9 @@ skills["AcidicConcoctionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "acidic_concoction",
 			statMap = {
+				["poisonous_concoction_damage_+%_final_per_active_poison_consumed"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", actor = "enemy", var = "PoisonStacks" }),
+				},
 				["poisonous_concoction_area_of_effect_+%_final_per_active_poison_consumed"] = {
 					mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", actor = "enemy", var = "PoisonStacks" }),
 				},
@@ -10230,6 +10233,9 @@ skills["LeylinesPlayer"] = {
 			incrementalEffectiveness = 0.27000001072884,
 			statDescriptionScope = "leylines",
 			statMap = {
+				["skill_leylines_damage_+%_final"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "OnLeyline" }),
+				},
 				["skill_leylines_ward_degeneration_per_minute"] = {
 					mod("WardDegen", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "OnLeyline" }),
 					div = 60,
