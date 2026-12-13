@@ -7565,6 +7565,9 @@ skills["HeraldOfBloodPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "herald_of_blood",
 			statMap = {
+				["herald_of_blood_bleeding_effect_granted_+%"] = {
+					mod("AilmentMagnitude", "INC", nil, 0, KeywordFlag.Bleed, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Blood" }),
+				},
 				["display_herald_of_blood_behaviour"] = {
 					flag("Condition:EnemiesExplode", { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Blood" } ),
 				},
@@ -7628,6 +7631,11 @@ skills["HeraldOfBloodPlayer"] = {
 			baseEffectiveness = 1.25,
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "herald_of_blood",
+			statMap = {
+				["herald_of_blood_bleeding_effect_granted_+%"] = {
+					mod("AilmentMagnitude", "INC", nil, 0, KeywordFlag.Bleed, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Blood" }),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				area = true,

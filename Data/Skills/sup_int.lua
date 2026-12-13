@@ -355,6 +355,11 @@ skills["SupportAcrimonyPlayer"] = {
 			label = "Acrimony",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_acrimony_damage_over_time_+%_final"] = {
+					mod("Damage", "MORE", nil, ModFlag.Dot),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -1016,9 +1021,15 @@ skills["TriggeredBoneShrapnelPlayer"] = {
 			label = "Bone Shrapnel Explosion",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_bone_shrapnel",
+-- 1.0 removed the life percentage stat, and it doesn't seem to exist elsewhere.
+-- Do replace this if it returns later
 			baseFlags = {
 				hit = true,
 				area = true,
+			},
+			baseMods = {
+				skill("explodeCorpse", true),
+				skill("corpseExplosionLifeMultiplier", 0.25),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -3037,6 +3048,9 @@ skills["SupportDerangePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["support_derange_damage_over_time_+%_final"] = {
+					mod("Damage", "MORE", nil, ModFlag.Dot),
+				},
 				["support_shield_sacrifice_damage_over_time_+%_final_per_100_intelligence"] = {
 					mod("Damage", "MORE", nil, ModFlag.Dot, 0, { type = "PerStat", stat = "Int", div = 100 }),
 				},
@@ -7101,13 +7115,6 @@ skills["TriggeredManaFlarePlayer"] = {
 			label = "Mana Flare ()",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
-			statMap = {
-				["support_mana_flare_%_of_current_mana_consumed"] = {
-					mod("FireMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
-					mod("FireMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
-					div = 100,
-				},
-			},
 			baseFlags = {
 				spell = true,
 				area = true,
@@ -7423,6 +7430,9 @@ skills["SupportMusterPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["support_undead_minion_damage_+%_final_per_different_persistent_undead_minion"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", actor = "parent", var = "PersistentMinionTypes" }) }),
+				},
 				["support_varied_troops_damage_+%_final_per_different_persistent_ominion"] = {
 					mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", actor = "parent", var = "PersistentMinionTypes" }) }),
 				},
@@ -7916,6 +7926,11 @@ skills["SupportRapidCastingPlayerThree"] = {
 			baseEffectiveness = 0,
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"] = {
+					mod("Speed", "INC", nil, ModFlag.Cast, 0, { type = "Multiplier", var = "NonInstantSpellCastRecently" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -7948,6 +7963,9 @@ skills["SupportTempestuousTempoPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["support_elemental_damage_+%_final_per_different_elemental_skill_used_in_the_past_8_seconds"] = {
+					mod("ElementalDamage", "MORE", nil, 0, 0, { type = "Multiplier", var = "DifferentElementalSkillUsedRecently" }),
+				},
 				["support_elemental_damage_+%_final_per_different_elemental_skill_used_recently"] = {
 					mod("ElementalDamage", "MORE", nil, 0, 0, { type = "Multiplier", var = "DifferentElementalSkillUsedRecently" }),
 				},
@@ -11018,7 +11036,17 @@ skills["TriggeredLundarasGalePlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "hurricane",
+			statMap = {
+				["twister_hit_interval_ms"] = {
+					skill("hitTimeOverride", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
+				spell = true,
+				area = true,
+				duration = true,
+				projectile = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
@@ -11321,6 +11349,11 @@ skills["TriggeredManaFlareAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
 			baseFlags = {
+				nonWeaponAttack = true,
+				area = true,
+			},
+			baseMods = {
+				skill("currentManaPercentage", true),
 			},
 			constantStats = {
 				{ "support_mana_flare_%_of_current_mana_consumed", 25 },

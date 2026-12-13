@@ -1,9 +1,9 @@
 {
-  "version": "0.1.6",
-  "date": "2026/12/12",
-  "project_commit": "3ac5019dc1a00799b4fe23c7c3d5bf43eff66c27",
+  "version": "0.1.7",
+  "date": "2026/12/13",
+  "project_commit": "8c2e9167c6753a967f69df32d7018accf0c1a08f",
   "project_dirty": false,
-  "pob_commit": "bb210757b7dd1e746d7a687bd036ff1a169628d9",
+  "pob_commit": "355452c0c9e54a6b16b3f408d022866fae9afc3b",
   "ee2_commit": "24019954cf4339cf256f0652ded617464aef8e8b",
   "pobg_commit": "291296eec09f17211085292eacf0705807b2d5e0",
   "python": {
