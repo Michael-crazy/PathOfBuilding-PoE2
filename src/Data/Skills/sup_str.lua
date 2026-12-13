@@ -1471,6 +1471,12 @@ skills["SupportBrutalityPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["non_skill_base_all_damage_%_to_gain_as_physical"] = {
+					mod("DamageGainAsPhysical", "BASE", nil),
+				},
+				["support_steel_infusion_elemental_damage_+%_final"] = {
+					mod("ElementalDamage", "MORE", nil),
+				},
 				["support_brutality_physical_damage_+%_final"] = {
 					mod("PhysicalDamage", "MORE", nil),
 				},
@@ -1507,6 +1513,12 @@ skills["SupportBrutalityPlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["non_skill_base_all_damage_%_to_gain_as_physical"] = {
+					mod("DamageGainAsPhysical", "BASE", nil),
+				},
+				["support_steel_infusion_elemental_damage_+%_final"] = {
+					mod("ElementalDamage", "MORE", nil),
+				},
 				["support_brutality_physical_damage_+%_final"] = {
 					mod("PhysicalDamage", "MORE", nil),
 				},
@@ -3209,6 +3221,11 @@ skills["SupportElementalArmamentPlayerThree"] = {
 			label = "Elemental Confluence",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_attack_skills_elemental_damage_+%_final"] = {
+					mod("ElementalDamage", "MORE", nil, ModFlag.Attack),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -4300,6 +4317,9 @@ skills["SupportFreshClipPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastEightSeconds" }),
+				},
 				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastSixSeconds" } ),
 				},

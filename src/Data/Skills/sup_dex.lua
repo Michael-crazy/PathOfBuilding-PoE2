@@ -375,6 +375,9 @@ skills["SupportArakaalisLustPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["support_debilitate_hit_damage_+%_final_max"] = {
+					mod("Multiplier:ArakaaliMaxHitDamage", "BASE", nil),
+				},
 				["support_debilitate_hit_damage_+%_final_per_poison_stack"] = {
 					mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "Multiplier", actor = "enemy", var = "PoisonStacks", limitVar = "ArakaaliMaxHitDamage", limitTotal = true } ),
 				},
@@ -479,6 +482,12 @@ skills["SupportBlindPlayer"] = {
 			label = "Surprise Attack",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["blind_on_hit_vs_enemies_on_full_life"] = {
+					mod("BlindChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "FullLife" }),
+					value = 100,
+				},
+			},
 			baseFlags = {
 			},
 			stats = {
@@ -1616,6 +1625,9 @@ skills["SupportCullingStrikePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["culling_strike_vs_rare_or_unique_enemy"] = {
+					mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
+				},
 				["support_culling_strike_vs_rare_or_unique_enemy"] = {
 					mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
 				},
@@ -1649,6 +1661,9 @@ skills["SupportCullingStrikePlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["culling_strike_vs_rare_or_unique_enemy"] = {
+					mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
+				},
 				["support_culling_strike_vs_rare_or_unique_enemy"] = {
 					mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
 				},
@@ -2660,6 +2675,9 @@ skills["SupportChargeInhibitionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["support_charge_inhibitor_damage_+%_final_if_you_have_charge"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "TotalCharges", threshold = 1 }),
+				},
 				["support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "FrenzyCharge", threshold = 1 }),
 					mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "PowerCharge", threshold = 1 }),
@@ -2699,6 +2717,9 @@ skills["SupportInnervatePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["support_innervate_chance_to_shock_+%_final"] = {
+					mod("EnemyShockChance", "MORE", nil),
+				},
 				["support_innervate_buff_grant_%_added_lightning_attack_damage"] = {
 					mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "KilledShockedLast3Seconds" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Innervate" }),
 				},
@@ -3838,6 +3859,11 @@ skills["SupportPinPlayerTwo"] = {
 			label = "Pin II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["pinned_enemies_have_enemy_critical_strike_chance_+%_against_self"] = {
+					mod("CritChance", "INC", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Pinned" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -4364,6 +4390,9 @@ skills["SupportProjectileDecelerationPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["support_deceleration_projectile_damage_+%_final"] = {
+					mod("Damage", "MORE", nil, ModFlag.Projectile),
+				},
 				["support_slower_projectiles_projectile_speed_+%_final"] = {
 					mod("ProjectileSpeed", "MORE", nil),
 				},
@@ -4400,6 +4429,9 @@ skills["SupportProjectileDecelerationPlayerTwo"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["support_deceleration_projectile_damage_+%_final"] = {
+					mod("Damage", "MORE", nil, ModFlag.Projectile),
+				},
 				["support_slower_projectiles_projectile_speed_+%_final"] = {
 					mod("ProjectileSpeed", "MORE", nil),
 				},
@@ -4544,6 +4576,9 @@ skills["SupportPursuitPlayerThree"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_4_seconds"] = {
+					mod("Damage", "MORE", nil, ModFlag.Melee, 0, { type = "Condition", var = "HitProjectileRecently" }),
+				},
 				["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_2_seconds"] = {
 					mod("Damage", "MORE", nil, ModFlag.Melee, 0, { type = "Condition", var = "HitProjectileRecently" } ),
 				},
@@ -4884,6 +4919,9 @@ skills["SupportRetreatPlayerThree"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_4_seconds"] = {
+					mod("Damage", "MORE", nil, ModFlag.Projectile, 0, { type = "Condition", var = "HitMeleeRecently" }),
+				},
 				["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_2_seconds"] = {
 					mod("Damage", "MORE", nil, ModFlag.Projectile, 0, { type = "Condition", var = "HitMeleeRecently" } ),
 				},
@@ -5405,6 +5443,11 @@ skills["SupportSwiftAfflictionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["support_swift_affliction_damaging_ailment_effect_+%_final"] = {
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Bleed),
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Poison),
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
+				},
 				["support_rapid_decay_damage_over_time_+%_final"] = {
 					mod("Damage", "MORE", nil, ModFlag.Dot),
 				},
@@ -5442,6 +5485,11 @@ skills["SupportSwiftAfflictionPlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
+				["support_swift_affliction_damaging_ailment_effect_+%_final"] = {
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Bleed),
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Poison),
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
+				},
 				["support_rapid_decay_damage_over_time_+%_final"] = {
 					mod("Damage", "MORE", nil, ModFlag.Dot),
 				},

@@ -317,6 +317,12 @@ statMap = {
 #skill SupportBrutalityPlayer
 #set SupportBrutalityPlayer
 statMap = {
+	["non_skill_base_all_damage_%_to_gain_as_physical"] = {
+		mod("DamageGainAsPhysical", "BASE", nil),
+	},
+	["support_steel_infusion_elemental_damage_+%_final"] = {
+		mod("ElementalDamage", "MORE", nil),
+	},
 	["support_brutality_physical_damage_+%_final"] = {
 		mod("PhysicalDamage", "MORE", nil),
 	},
@@ -327,6 +333,12 @@ statMap = {
 #skill SupportBrutalityPlayerTwo
 #set SupportBrutalityPlayerTwo
 statMap = {
+	["non_skill_base_all_damage_%_to_gain_as_physical"] = {
+		mod("DamageGainAsPhysical", "BASE", nil),
+	},
+	["support_steel_infusion_elemental_damage_+%_final"] = {
+		mod("ElementalDamage", "MORE", nil),
+	},
 	["support_brutality_physical_damage_+%_final"] = {
 		mod("PhysicalDamage", "MORE", nil),
 	},
@@ -695,6 +707,11 @@ statMap = {
 
 #skill SupportElementalArmamentPlayerThree
 #set SupportElementalArmamentPlayerThree
+statMap = {
+	["support_attack_skills_elemental_damage_+%_final"] = {
+		mod("ElementalDamage", "MORE", nil, ModFlag.Attack),
+	},
+},
 #mods
 #skillEnd
 
@@ -878,6 +895,9 @@ statMap = {
 #skill SupportFreshClipPlayer
 #set SupportFreshClipPlayer
 statMap = {
+	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastEightSeconds" }),
+	},
 	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastSixSeconds" } ),
 	},
