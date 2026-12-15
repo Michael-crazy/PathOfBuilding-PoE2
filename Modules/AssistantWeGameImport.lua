@@ -45,7 +45,9 @@ local function post(method, body, callback)
 			callback(nil, method .. " 请求失败：" .. errMsg)
 			return
 		end
-		local answer = dkjson.decode(response.body or "")
+		-- GetTalentTree marks quest-reward choices with an empty skill override ("7855": null);
+		-- keep those nulls (dkjson.null) so they reach the converter, which reads them as choices.
+		local answer = dkjson.decode(response.body or "", 1, method == "GetTalentTree" and dkjson.null or nil)
 		callback(answer, answerError(answer, method))
 	end, { header = "Content-Type: application/json", body = dkjson.encode(body) })
 end
@@ -183,6 +185,86 @@ function M.placeJewels(character, tree)
 	return character
 end
 
+-- Passive hashes (tree + weapon-set specialisations) that PoB's tree does not have. PoB's import
+-- drops them without a word, so a character from a newer game patch than PoB's tree data comes in
+-- with fewer points and nothing says why. Recorded in the report as report.tree_unknown.
+function M.unknownNodes(character, tree, report)
+	local passives = character.passives or { }
+	local unknown, seen = { }, { }
+	local function check(hash)
+		local id = tonumber(hash)
+		if id and not seen[id] then
+			seen[id] = true
+			if not (tree.nodes or { })[id] then
+				unknown[#unknown + 1] = id
+			end
+		end
+	end
+	for _, hash in ipairs(passives.hashes or { }) do
+		check(hash)
+	end
+	for _, list in pairs(passives.specialisations or { }) do
+		for _, hash in ipairs(list or { }) do
+			check(hash)
+		end
+	end
+	table.sort(unknown)
+	if type(report) == "table" then
+		report.tree_unknown = unknown
+	end
+	return unknown
+end
+
+-- 1.0 shares no longer list quest rewards in quest_stats (only the Broken Boss Faces count); each
+-- reward is a tree hash PoB's tree does not have. PoB's own ImportQuestRewardConfig then turns every
+-- quest reward off. When quest_stats holds no reward line, the unknown hashes are taken as quest
+-- rewards: the ones with an empty skill override (quest_choice_hashes) are choices, the rest fixed
+-- rewards. The hashes do not say which quest they are, so the first `fixed` fixed-reward quests in
+-- story order (data.questRewards) are turned on; choices stay at "Nothing" for the user to pick.
+-- Run after ImportPassiveTreeAndJewels and before BuildOutput. Moves the hashes from
+-- report.tree_unknown to report.quest_nodes.
+function M.applyQuestNodes(build, character, report)
+	local unknown = type(report) == "table" and report.tree_unknown or { }
+	if #unknown == 0 then
+		return
+	end
+	local passives = character.passives or { }
+	for _, line in ipairs(passives.quest_stats or { }) do
+		if not tostring(line):lower():match("broken boss faces") then
+			return
+		end
+	end
+	local isChoice = { }
+	for _, hash in ipairs(passives.quest_choice_hashes or { }) do
+		isChoice[tonumber(hash)] = true
+	end
+	local fixed, choices = { }, { }
+	for _, id in ipairs(unknown) do
+		if isChoice[id] then
+			choices[#choices + 1] = id
+		else
+			fixed[#fixed + 1] = id
+		end
+	end
+	local configTab = build.configTab
+	local enabled = { }
+	for _, quest in ipairs(data.questRewards) do
+		if quest.useConfig and quest.Stat then
+			local on = #enabled < #fixed
+			configTab.input["quest" .. quest.Description .. quest.Area .. quest.Info] = on
+			if on then
+				enabled[#enabled + 1] = quest.Info
+			end
+		end
+	end
+	configTab:BuildModList()
+	configTab:UpdateControls()
+	configTab.modFlag = true
+	build.buildFlag = true
+	report.quest_nodes = { fixed = fixed, choices = choices, enabled = enabled }
+	report.tree_unknown = { }
+end
+
 -- Short Chinese summary for the status line.
 function M.summary(report)
 	if type(report) ~= "table" then
@@ -192,6 +274,18 @@ function M.summary(report)
 	local missing = (report.lines_unconverted or 0) + #(report.items_skipped or { }) + #(report.gems_missing or { })
 	if missing > 0 then
 		parts[#parts + 1] = string.format("^xFF9922%d 处未转换（见控制台）", missing)
+	end
+	local quest = report.quest_nodes
+	if quest then
+		local text = string.format("剧情奖励 %d 个按剧情顺序计入", #quest.enabled)
+		if #quest.choices > 0 then
+			text = text .. string.format("，^xFF9922%d 个剧情选择奖励请在配置页手动选", #quest.choices)
+		end
+		parts[#parts + 1] = text
+	end
+	local unknown = #(report.tree_unknown or { })
+	if unknown > 0 then
+		parts[#parts + 1] = string.format("^xFF9922%d 个天赋点 PoB 天赋树里没有（见控制台）", unknown)
 	end
 	return table.concat(parts, "，")
 end
@@ -209,6 +303,17 @@ function M.logReport(report)
 	end
 	for _, row in ipairs(report.gems_missing or { }) do
 		ConPrintf("WeGame 导入未识别宝石：%s：%s", tostring(row.where), tostring(row.text))
+	end
+	local quest = report.quest_nodes
+	if quest then
+		ConPrintf("WeGame 导入剧情奖励：计入 %s；选择奖励 %d 个（WeGame 没给选项，配置页「任务奖励」手动选）", table.concat(quest.enabled, "、"), #quest.choices)
+	end
+	if #(report.tree_unknown or { }) > 0 then
+		local ids = { }
+		for i, id in ipairs(report.tree_unknown) do
+			ids[i] = tostring(id)
+		end
+		ConPrintf("WeGame 导入天赋点 PoB 天赋树里没有（%d 个，未分配）：%s", #ids, table.concat(ids, ", "))
 	end
 end
 
