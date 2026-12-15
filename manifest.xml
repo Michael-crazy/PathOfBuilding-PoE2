@@ -1,19 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <PoBVersion>
-	<Version number="0.1.9" platform="win32" branch="assistant-release" />
+	<Version number="0.1.10" platform="win32" branch="assistant-release" />
 	<Source part="default" url="https://raw.githubusercontent.com/Michael-crazy/PathOfBuilding-PoE2/{branch}/" />
 	<Source part="program" url="https://raw.githubusercontent.com/Michael-crazy/PathOfBuilding-PoE2/{branch}/" />
 	<Source part="tree" url="https://raw.githubusercontent.com/Michael-crazy/PathOfBuilding-PoE2/{branch}/" />
 	<Source part="runtime" url="https://raw.githubusercontent.com/Michael-crazy/PathOfBuilding-PoE2/{branch}/" platform="win32" />
 	<Source part="backend" url="https://raw.githubusercontent.com/Michael-crazy/PathOfBuilding-PoE2/{branch}/" />
 	<Source part="python" url="https://raw.githubusercontent.com/Michael-crazy/PathOfBuilding-PoE2/{branch}/" />
-	<Source part="assistant" url="https://github.com/Michael-crazy/PoE2-Build-Assistant/releases/download/v0.1.9/assistant-1bc79898d2c8.zip" />
+	<Source part="assistant" url="https://github.com/Michael-crazy/PoE2-Build-Assistant/releases/download/v0.1.10/assistant-d1f6b7fd7ff4.zip" />
 	<File name="assistant-app/chrome_100_percent.pak" part="assistant" sha1="0a10b55daf24c7f9fff1b22f853dd87a98433b7d" />
 	<File name="assistant-app/chrome_200_percent.pak" part="assistant" sha1="bb6debc27ed4e2f20149a17e36a24ef4482a96a7" />
 	<File name="assistant-app/d3dcompiler_47.dll" part="assistant" sha1="8556531bd06691ce0f8b7d83814c867a420526a4" />
 	<File name="assistant-app/dxcompiler.dll" part="assistant" sha1="71403f9c8689a7006a5ba40651764ddd4aa1659c" />
 	<File name="assistant-app/dxil.dll" part="assistant" sha1="961d9012b6d79e2e3c28b310a80ba3ab36e2c559" />
-	<File name="assistant-app/Exiled{space}Exchange{space}2.exe" part="assistant" sha1="f0b234a398ad99c5f4e1e32ef96058279e94db3d" />
+	<File name="assistant-app/Exiled{space}Exchange{space}2.exe" part="assistant" sha1="150e2c8914ade472b120137c6f4d6fc5e8eeb5f5" />
 	<File name="assistant-app/ffmpeg.dll" part="assistant" sha1="d78fed931d846be33fd2a505c73a63faf335db3f" />
 	<File name="assistant-app/icudtl.dat" part="assistant" sha1="c58567f7fe308ccd43f406b70aa8bf6fdbea4f3a" />
 	<File name="assistant-app/libEGL.dll" part="assistant" sha1="cb68378213af69be56255c55df9d50ab5d91db1a" />
@@ -76,7 +76,7 @@
 	<File name="assistant-app/locales/zh-CN.pak" part="assistant" sha1="c5b7cb8954a9efea37f733279f6a4b1afb7305b2" />
 	<File name="assistant-app/locales/zh-TW.pak" part="assistant" sha1="7b529a2174a1d9dea1cff44463eabde9c470521a" />
 	<File name="assistant-app/resources.pak" part="assistant" sha1="5295df24f07c21049b9fb98a2bfed64fed52c37a" />
-	<File name="assistant-app/resources/app.asar" part="assistant" sha1="e823a4d9e624b47b78ffbca7325cc1d0d2f30a98" />
+	<File name="assistant-app/resources/app.asar" part="assistant" sha1="6ba0b6057ba4da88d806c648a958f5da45a13410" />
 	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/dist/index.js" part="assistant" sha1="d8ccc40f8a45d83e98d0705a59a9556b46a17be3" />
 	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/dist/index.js.map" part="assistant" sha1="6da0a724b0111606d9e208bebc05132aa0df00e0" />
 	<File name="assistant-app/resources/app.asar.unpacked/node_modules/electron-overlay-window/LICENSE" part="assistant" sha1="9dbb571d5a3060fe411d0b3e7a99bc65a074c5c9" />
@@ -137,7 +137,7 @@
 	<File name="assistant-app/vk_swiftshader_icd.json" part="assistant" sha1="9c06735c31cec00600fd763a92f8112d085bd12a" />
 	<File name="assistant-app/vulkan-1.dll" part="assistant" sha1="c2b2a441a31a9ce99064661fed6d4a5c48dada77" />
 	<File name="assistant-app/assistant-backend.json" part="backend" sha1="0d669ce6f8c194db92d3e5ac3bacb800db1b3968" />
-	<File name="backend/data/terms/pob-localization/passives.json" part="backend" sha1="bb9f97f93d1a2d9baf96aad828ff180bc1b414c1" />
+	<File name="backend/data/terms/pob-localization/passives.json" part="backend" sha1="e2a0a1fe0057e04d1cc8160c6b5b8120afb26209" />
 	<File name="backend/data/terms/poe2db-1.0/amulets.json" part="backend" sha1="d8099ddd8b0f300ca7b7e3da65a4c25dee3544cf" />
 	<File name="backend/data/terms/poe2db-1.0/augment.json" part="backend" sha1="228644f5c51f358ce85891f22969cca973d01edd" />
 	<File name="backend/data/terms/poe2db-1.0/belts.json" part="backend" sha1="3f8f04d4ce98ccd3400390287912fe45cadc70d5" />
@@ -192,8 +192,8 @@
 	<File name="backend/scripts/tencent_trade.py" part="backend" sha1="346ff18675fd3ba53dc580fc1a875570b2c7d814" />
 	<File name="backend/scripts/web_preview.py" part="backend" sha1="56b5ffb272f2a5f992ad3b3f1e08984b435cb021" />
 	<File name="backend/scripts/wegame_import.py" part="backend" sha1="26fff5c46921889ecfa2abeb4a17bc77b436c5f4" />
-	<File name="backend/sources/pob-branch.json" part="backend" sha1="5e1966406e3888a5e88fa44f29854869ddcdae00" />
-	<File name="backend/sources/pob.json" part="backend" sha1="b774cf7c3fb59f4fd46c21cbe6803b6ccad9b930" />
+	<File name="backend/sources/pob-branch.json" part="backend" sha1="255860911c4330bad1a4e0e9e1b46191116ccdf8" />
+	<File name="backend/sources/pob.json" part="backend" sha1="d80e21c2b3ce22dce30c516e44ccd2788cf35286" />
 	<File name="licenses/DATA-LICENSE.md" part="backend" sha1="9e7dbdbbca76c697847057f42d884ed0de310055" />
 	<File name="licenses/LICENSE-PathOfBuilding.md" part="backend" sha1="e81bd01e60cdf8646f3308ec71fa0e8e638d544e" />
 	<File name="licenses/LICENSE-PoE2-Build-Assistant.txt" part="backend" sha1="dfd0d21225332a1acef87058041da08a93faba83" />
@@ -307,12 +307,12 @@
 	<File name="pobg/src/zh_cn/README.md" part="backend" sha1="8703e48a46acdfb908b70533d48a42b83a234bee" />
 	<File name="pobg/src/zh_cn/shared_cache.py" part="backend" sha1="1f1e6cc0ec02c61e5826872bda6e6d0d678664a2" />
 	<File name="pobg/src/zh_cn/text.py" part="backend" sha1="73b71d7551e665e8b0fec2d2a4e4fffacbaf0e28" />
-	<File name="使用说明.txt" part="backend" sha1="146ff5e64270f11e0ce35ed30ae11d9b99f0195f" />
-	<File name="版本.json" part="backend" sha1="a838728562ce0d53164965ccfaf14ec1048e0343" />
-	<File name="changelog.txt" part="default" sha1="0e51f1d0f6020b496b96821289466256b663f840" />
+	<File name="使用说明.txt" part="backend" sha1="75268ebbf531f3ad217ff10467d63a40c9bea1e3" />
+	<File name="版本.json" part="backend" sha1="5c5bd859a241edbfcd49e6154d7ed5aa60a61c4f" />
+	<File name="changelog.txt" part="default" sha1="4a98436a0e0212d7e7757ef7a927898932561780" />
 	<File name="help.txt" part="default" sha1="5d25d243bee80902be94305994b32e3c5d507c67" />
 	<File name="LICENSE.md" part="default" sha1="e81bd01e60cdf8646f3308ec71fa0e8e638d544e" />
-	<File name=".pob-commit" part="program" sha1="4d219e29c367913448ea5fd4b476eb720fcaaac4" />
+	<File name=".pob-commit" part="program" sha1="1ca83401ba8a40416342a7604081d2b6336bf5dc" />
 	<File name="_SimpleGraphic.def.lua" part="program" sha1="39415077d4c99791384ed1e7c003207b18f4ecbc" />
 	<File name="Assets/ascendancypassiveheaderleft.png" part="program" sha1="c1c73a71cc742de4f2964da78e9ed8841ab7039d" />
 	<File name="Assets/ascendancypassiveheadermiddle.png" part="program" sha1="7fdf2e33023dd056dc97aea1ff40326798b18acf" />
@@ -418,7 +418,7 @@
 	<File name="Classes/ButtonControl.lua" part="program" sha1="3a3149fcb9b593571ffb6f224ef670f1a2da2cf9" />
 	<File name="Classes/CalcBreakdownControl.lua" part="program" sha1="d7ec1c6f2ccbf65d080050d15a0663dbaf6bd547" />
 	<File name="Classes/CalcSectionControl.lua" part="program" sha1="45a5fedb8bc7af7b8ea3190304d2d45bb8561496" />
-	<File name="Classes/CalcsTab.lua" part="program" sha1="cd5c99d97113ab447c165f6ea8a62b4966fcdd5e" />
+	<File name="Classes/CalcsTab.lua" part="program" sha1="8bad95e1a6917447d91e10aa3d981af19e735f8f" />
 	<File name="Classes/CheckBoxControl.lua" part="program" sha1="9ab896ba485363391ad437d757dafef1fb4dd17d" />
 	<File name="Classes/CompareBuySimilar.lua" part="program" sha1="c06bbc41e83246cbb541aeed600182a03de9ca2e" />
 	<File name="Classes/CompareCalcsHelpers.lua" part="program" sha1="37b409accd5d24593d1281598a12574ab89736b9" />
@@ -438,14 +438,14 @@
 	<File name="Classes/FolderListControl.lua" part="program" sha1="3ecda11e69a764123c8a7cd3800f5ec28f2e56eb" />
 	<File name="Classes/GemSelectControl.lua" part="program" sha1="fc7c5b6789bf8ef2f81b7259060b0ca05cfe3431" />
 	<File name="Classes/GemTooltip.lua" part="program" sha1="05e71727b3cb4a21aaebc777bb8b624f9fb1b7be" />
-	<File name="Classes/ImportTab.lua" part="program" sha1="a19ccfdc8cf7b1a2becc3752df065a6410a403e1" />
-	<File name="Classes/Item.lua" part="program" sha1="d36893eb7eedbac9ad7d2a78ceb0487a816c6f2a" />
+	<File name="Classes/ImportTab.lua" part="program" sha1="e961930ee0c0e837271c5c03db8984f59a8ffb80" />
+	<File name="Classes/Item.lua" part="program" sha1="8171c0912efce3c1e80229de032b511c16b3b22b" />
 	<File name="Classes/ItemDBControl.lua" part="program" sha1="01bfb1c63c0c57f2924e38467dc89045835bed40" />
 	<File name="Classes/ItemListControl.lua" part="program" sha1="2e7353111ca7fd42deef1768224938911f2dec9f" />
 	<File name="Classes/ItemSetListControl.lua" part="program" sha1="babafa3312d77609a652a8e1f4b589354abd98b6" />
 	<File name="Classes/ItemSetService.lua" part="program" sha1="321e5891e249fc5e8456ce6882bf83b03f96c383" />
 	<File name="Classes/ItemSlotControl.lua" part="program" sha1="59561d72e2484a0aac39460a8d35228829d5c950" />
-	<File name="Classes/ItemsTab.lua" part="program" sha1="f88f679ff49f9f594562edbcfb591e1b5d8d5a20" />
+	<File name="Classes/ItemsTab.lua" part="program" sha1="7e99a5609c732dbd82deff0b87150a380f7ce5c7" />
 	<File name="Classes/LabelControl.lua" part="program" sha1="849a2026f6c8a03160d605f68ec6bdd3bcb6fdd5" />
 	<File name="Classes/ListControl.lua" part="program" sha1="430035e1669d710898d6ce625e08db50e2dc2bff" />
 	<File name="Classes/MinionListControl.lua" part="program" sha1="c13eea6287991813bbf013693ee3ac70ff05cbb7" />
@@ -459,8 +459,8 @@
 	<File name="Classes/PassiveMasteryControl.lua" part="program" sha1="8e8a7bc2363ad0eff28987508766109300246565" />
 	<File name="Classes/PassiveSpec.lua" part="program" sha1="73830fbea1384319f7b83d617ce9daacfdca5231" />
 	<File name="Classes/PassiveSpecListControl.lua" part="program" sha1="968c0eb2151a61fd7554411a84cf567da59236e9" />
-	<File name="Classes/PassiveTree.lua" part="program" sha1="529b278fc8811f6f349da30e052719c2cf732539" />
-	<File name="Classes/PassiveTreeView.lua" part="program" sha1="8c9cab29d578cc445a6c84693280544c48034065" />
+	<File name="Classes/PassiveTree.lua" part="program" sha1="db8a04255863edcf19df52127431a5def520b106" />
+	<File name="Classes/PassiveTreeView.lua" part="program" sha1="0c1a42e385d5d31ea0fbff4ff87d9bb91e9cf28e" />
 	<File name="Classes/PathControl.lua" part="program" sha1="5d21bbfdb4fbb7d1e2c6bf7a8acce30134c5c1e9" />
 	<File name="Classes/PoBArchivesProvider.lua" part="program" sha1="6770d78b6cdb0c46d328211b1ec1d3b767c5b6d7" />
 	<File name="Classes/PoEAPI.lua" part="program" sha1="d2c63d289d83300b67767ce34688616b2cf30821" />
@@ -476,7 +476,7 @@
 	<File name="Classes/SkillListControl.lua" part="program" sha1="82fd8ee29197e42ae8f909301fd2d0ec58714c6f" />
 	<File name="Classes/SkillSetListControl.lua" part="program" sha1="d7dccc4198e29aa0702028c0a702c71c98057bb3" />
 	<File name="Classes/SkillsSetService.lua" part="program" sha1="37b97fcafb16a9da0f9ceb7406fce35e752a0bfe" />
-	<File name="Classes/SkillsTab.lua" part="program" sha1="d7e932fe419228bac301cac288316044370d27e0" />
+	<File name="Classes/SkillsTab.lua" part="program" sha1="e64aad5b45aff08b4034b60406fcacd0a6954f8d" />
 	<File name="Classes/SliderControl.lua" part="program" sha1="f0da4053b101d3a716e29940352f9d95071262c2" />
 	<File name="Classes/TextListControl.lua" part="program" sha1="2d188c36320104e5d50665d342c502506fc6b320" />
 	<File name="Classes/TimelessJewelListControl.lua" part="program" sha1="1e3315d93e809ac32c1b3264cb465e7f841cc175" />
@@ -485,7 +485,7 @@
 	<File name="Classes/TooltipHost.lua" part="program" sha1="0f5706e242368618e2c4d17de63e41653a1d0d5f" />
 	<File name="Classes/TradeHelpers.lua" part="program" sha1="f13c1b66d9b0c800e783d7b741a0bd92756b1b1e" />
 	<File name="Classes/TradeQuery.lua" part="program" sha1="c056c9f537dae52bc27b0cae0c78aa1fc40676c7" />
-	<File name="Classes/TradeQueryGenerator.lua" part="program" sha1="012086f40b5e146b9f2c6a650488ba577f4f3750" />
+	<File name="Classes/TradeQueryGenerator.lua" part="program" sha1="39d198457b3512c1617465ecb73f2a69a4c33590" />
 	<File name="Classes/TradeQueryRateLimiter.lua" part="program" sha1="6fd082323d2c52cf6aaa45aa2f38ffd98b8ff4b1" />
 	<File name="Classes/TradeQueryRequests.lua" part="program" sha1="033b37a03c1a64d511146dbe8f1c211b14d029be" />
 	<File name="Classes/TradeStatWeightMultiplierListControl.lua" part="program" sha1="b83a9eb1dad0e363acb3ce0cd28bb5e43fe08ced" />
@@ -514,29 +514,30 @@
 	<File name="Data/Bases/quiver.lua" part="program" sha1="b8cc7a491c4d73ad2d53ef4bd0259c1cae37c9b5" />
 	<File name="Data/Bases/ring.lua" part="program" sha1="6ae23fb9f2c82b2879c7efd5a65f4477c0bd78ff" />
 	<File name="Data/Bases/sceptre.lua" part="program" sha1="f8a7e651fd5816e50dc70609ce9cef01eaf07d28" />
-	<File name="Data/Bases/shield.lua" part="program" sha1="9ce24a2e56de75b435f555125ec0a02f283599e1" />
-	<File name="Data/Bases/spear.lua" part="program" sha1="7ee0e519c0f9952c7c6f1bd2652cecf7df67a01a" />
+	<File name="Data/Bases/shield.lua" part="program" sha1="ff25d6718edebdbd32e6e826f4f51230137b2498" />
+	<File name="Data/Bases/spear.lua" part="program" sha1="334d6821a5746038487436bd5df973ced6edeb32" />
 	<File name="Data/Bases/staff.lua" part="program" sha1="0ed82ebc10e4fdd78e175a1b423cec1cc114db96" />
-	<File name="Data/Bases/sword.lua" part="program" sha1="67cc1d480346f2b41da5c61d5696b3b4e2a0c3d2" />
+	<File name="Data/Bases/sword.lua" part="program" sha1="07631c4c1eebcc6c9f09f3380547f81e4f18c9a7" />
 	<File name="Data/Bases/talisman.lua" part="program" sha1="72dfe27587cdcf0e425b234c1800f7cfcc2356bb" />
-	<File name="Data/Bases/traptool.lua" part="program" sha1="3a191d05621a8625905ddfe85cabdd5495171d37" />
+	<File name="Data/Bases/traptool.lua" part="program" sha1="b3b44514b7b73de80859c466a0263ac12094fa8a" />
 	<File name="Data/Bases/wand.lua" part="program" sha1="57352f11a9ee8c0941a846c7f6803726d18df577" />
 	<File name="Data/Bosses.lua" part="program" sha1="bb02db1c34732d973989266f9d1f11f0f0891383" />
 	<File name="Data/BossSkills.lua" part="program" sha1="22eb4a66bb0d25c043a592854ed8bdd3b3eaa7fe" />
 	<File name="Data/CharacterMeleeSkills.lua" part="program" sha1="98af20c862158d9b09d1aef67e159967fc1b628f" />
+	<File name="Data/CharacterSkillDisplayMods.lua" part="program" sha1="4f8c6762d38cb16afe19d4f531f9a1dff1a0dec4" />
 	<File name="Data/ClusterJewels.lua" part="program" sha1="6d6016ece7faa214aeb8c0ebfabe9e557e153767" />
 	<File name="Data/Costs.lua" part="program" sha1="1f6becb67a9a21122f639f8b10fbaf0845f26f35" />
 	<File name="Data/CurrencyNames.lua" part="program" sha1="c1101312241b30723604cb8a35be873082bfdce9" />
 	<File name="Data/Essence.lua" part="program" sha1="5f998e1c60c56426f67d982a1e47e2981e970eb2" />
 	<File name="Data/FlavourText.lua" part="program" sha1="c736b7188c705737e7e0d5993ac667a41a76504d" />
-	<File name="Data/Gems.lua" part="program" sha1="ebd8c5d8208d6ebf83fe8e4126514dd10e4294d1" />
+	<File name="Data/Gems.lua" part="program" sha1="b86734a9bb9e853b330ef46cffecf8ca43667f01" />
 	<File name="Data/Global.lua" part="program" sha1="e4ffa89d2d7a8c98b8e91292a19d8fbcc3f7b059" />
 	<File name="Data/InventorySlots.lua" part="program" sha1="7b837723c9d257fffbc648e2e7f12b89282f74dc" />
 	<File name="Data/LiquidEmotions.lua" part="program" sha1="def4712295ccea8f909a2304068b1935c2168cb5" />
 	<File name="Data/Minions.lua" part="program" sha1="0d2f080890b4763f45b3836ee6550fc09c766390" />
 	<File name="Data/Misc.lua" part="program" sha1="9010cead0ed6cd3d7bd4cee9728fcb2df10f27d2" />
 	<File name="Data/ModAssassinCoin.lua" part="program" sha1="011e4448e1e3a7141066edb4a8af7337cc854fa3" />
-	<File name="Data/ModCache.lua" part="program" sha1="a388190170d64f8ed96bcad4d90a4ea47200ed18" />
+	<File name="Data/ModCache.lua" part="program" sha1="f5cad219466aa02ed7511667be990656766e66f1" />
 	<File name="Data/ModCharm.lua" part="program" sha1="4efa873b93d35dd7b0e3a09306e20713409b0d49" />
 	<File name="Data/ModCorrupted.lua" part="program" sha1="b27367852144380933c52295012e6d7940582b09" />
 	<File name="Data/ModFlask.lua" part="program" sha1="b64fe7feec19055e9f174e5ceebffafa06358acc" />
@@ -549,27 +550,27 @@
 	<File name="Data/ModScalability.lua" part="program" sha1="f498ae581228980c8247275984aa330225542c66" />
 	<File name="Data/ModVeiled.lua" part="program" sha1="f13d29d39793a92406dcf7882aae0a0a40b80db2" />
 	<File name="Data/Pantheons.lua" part="program" sha1="7f329b513b11f51274a6c40a24d28958f71a2229" />
-	<File name="Data/QueryMods.lua" part="program" sha1="4922bc4a04f05e0f09f16ed761e6d8753866244a" />
+	<File name="Data/QueryMods.lua" part="program" sha1="bedddad329d6f0a733bd986d86b15ae9e68861a9" />
 	<File name="Data/QuestRewards.lua" part="program" sha1="cbf17400da177d6a7d2c0cc63a796a256b4e0308" />
 	<File name="Data/Rares.lua" part="program" sha1="8d91d3691894f9d7791b237a8586d39f66533692" />
 	<File name="Data/RenamedBases_1_0.lua" part="program" sha1="3da9d9134881f3efef88b8c63fd3ff3ef5e4f2f4" />
-	<File name="Data/Skills/act_dex.lua" part="program" sha1="64a6a2b99dc16f1f67dd0e714fea17d6a77bdbf5" />
-	<File name="Data/Skills/act_int.lua" part="program" sha1="92fdcf6a2010af13eccfb6cc9be06898ea5862c3" />
-	<File name="Data/Skills/act_str.lua" part="program" sha1="f8bf137323d3e52f7e19a3af47d51d12cb4023f8" />
+	<File name="Data/Skills/act_dex.lua" part="program" sha1="19bb06606f5a1348e7a8560cc379a8f67dbe57b2" />
+	<File name="Data/Skills/act_int.lua" part="program" sha1="c8ed0838dee562fe85b571a8f728daf54af097b0" />
+	<File name="Data/Skills/act_str.lua" part="program" sha1="279641960bf75502503bb4c25d334935284a59de" />
 	<File name="Data/Skills/gem-backgrounds_700_372_BC7.dds.zst" part="program" sha1="476fa88b7e02b8e5b8ed7c91bb5e1e368988e310" />
 	<File name="Data/Skills/gem-backgrounds_708_380_BC7.dds.zst" part="program" sha1="67643e11311e282fc429e48284806ab5217e38d1" />
 	<File name="Data/Skills/gem-icons_108_108_RGBA.dds.zst" part="program" sha1="4a95af64272354710b65eaf90916c837152ceb04" />
 	<File name="Data/Skills/gem-icons_200_200_BC1.dds.zst" part="program" sha1="010d9c569b6fb6fdf408c5a6e0a6093a99a420b4" />
 	<File name="Data/Skills/gem-icons_332_332_BC1.dds.zst" part="program" sha1="6b7927f363e066b20110c546ccf86cfb2590aae2" />
 	<File name="Data/Skills/gem-icons_64_64_BC1.dds.zst" part="program" sha1="1192a278b52c82a6ac4990cdea4d96d0a682f26f" />
-	<File name="Data/Skills/minion.lua" part="program" sha1="a6d9963562c4d11436b2b3ae13cfbd4fc7e38943" />
-	<File name="Data/Skills/other.lua" part="program" sha1="1fe9f4870fc74453fa763bc266024b16d896be31" />
+	<File name="Data/Skills/minion.lua" part="program" sha1="5a3f6ff257a80730bbb59cb5d559f84f3feef232" />
+	<File name="Data/Skills/other.lua" part="program" sha1="721a21f18131ea147a2e1ba1b04e59dede77d952" />
 	<File name="Data/Skills/SkillAssets.lua" part="program" sha1="7d5266665689d05cabd2eae4f57d4a0ce59b9348" />
-	<File name="Data/Skills/spectre.lua" part="program" sha1="abb6511add1e3a94e4fb6f435e50c2c2ad6568fd" />
-	<File name="Data/Skills/sup_dex.lua" part="program" sha1="c3ea7ee9436baf057e8e3e3bea1384e709547530" />
-	<File name="Data/Skills/sup_int.lua" part="program" sha1="8a2996b88e1fc4fc443124deccddeeeebbcd7632" />
-	<File name="Data/Skills/sup_str.lua" part="program" sha1="2b2946a6cce41dec7ee1a5c3c6618d239d96ba8c" />
-	<File name="Data/SkillStatMap.lua" part="program" sha1="384f65498d629928c8e6fa7b2b6136f2b320eabb" />
+	<File name="Data/Skills/spectre.lua" part="program" sha1="b2041ba815f23eb6a466b9eddb64235fc609bedc" />
+	<File name="Data/Skills/sup_dex.lua" part="program" sha1="df3a90ec74d76f1396efde9d066f41d8379e5474" />
+	<File name="Data/Skills/sup_int.lua" part="program" sha1="9beab496f913a76e017927204f79b128f532175d" />
+	<File name="Data/Skills/sup_str.lua" part="program" sha1="2c89bd72f3e6b3e4617f3804fcd6f584a2997b2c" />
+	<File name="Data/SkillStatMap.lua" part="program" sha1="853490abf6897184c8ce64f3b0213a6460eed5ef" />
 	<File name="Data/Spectres.lua" part="program" sha1="0082795ce8938bdb2ce529c0ca8e64d31162b99b" />
 	<File name="Data/StatDescriptions/active_skill_gem_stat_descriptions.lua" part="program" sha1="32b34a3412dbe79a5d8a214fbf268f4e468e3a17" />
 	<File name="Data/StatDescriptions/advanced_mod_stat_descriptions.lua" part="program" sha1="47f6c418347443ff339ca09e8a1b2fc1eb20e30e" />
@@ -1604,10 +1605,10 @@
 	<File name="Data/StatDescriptions/Specific_Skill_Stat_Descriptions/wyvern_flame_breath.lua" part="program" sha1="d34830c4c6eb75fa178dfa9346aba2448369bdd1" />
 	<File name="Data/StatDescriptions/stat_descriptions.lua" part="program" sha1="0934d9cee6e8f0350d6494ab41d5e088f67989d3" />
 	<File name="Data/StatDescriptions/utility_flask_buff_stat_descriptions.lua" part="program" sha1="165db6bc6a05c8f27e372b022d07d03c6c744b81" />
-	<File name="Data/TimelessJewelData/LegionPassives.lua" part="program" sha1="f874ade9994f0522c8cc36ac0923d34cc505eca0" />
+	<File name="Data/TimelessJewelData/LegionPassives.lua" part="program" sha1="4a01fc10849f33c177d794900a58961331d60e84" />
 	<File name="Data/TimelessJewelData/LegionTradeIds.lua" part="program" sha1="a852a234591481dcd4c8ddf937fb0f75b69036bb" />
 	<File name="Data/TimelessJewelData/NodeIndexMapping.lua" part="program" sha1="0590786d62b135bf4a0afea8ec14c446baeda03f" />
-	<File name="Data/TradeSiteStats.lua" part="program" sha1="7c07f2bd333004091d733cc5741696a6ccb838c9" />
+	<File name="Data/TradeSiteStats.lua" part="program" sha1="d68e4848abcd31207bc0dcbf220102b0baf562d9" />
 	<File name="Data/Uniques/amulet.lua" part="program" sha1="e0e49568b1c3d30475d70447332edce9f7c12bc4" />
 	<File name="Data/Uniques/axe.lua" part="program" sha1="d6f1880693f105ccb99416fc66894972396cd8a1" />
 	<File name="Data/Uniques/belt.lua" part="program" sha1="ac54067d302881e82d3146dd87779a61ef9854c7" />
@@ -1646,7 +1647,7 @@
 	<File name="Data/WorldAreas.lua" part="program" sha1="2b50d0781270e91572463c541740b446f1533fb9" />
 	<File name="GameVersions.lua" part="program" sha1="6f118426c5bd99f76b79ea8a7ac46d4a5f786fcc" />
 	<File name="HeadlessWrapper.lua" part="program" sha1="68c13a90112808610640f6d56c35229d127e6da8" />
-	<File name="Launch.lua" part="program" sha1="9758c29595cfe265805b1954e563ff03d26528e6" />
+	<File name="Launch.lua" part="program" sha1="cddd3314fb6b9c1c42d65121e573d24b9af3c5d5" />
 	<File name="LaunchServer.lua" part="program" sha1="bd098fdbdef8765435c35c3aceff2fcf12bd6051" />
 	<File name="Modules/AssistantBuildFixes.lua" part="program" sha1="70a702320de0cb2585d3f2c64508ca54c5b6ccf6" />
 	<File name="Modules/AssistantCalcLabels.lua" part="program" sha1="5d277dc950d6cf360e38efd11f5a3972cb780361" />
@@ -1655,50 +1656,51 @@
 	<File name="Modules/AssistantLiveBuild.lua" part="program" sha1="e29c04abcb6fdfff0d7d3aa42b9bcae297bca66e" />
 	<File name="Modules/AssistantSettings.lua" part="program" sha1="560de810b03b314a8f5066fe77e9779c4507221a" />
 	<File name="Modules/AssistantTencentTrade.lua" part="program" sha1="3d366abed74d93201184bfee1fba5434628f587b" />
-	<File name="Modules/AssistantTerms.lua" part="program" sha1="4b79ceb511e29e2f7abeef913b820b17d9e7356e" />
+	<File name="Modules/AssistantTerms.lua" part="program" sha1="a0c52cf253541c6533d1e1946d808a5be28c4b2c" />
 	<File name="Modules/AssistantTradeAdvisor.lua" part="program" sha1="72924173b2cd245963a416aaf1f26e3c8ed396f0" />
-	<File name="Modules/AssistantUiFallback.lua" part="program" sha1="5c777e8b4c9c541c93264fe5aa63741354b34487" />
-	<File name="Modules/AssistantUiText.lua" part="program" sha1="c3e591757f96bf56e85989e658308a4b1467ede3" />
+	<File name="Modules/AssistantUiFallback.lua" part="program" sha1="f8f8e135caf2c2171c053dcaed289bc20441960e" />
+	<File name="Modules/AssistantUiText.lua" part="program" sha1="7a421dab2ff4c16afbcbd2aba802486fddeed110" />
 	<File name="Modules/AssistantWeGameImport.lua" part="program" sha1="c9bad8791520cc543e7f7db680e665ce42c1a645" />
 	<File name="Modules/Build.lua" part="program" sha1="4d36ee834dce2df2b862995fc6de26353f65a83f" />
-	<File name="Modules/BuildDisplayStats.lua" part="program" sha1="af35a2ef2783055cc84c492dced406e69199e15e" />
+	<File name="Modules/BuildDisplayStats.lua" part="program" sha1="62c2c4b23c6fc65b75dfb65e72c7c66d8f53cd31" />
 	<File name="Modules/BuildExportPoE2.lua" part="program" sha1="8c159ce5bc35b45910ad156995519c6f54e57ec2" />
 	<File name="Modules/BuildList.lua" part="program" sha1="e6f368d53248431724420bd86d7b9eede4773c79" />
 	<File name="Modules/BuildListHelpers.lua" part="program" sha1="cd13794813cbcda8f4d16c6826307a115dab39ab" />
 	<File name="Modules/BuildSiteTools.lua" part="program" sha1="a63462275c168bfb17c1a937a08ab5c26fd15f05" />
-	<File name="Modules/CalcActiveSkill.lua" part="program" sha1="1de7209d153201ea65907802c0c1a301511b7553" />
+	<File name="Modules/CalcActiveSkill.lua" part="program" sha1="dde99ebecb84502b4c8836f1c4e6e1c0d855650a" />
 	<File name="Modules/CalcBase.lua" part="program" sha1="489a0b1837df4132e77edb74a661f79811a7e662" />
 	<File name="Modules/CalcBreakdown.lua" part="program" sha1="52098402d23d6b180796a7c30bac01e244e470ea" />
 	<File name="Modules/CalcDefence.lua" part="program" sha1="f874247cae3545060c06db5aec7675919de84adf" />
 	<File name="Modules/CalcFormat.lua" part="program" sha1="eacfddab6dc96067db1822b48d906d20d25708dc" />
-	<File name="Modules/CalcOffence.lua" part="program" sha1="40c47aca6cab6faa75876cc013d81b36b7468003" />
-	<File name="Modules/CalcPerform.lua" part="program" sha1="2ac6201f2564cc3744757f79350d2d3a8a8e2061" />
+	<File name="Modules/CalcOffence.lua" part="program" sha1="8bbb2693528930c64e8762bcdee5cbfaa7ad50f6" />
+	<File name="Modules/CalcPerform.lua" part="program" sha1="a780a169bdf11f9ef4cdce059066c82163ea3765" />
 	<File name="Modules/Calcs.lua" part="program" sha1="fcb809453300c072033790eb8959d12077844669" />
-	<File name="Modules/CalcSections.lua" part="program" sha1="e22e189fc9850af916619e906f585816dfac0c2e" />
-	<File name="Modules/CalcSetup.lua" part="program" sha1="01e157226b522c323959e19b25abbf6a3a2a4d8d" />
+	<File name="Modules/CalcSections.lua" part="program" sha1="c4f52c6d630d2bbd096d0dbbefdda120d0aa3f00" />
+	<File name="Modules/CalcSetup.lua" part="program" sha1="86c49b6dbbdedec091bd5bed566a722ffe0d8a73" />
 	<File name="Modules/CalcTools.lua" part="program" sha1="1a2452220c960e2bf3dc3182ea8c778829366eb3" />
 	<File name="Modules/CalcTriggers.lua" part="program" sha1="abec36f62eaa91472240b1dad57e30a0db644228" />
-	<File name="Modules/Common.lua" part="program" sha1="4244240cd7a7b04d5412fc985d4cd1a5b1beaa99" />
+	<File name="Modules/Common.lua" part="program" sha1="f8eed7479c58fceac4b8d8f57a773aad12706d63" />
 	<File name="Modules/ConfigModBrowser.lua" part="program" sha1="852773a215fb080e55914630ae1a6716e45383df" />
-	<File name="Modules/ConfigOptions.lua" part="program" sha1="641370bfb8bc6bcf28624080fba9abb4c7f6e5ae" />
-	<File name="Modules/Data.lua" part="program" sha1="6b65da2baf12bc254bdf99bcd72758a31354132e" />
+	<File name="Modules/ConfigOptions.lua" part="program" sha1="e7d9de0418862ee7fd409e94be71d4ade1e3c7cb" />
+	<File name="Modules/Data.lua" part="program" sha1="0ebe0311e6a2271092149ca081395734c81ea048" />
 	<File name="Modules/DataLegionLookUpTableHelper.lua" part="program" sha1="170699925a438275137ba621206800e29f453eb3" />
 	<File name="Modules/ItemSlotHelper.lua" part="program" sha1="72d614f0cdaf15826d86d1096e8121f182142074" />
-	<File name="Modules/ItemTools.lua" part="program" sha1="63b5348441a449aff71f209189cfa8ba0ec5b820" />
+	<File name="Modules/ItemTools.lua" part="program" sha1="b9b48d49bb4c13b7bc897366acd9f1002da69f1a" />
 	<File name="Modules/Main.lua" part="program" sha1="e92aa9932897b03f0e78ff55e17565d0d0702d88" />
-	<File name="Modules/ModParser.lua" part="program" sha1="33892dc0574e35a18455de1a8e8b695d48476c13" />
+	<File name="Modules/ModParser.lua" part="program" sha1="39dcf890bd5e2a596af33a8733cace86f7b45177" />
 	<File name="Modules/ModTools.lua" part="program" sha1="bcce748f2062e311a0954b051dc5bfa29206b7a7" />
 	<File name="Modules/StatDescriber.lua" part="program" sha1="7cf07b2c95f8c7cf2c6e4289e19ff254da8aa220" />
 	<File name="Modules/Utils.lua" part="program" sha1="faa38c133d65764ca355bf9783b93898dda94c38" />
 	<File name="poe2-assistant/i18n-runtime.json" part="program" sha1="1b4021164a2e37ba2b76041c584c20336e6f8562" />
 	<File name="poe2-assistant/package-mode.txt" part="program" sha1="999a3a1d0899fc63cda9f853ef2fd1134f276b8a" />
-	<File name="poe2-assistant/terms/bases.json" part="program" sha1="a7b3d683de2a9720d46c722ddd9e3c3b8e3a5e8e" />
+	<File name="poe2-assistant/terms/bases.json" part="program" sha1="5f16602badb1d79624146b2892fcf4c052f76b8d" />
+	<File name="poe2-assistant/terms/fallback.json" part="program" sha1="f600037c1104c1b854b59b07173e74f0ee0c6b17" />
 	<File name="poe2-assistant/terms/gem_tooltips.json" part="program" sha1="95420b0bafaade9e5f79c124862c369a1a8edf7c" />
-	<File name="poe2-assistant/terms/gems.json" part="program" sha1="24d41c7483f6006526d53d401901bf7826a8e494" />
-	<File name="poe2-assistant/terms/mods.json" part="program" sha1="611b0b1d4fbed0d22d2b93b17ee1ef726e3363a0" />
-	<File name="poe2-assistant/terms/passives.json" part="program" sha1="bb9f97f93d1a2d9baf96aad828ff180bc1b414c1" />
-	<File name="poe2-assistant/terms/source.json" part="program" sha1="160afc34c2d72fc65fdf8e3acd040dbd7b57b516" />
-	<File name="poe2-assistant/terms/uniques.json" part="program" sha1="2e9d5207a065e1c33dfe1a100912015eeee022b8" />
+	<File name="poe2-assistant/terms/gems.json" part="program" sha1="eb0a57d389ff5f59e4e2dde55d2618b2b7d8d45c" />
+	<File name="poe2-assistant/terms/mods.json" part="program" sha1="c871041cfdf54b1e7529c7ac29b91d6232e5cfb9" />
+	<File name="poe2-assistant/terms/passives.json" part="program" sha1="e2a0a1fe0057e04d1cc8160c6b5b8120afb26209" />
+	<File name="poe2-assistant/terms/source.json" part="program" sha1="1d26d8c86aa98407d506434f91533a12d4438bcb" />
+	<File name="poe2-assistant/terms/uniques.json" part="program" sha1="e368035ce050813e6546a0a6c7702636fb233edc" />
 	<File name="UpdateApply.lua" part="program" sha1="5164d466efe2d1f5d4a9d41b91597e0998bff174" />
 	<File name="UpdateCheck.lua" part="program" sha1="b88ba64fca74af05c1b42c880ee628735649f7c6" />
 	<File name="pobg/lib/_cffi_backend.cp312-win_amd64.pyd" part="python" sha1="bbe267010c80e0988937d0cb35852081dcbd3395" />
@@ -1831,17 +1833,17 @@
 	<File name="pobg/lib/beautifulsoup4-4.15.0.dist-info/RECORD" part="python" sha1="eb406fde8ae82e502a7bfbd55459c32564eb1cda" />
 	<File name="pobg/lib/beautifulsoup4-4.15.0.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/beautifulsoup4-4.15.0.dist-info/WHEEL" part="python" sha1="07311208d4849f821e8af25a89a9985c4503fbd8" />
-	<File name="pobg/lib/bin/cffi-gen-src.exe" part="python" sha1="6acd4fea145733270878c8c11ff55030097ee23d" />
-	<File name="pobg/lib/bin/httpx2.exe" part="python" sha1="f54946826b5f0d716e0a4b0a794169318775354d" />
-	<File name="pobg/lib/bin/idna.exe" part="python" sha1="0c4b8d0e585c687ac00f96ec7dbb849784fc83f6" />
-	<File name="pobg/lib/bin/jsonschema.exe" part="python" sha1="7564019037df5811f2d5b9a6fcf0b9dd88c7dbd6" />
-	<File name="pobg/lib/bin/mcp.exe" part="python" sha1="14f99aa2ae0b37a1313596f8764c3675890c3999" />
-	<File name="pobg/lib/bin/normalizer.exe" part="python" sha1="4fc6408e548d4dcd8ec2e615989be1295cfa4145" />
-	<File name="pobg/lib/bin/pywin32_postinstall.exe" part="python" sha1="819608d087b59d478158921fd67ea36c11dd7d7b" />
+	<File name="pobg/lib/bin/cffi-gen-src.exe" part="python" sha1="5b15a6b28b884e6935a77e2eb1c49558ba7c0c25" />
+	<File name="pobg/lib/bin/httpx2.exe" part="python" sha1="dc4a27240864fb4ca09153e6fc3f31fb52bb6a65" />
+	<File name="pobg/lib/bin/idna.exe" part="python" sha1="309983e19423ea3a3c7df74bbe9ba4d2e5487af9" />
+	<File name="pobg/lib/bin/jsonschema.exe" part="python" sha1="e01bfa9e3f930a945456b68d96292e70df00fe5a" />
+	<File name="pobg/lib/bin/mcp.exe" part="python" sha1="f51e4704898d2cb39470ce2e9262d1cfbf696dc4" />
+	<File name="pobg/lib/bin/normalizer.exe" part="python" sha1="727f6189ce3c9415f97da1b244259afa746dc77b" />
+	<File name="pobg/lib/bin/pywin32_postinstall.exe" part="python" sha1="25351c7c5c6590652f8431d8c7149d555f04858a" />
 	<File name="pobg/lib/bin/pywin32_postinstall.py" part="python" sha1="5fcd5439e7abdd5c549f70fe7b7b4bd10062040e" />
-	<File name="pobg/lib/bin/pywin32_testall.exe" part="python" sha1="bf16e0894dbac78871a5541c18746384d14e7f1b" />
+	<File name="pobg/lib/bin/pywin32_testall.exe" part="python" sha1="81f64e62c94a37cef54ed6a3ae20a4b3d5392926" />
 	<File name="pobg/lib/bin/pywin32_testall.py" part="python" sha1="7626cf53d5eab9ef4d3adcbfceccf68ec28639a6" />
-	<File name="pobg/lib/bin/uvicorn.exe" part="python" sha1="921b4cebde60c8248ae5514726b4aad75088bfcf" />
+	<File name="pobg/lib/bin/uvicorn.exe" part="python" sha1="4900cf583033db066f1830ed0703024d0745deda" />
 	<File name="pobg/lib/bs4/__init__.py" part="python" sha1="d244e4a6b2c044d03ccd567c9b8cd1a6453be4f9" />
 	<File name="pobg/lib/bs4/_deprecation.py" part="python" sha1="4ce423636a2aeb7587bbc9e583c693fb2d370dc7" />
 	<File name="pobg/lib/bs4/_typing.py" part="python" sha1="a14547f728811a3a439e8c4d7d276d604956733b" />
@@ -1876,7 +1878,7 @@
 	<File name="pobg/lib/cffi-2.1.1.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
 	<File name="pobg/lib/cffi-2.1.1.dist-info/licenses/LICENSE" part="python" sha1="2c228c0055247f8ee4ee8a979ca5df1a84aac034" />
 	<File name="pobg/lib/cffi-2.1.1.dist-info/METADATA" part="python" sha1="0ff428d6882c22d3f510430a9c66e24f80f2d8b3" />
-	<File name="pobg/lib/cffi-2.1.1.dist-info/RECORD" part="python" sha1="98480d89f963f9b5210f71fe4ee1484374348259" />
+	<File name="pobg/lib/cffi-2.1.1.dist-info/RECORD" part="python" sha1="bd33bcd7270d30904be0a197a4e76fd830cb28fc" />
 	<File name="pobg/lib/cffi-2.1.1.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/cffi-2.1.1.dist-info/top_level.txt" part="python" sha1="5a38c6f6b4ba1cf98f2377db77f55a568089d94c" />
 	<File name="pobg/lib/cffi-2.1.1.dist-info/WHEEL" part="python" sha1="3001c1d418ade84a037bd35a0470d090d2d3e94d" />
@@ -1908,7 +1910,7 @@
 	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
 	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/licenses/LICENSE" part="python" sha1="918d8e0fb2605e762e1fde0b8a38c471174aba87" />
 	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/METADATA" part="python" sha1="c1702197b0b250aa99b58b1501528d0debe9c9df" />
-	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/RECORD" part="python" sha1="201714ed6dada4fcca444d3637c2622961ab1fcd" />
+	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/RECORD" part="python" sha1="42412cd6b328da5c40cde6b75ffd8e0516961333" />
 	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/top_level.txt" part="python" sha1="dae3ebdcc69b477d630cd238ad44582110512f1f" />
 	<File name="pobg/lib/charset_normalizer-3.5.2.dist-info/WHEEL" part="python" sha1="32764a4b8f40909275d62f8b5cf66eb975b1c84c" />
@@ -2134,7 +2136,7 @@
 	<File name="pobg/lib/httpx2-2.16.0.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
 	<File name="pobg/lib/httpx2-2.16.0.dist-info/licenses/LICENSE.md" part="python" sha1="6a1231aa6229329c73453b75b7d72dc3b549b79b" />
 	<File name="pobg/lib/httpx2-2.16.0.dist-info/METADATA" part="python" sha1="6e186a8a3bc9947e8a97011f53a00003ad7eb747" />
-	<File name="pobg/lib/httpx2-2.16.0.dist-info/RECORD" part="python" sha1="cf236efff836451213a1ffa695bc1453f1a83b8c" />
+	<File name="pobg/lib/httpx2-2.16.0.dist-info/RECORD" part="python" sha1="3146ca6a85cc42674a4ab141f542a724e0c218e1" />
 	<File name="pobg/lib/httpx2-2.16.0.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/httpx2-2.16.0.dist-info/WHEEL" part="python" sha1="c1c2f8ffb8e518dc23238f8d784f21d2b963b161" />
 	<File name="pobg/lib/httpx2/__init__.py" part="python" sha1="d84ba2793e105f9e1184686daf365ded612a4de9" />
@@ -2173,7 +2175,7 @@
 	<File name="pobg/lib/idna-3.20.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
 	<File name="pobg/lib/idna-3.20.dist-info/licenses/LICENSE.md" part="python" sha1="95117033b352ad106d7100c3734afd7586b489ab" />
 	<File name="pobg/lib/idna-3.20.dist-info/METADATA" part="python" sha1="87f7ee3eff90651bc93b49565c95ec526a2f9f5f" />
-	<File name="pobg/lib/idna-3.20.dist-info/RECORD" part="python" sha1="5519c673934b91f3f72348dfbf9607e69e8e645d" />
+	<File name="pobg/lib/idna-3.20.dist-info/RECORD" part="python" sha1="9cbeeee242fd3a2cc59086d4980ac3ad787a7371" />
 	<File name="pobg/lib/idna-3.20.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/idna-3.20.dist-info/WHEEL" part="python" sha1="6944bfe4305af86d898e2d9c1df80a8cdb803a63" />
 	<File name="pobg/lib/idna/__init__.py" part="python" sha1="164b53c9d0c51fab912582f76b5f2e67163396c8" />
@@ -2207,7 +2209,7 @@
 	<File name="pobg/lib/jsonschema-4.26.0.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
 	<File name="pobg/lib/jsonschema-4.26.0.dist-info/licenses/COPYING" part="python" sha1="2de1a0a3674903238a664ace5d3acc66a7d546c7" />
 	<File name="pobg/lib/jsonschema-4.26.0.dist-info/METADATA" part="python" sha1="94b3d1a46cf55d74e42c401eaf4a4b71c76cee31" />
-	<File name="pobg/lib/jsonschema-4.26.0.dist-info/RECORD" part="python" sha1="672856304f10f09b48d827f048e49fa4cfea1808" />
+	<File name="pobg/lib/jsonschema-4.26.0.dist-info/RECORD" part="python" sha1="d8655f0c5e7307d683c2c96bb151f51292834815" />
 	<File name="pobg/lib/jsonschema-4.26.0.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/jsonschema-4.26.0.dist-info/WHEEL" part="python" sha1="7450c22d7710acb7cb144713244efa10f9ec5fc8" />
 	<File name="pobg/lib/jsonschema/__init__.py" part="python" sha1="b8af1d5ead9765be0bb52bd78fdbf5bb810c097d" />
@@ -2311,7 +2313,7 @@
 	<File name="pobg/lib/mcp-2.3.0.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
 	<File name="pobg/lib/mcp-2.3.0.dist-info/licenses/LICENSE" part="python" sha1="c552ee2660879887c55dc4f6b2acc546e5df0763" />
 	<File name="pobg/lib/mcp-2.3.0.dist-info/METADATA" part="python" sha1="3adc42b1f5841fcd0eb1e272d62d0d74959e4dd1" />
-	<File name="pobg/lib/mcp-2.3.0.dist-info/RECORD" part="python" sha1="9198a5ab8836b1e84b0b5c56e0d2b94ca2bddf6e" />
+	<File name="pobg/lib/mcp-2.3.0.dist-info/RECORD" part="python" sha1="1399e7ef86f92ec349cab39c3f598361e3c97b4b" />
 	<File name="pobg/lib/mcp-2.3.0.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/mcp-2.3.0.dist-info/WHEEL" part="python" sha1="c0469b77bdc66a90f54f6456522a384c7d92728c" />
 	<File name="pobg/lib/mcp/__init__.py" part="python" sha1="838ba2a2cd7c8f767c77d77851e51c76ab45692e" />
@@ -3401,7 +3403,7 @@
 	<File name="pobg/lib/pywin32-312.dist-info/licenses/pythonwin/Scintilla/License.txt" part="python" sha1="8c2dc01e0944c5c1c6d357ed63e5c75bb8c49ce5" />
 	<File name="pobg/lib/pywin32-312.dist-info/licenses/win32/License.txt" part="python" sha1="7863834dff9485494b0e7d70cdfe00ca7509c811" />
 	<File name="pobg/lib/pywin32-312.dist-info/METADATA" part="python" sha1="7fb5de60a4da1d86622fdad98d004c8dbd8c5fb8" />
-	<File name="pobg/lib/pywin32-312.dist-info/RECORD" part="python" sha1="e99b43b1a9270a03543e5069941041f3799d9c4e" />
+	<File name="pobg/lib/pywin32-312.dist-info/RECORD" part="python" sha1="9c700f75189d3b701ef56293540f432626bc2e97" />
 	<File name="pobg/lib/pywin32-312.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/pywin32-312.dist-info/top_level.txt" part="python" sha1="b5d04fb3d9182561b59224e4de88730624c8a76c" />
 	<File name="pobg/lib/pywin32-312.dist-info/WHEEL" part="python" sha1="fdd34fa1a3b656e7f48a2df15cec0970307b0177" />
@@ -3619,7 +3621,7 @@
 	<File name="pobg/lib/uvicorn-0.54.0.dist-info/INSTALLER" part="python" sha1="d7a03141d5d6b1e88b6b59ef08b6681df212c599" />
 	<File name="pobg/lib/uvicorn-0.54.0.dist-info/licenses/LICENSE.md" part="python" sha1="b53c8c5d5df0d8435935e171266a7cba56ec00d5" />
 	<File name="pobg/lib/uvicorn-0.54.0.dist-info/METADATA" part="python" sha1="1b48dec46cb4803e85281953954c2ae33823911d" />
-	<File name="pobg/lib/uvicorn-0.54.0.dist-info/RECORD" part="python" sha1="26960804b0844b05e3f9ccd11f7f6b5cf0a6fb03" />
+	<File name="pobg/lib/uvicorn-0.54.0.dist-info/RECORD" part="python" sha1="4d65bee0465dcc7afe8a37702f9b2f319b277031" />
 	<File name="pobg/lib/uvicorn-0.54.0.dist-info/REQUESTED" part="python" sha1="da39a3ee5e6b4b0d3255bfef95601890afd80709" />
 	<File name="pobg/lib/uvicorn-0.54.0.dist-info/WHEEL" part="python" sha1="f41d637f2f158f94c7d82ddb7ef8e748af00b732" />
 	<File name="pobg/lib/uvicorn/__init__.py" part="python" sha1="a5ad0e4043545f91b9369b365a29692bad75e0ce" />
