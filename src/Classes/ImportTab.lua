@@ -681,6 +681,7 @@ function ImportTabClass:ImportWeGameCharacter(character, tree, items, report, ne
 	if tree then
 		weGame.unknownNodes(character, main:LoadTree(latestTreeVersion), report)
 		importTab:ImportPassiveTreeAndJewels(character)
+		weGame.applyQuestNodes(build, character, report)
 		build.calcsTab:BuildOutput()
 	end
 	if items then
