@@ -183,6 +183,36 @@ function M.placeJewels(character, tree)
 	return character
 end
 
+-- Passive hashes (tree + weapon-set specialisations) that PoB's tree does not have. PoB's import
+-- drops them without a word, so a character from a newer game patch than PoB's tree data comes in
+-- with fewer points and nothing says why. Recorded in the report as report.tree_unknown.
+function M.unknownNodes(character, tree, report)
+	local passives = character.passives or { }
+	local unknown, seen = { }, { }
+	local function check(hash)
+		local id = tonumber(hash)
+		if id and not seen[id] then
+			seen[id] = true
+			if not (tree.nodes or { })[id] then
+				unknown[#unknown + 1] = id
+			end
+		end
+	end
+	for _, hash in ipairs(passives.hashes or { }) do
+		check(hash)
+	end
+	for _, list in pairs(passives.specialisations or { }) do
+		for _, hash in ipairs(list or { }) do
+			check(hash)
+		end
+	end
+	table.sort(unknown)
+	if type(report) == "table" then
+		report.tree_unknown = unknown
+	end
+	return unknown
+end
+
 -- Short Chinese summary for the status line.
 function M.summary(report)
 	if type(report) ~= "table" then
@@ -192,6 +222,10 @@ function M.summary(report)
 	local missing = (report.lines_unconverted or 0) + #(report.items_skipped or { }) + #(report.gems_missing or { })
 	if missing > 0 then
 		parts[#parts + 1] = string.format("^xFF9922%d 处未转换（见控制台）", missing)
+	end
+	local unknown = #(report.tree_unknown or { })
+	if unknown > 0 then
+		parts[#parts + 1] = string.format("^xFF9922%d 个天赋点 PoB 天赋树里没有（见控制台）", unknown)
 	end
 	return table.concat(parts, "，")
 end
@@ -209,6 +243,13 @@ function M.logReport(report)
 	end
 	for _, row in ipairs(report.gems_missing or { }) do
 		ConPrintf("WeGame 导入未识别宝石：%s：%s", tostring(row.where), tostring(row.text))
+	end
+	if #(report.tree_unknown or { }) > 0 then
+		local ids = { }
+		for i, id in ipairs(report.tree_unknown) do
+			ids[i] = tostring(id)
+		end
+		ConPrintf("WeGame 导入天赋点 PoB 天赋树里没有（%d 个，未分配）：%s", #ids, table.concat(ids, ", "))
 	end
 end
 
