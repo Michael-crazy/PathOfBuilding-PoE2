@@ -679,6 +679,7 @@ function ImportTabClass:ImportWeGameCharacter(character, tree, items, report, ne
 	local importTab = build.importTab
 	weGame.placeJewels(character, build.latestTree)
 	if tree then
+		weGame.unknownNodes(character, main:LoadTree(latestTreeVersion), report)
 		importTab:ImportPassiveTreeAndJewels(character)
 		build.calcsTab:BuildOutput()
 	end
