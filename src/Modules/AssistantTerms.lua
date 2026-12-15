@@ -148,6 +148,10 @@ M.lineValues = lineValues
 -- Same rules as pob_localization.localize_line: values fill '#' in order (or in `order`, 0-based
 -- English value indexes); a sign written in the template wins, otherwise '-' is kept and '+' dropped.
 function M.fill(line, template, order)
+	-- Tables keep one order per language ({ zh_hans = { ... } }); a plain list is used as it is.
+	if type(order) == "table" and order[1] == nil then
+		order = order[lang]
+	end
 	local values = lineValues(line)
 	local _, count = template:gsub("#", "")
 	if #values ~= count then
@@ -535,7 +539,7 @@ local function passives()
 			local function collect(entry)
 				for _, line in ipairs(entry.lines or { }) do
 					if type(line) == "table" and zh(line) then
-						local value = zh(line) .. "\0" .. table.concat(line.order or { }, ",")
+						local value = zh(line) .. "\0" .. table.concat(type(line.order) == "table" and (line.order[1] and line.order or line.order[lang]) or { }, ",")
 						addUnique(passiveIndex.lines, line.key, value, conflicts)
 						orders[value] = line
 					end
@@ -584,6 +588,13 @@ local function keyMap(p, entry)
 	return map
 end
 
+-- Last-resort names for nodes the tree tables miss (fallback.json node_names: Traditional text
+-- of the i18n project, shown until PoE2DB has the node).
+local function fallbackNodeName(name)
+	local f = load("fallback")
+	return f and f.node_names and zh(f.node_names[name])
+end
+
 function M.nodeName(node)
 	if not M.enabled or not node or type(node.dn) ~= "string" then
 		return node and node.dn
@@ -591,7 +602,16 @@ function M.nodeName(node)
 	local p = passives()
 	local entry = p and nodeEntry(p, node)
 	-- Ascendancy start nodes carry the ascendancy's name.
-	return zh(entry) or (p and node.type == "AscendClassStart" and zh(p.ascendancies[node.dn])) or node.dn
+	local name = zh(entry) or (p and node.type == "AscendClassStart" and zh(p.ascendancies[node.dn]))
+	if name then
+		return name
+	end
+	-- Another node of the same name (the same notable in another tree version), then the fallback.
+	local other = M.nodeNameText(node.dn)
+	if other ~= node.dn then
+		return other
+	end
+	return fallbackNodeName(node.dn) or node.dn
 end
 
 -- Stat line `index` of node.sd (`line` is the text about to be drawn; it can differ from
@@ -613,8 +633,12 @@ function M.nodeLine(node, index, line)
 		local text = sd[i]
 		return type(text) == "string" and text:match("^%l") ~= nil
 	end
-	local global = not (wrapped(index) or wrapped(index + 1)) and p.lines or nil
-	return localizeWith(line, map, global)
+	local whole = not (wrapped(index) or wrapped(index + 1))
+	local global = whole and p.lines or nil
+	-- Last, a whole line the tree tables miss ("8% increased Accuracy Rating" on a node of a newer
+	-- tree) uses the item mod line templates, which say the same stat the same way.
+	local t = whole and items()
+	return localizeWith(line, map, global, t and t.lines or nil)
 end
 
 function M.ascendancyName(name)
@@ -690,7 +714,7 @@ function M.nodeNameText(name)
 			addUnique(nodeNames, entry.en, zh(entry), conflicts)
 		end
 	end
-	return nodeNames[name] or name
+	return nodeNames[name] or fallbackNodeName(name) or name
 end
 
 -- Trade site mod text ("#% increased Attack Speed (Local)", "# to Level of all Cold Spell Skills")
