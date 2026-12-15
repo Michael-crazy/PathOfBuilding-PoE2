@@ -856,10 +856,11 @@ function M.gemTooltipLine(text, grantedEffect)
 		return text
 	end
 	if colour == DESC_COLOUR then
-		-- 1.0 descriptions that differ from PoB's (older) text stay English: the Chinese would
-		-- describe a different mechanic than the numbers PoB shows next to it.
+		-- The gem's description line gets PoE2DB's Chinese, also where PoB still carries an older
+		-- English text than PoE2DB's 1.0 one (119 gems, e.g. Blade of Night): the game shows the
+		-- 1.0 text, and PoB's stat lines for these gems are 1.0 already.
 		local d = effect.description
-		if d and d.zh_hans and grantedEffect.description and spaces(grantedEffect.description) == spaces(d.en) and spaces(body) == spaces(d.en) then
+		if d and d.zh_hans and grantedEffect.description and spaces(body) == spaces(grantedEffect.description) then
 			return colour .. d.zh_hans
 		end
 		return text
