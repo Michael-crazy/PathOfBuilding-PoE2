@@ -1149,7 +1149,29 @@ local function slotName(text)
         return inner and inner .. " " .. number
     end
 end
+-- Weapon words of the gem "Requires:" line that the item class names do not have (PoeCharm 战斗武器,
+-- Tencent trade site 徒手).
+local weaponWords = { ["Any Martial Weapon"] = "任意战斗武器", ["Unarmed"] = "徒手" }
 M.joinRules = {
+    -- Gem tooltip weapon line "   ^x7F7F7FRequires: ^7One Hand Sword, Two Hand Sword": item class names
+    function(text)
+        local lead, mid, list = text:match("^(%s*%^x%x%x%x%x%x%x)Requires: (%^7)(.+)$")
+        if not lead then
+            lead, mid, list = "", "", text:match("^Requires: (.+)$")
+        end
+        if not list or list:find("^Level ") then
+            return nil
+        end
+        local parts = { }
+        for part in (list .. ", "):gmatch("(.-), ") do
+            local out = weaponWords[part] or piece(part)
+            if not out then
+                return nil
+            end
+            parts[#parts + 1] = out
+        end
+        return lead .. "需求：" .. mid .. table.concat(parts, "、")
+    end,
     -- "Ring 1:", "Weapon 1 Swap:" and other "Label:" text
     function(text)
         local body = text:match("^(.-):$")
@@ -1210,9 +1232,21 @@ M.joinRules = {
     -- Power report metrics "Minion Life"
     function(text)
         local stat = text:match("^Minion (.+)$")
+        if not stat then
+            return nil
+        end
         calcLabel = calcLabel or LoadModule("Modules/AssistantCalcLabels")
-        local out = stat and calcLabel(stat)
+        local out = calcLabel(stat)
+        if out == stat then
+            out = piece(stat)
+        end
         return out and out ~= stat and "召唤生物" .. out
+    end,
+    -- Item, tree and notable lists: "Sort by " .. power stat label (PoB2-i18n zh_CN wording "按生命排序")
+    function(text)
+        local stat = text:match("^Sort by (.+)$")
+        local out = stat and (piece(stat) or M.joined(stat))
+        return out and out ~= stat and "按" .. out .. "排序"
     end,
     -- Trader query options: trade site mod text with '#', maybe "(Local)", and a coloured
     -- " (Implicit)" / " ^7(Pseudo)" suffix
@@ -1236,9 +1270,10 @@ M.joinRules = {
         local out = terms.tradeModText(text)
         return out ~= text and out
     end,
-    -- Item mod lines with values ("12% reduced Cooldown Recovery Rate"): PoE2DB templates (P03)
+    -- Item mod lines with values ("12% reduced Cooldown Recovery Rate"): PoE2DB templates (P03);
+    -- whole lines without a value ("Thorns Damage is Lucky against ...") from four words up
     function(text)
-        if not text:find("%d") then
+        if not text:find("%d") and select(2, text:gsub("%a+", "")) < 4 then
             return nil
         end
         terms = terms or LoadModule("Modules/AssistantTerms")
