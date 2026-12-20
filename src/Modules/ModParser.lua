@@ -209,7 +209,6 @@ local modNameList = {
 	["tribute"] = "Tribute",
 	-- Life/Mana/Spirit/Runic Ward/Nightguard
 	["maximum nightguard"] = "Nightguard",
-	["maximum darkness"] = "Nightguard", -- 1.0 tree text still says Darkness
 	["spirit"] = "Spirit",
 	["maximum spirit"] = "Spirit",
 	["life"] = "Life",
