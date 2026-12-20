@@ -398,7 +398,7 @@ function calcs.buildModListForNode(env, node, reuse, incSmallPassiveSkill, inclu
 		modList = scaledList
 	end
 
-	if localNotableIncEffect > 0 and node.type == "Notable" and not node.isQuestReward and not node.isAttribute and not node.ascendancyName then
+	if localNotableIncEffect ~= 0 and node.type == "Notable" and not node.isQuestReward and not node.isAttribute and not node.ascendancyName then
 		local scale = 1 + localNotableIncEffect / 100
 		local scaledList = new("ModList"):ModList()
 		scaledList:ScaleAddList(modList, scale)
