@@ -7,6 +7,7 @@
 -- English character object PoB's own character import reads (P05 / PoE2DB tables), so this module
 -- only fetches, runs the converter next to PoB, and hands the result to ImportTab.
 local dkjson = require "dkjson"
+local terms = LoadModule("Modules/AssistantTerms")
 
 -- One instance: the pending conversion must be seen by every caller (LoadModule runs the file again).
 local cached = rawget(_G, "assistantWeGameImport")
@@ -215,6 +216,45 @@ function M.unknownNodes(character, tree, report)
 	return unknown
 end
 
+-- A chosen option of a multiple-choice node (1.0 quest rewards: Tattoo of Ngamahu, Clan Relics, ...).
+-- The share gives the option's Chinese name and lines; the converter turns the lines into English
+-- (skill_overrides[hash].stats_en). PoB's import matches options by English name, so the option whose
+-- lines are the same (case and a trailing plural "s" aside: "+1 Charm Slot(s)") gives that name.
+-- An option no line pair settles stays unchosen. Run before ImportPassiveTreeAndJewels.
+local function lineKey(line)
+	return (tostring(line):lower():gsub("(%a)s%f[%A]", "%1"):gsub("%s+", " "))
+end
+
+function M.resolveChoices(character, tree)
+	local passives = character.passives or { }
+	for hash, info in pairs(passives.skill_overrides or { }) do
+		local node = (tree.nodes or { })[tonumber(hash)]
+		if type(info) == "table" and type(info.stats_en) == "table" and node and node.isMultipleChoiceVariant then
+			local wanted = { }
+			for _, line in ipairs(info.stats_en) do
+				wanted[lineKey(line)] = true
+			end
+			local best, bestCount, tie = nil, 0, false
+			for _, option in ipairs(node.options or { }) do
+				local count = 0
+				for _, line in ipairs(option.stats or option.sd or { }) do
+					if wanted[lineKey(line)] then
+						count = count + 1
+					end
+				end
+				if count > bestCount then
+					best, bestCount, tie = option, count, false
+				elseif count == bestCount and count > 0 then
+					tie = true
+				end
+			end
+			if best and not tie then
+				info.name = best.dn or best.name
+			end
+		end
+	end
+end
+
 -- 1.0 shares carry quest rewards as tree hashes. PoB's 1.0 tree has them as quest reward nodes
 -- (isQuestReward, allocated on their own) since upstream #2970, and upstream #2951 dropped the old
 -- quest reward options, so ImportPassiveTreeAndJewels allocates them like any other node. The ones
@@ -238,7 +278,7 @@ function M.applyQuestNodes(build, character, report)
 		if node and not seen[id] and node.isQuestReward and node.alloc then
 			seen[id] = true
 			allocated[#allocated + 1] = id
-			names[#names + 1] = node.dn or tostring(id)
+			names[#names + 1] = terms.nodeName(node) or tostring(id)
 			if isChoice[id] or (node.isMultipleChoiceVariant and not (build.spec.hashOverrides or { })[id]) then
 				choices[#choices + 1] = id
 			end
@@ -290,7 +330,11 @@ function M.logReport(report)
 	end
 	local quest = report.quest_nodes
 	if quest then
-		ConPrintf("WeGame 导入剧情奖励：天赋树剧情节点 %s；选择奖励 %d 个（WeGame 没给选项，在天赋树上选）", table.concat(quest.names, "、"), #quest.choices)
+		local text = "WeGame 导入剧情奖励：天赋树剧情节点 " .. table.concat(quest.names, "、")
+		if #quest.choices > 0 then
+			text = text .. string.format("；选择奖励 %d 个（WeGame 没给选项，在天赋树上选）", #quest.choices)
+		end
+		ConPrintf("%s", text)
 	end
 	if #(report.tree_unknown or { }) > 0 then
 		local ids = { }
