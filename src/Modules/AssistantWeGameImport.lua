@@ -215,54 +215,38 @@ function M.unknownNodes(character, tree, report)
 	return unknown
 end
 
--- 1.0 shares no longer list quest rewards in quest_stats (only the Broken Boss Faces count); each
--- reward is a tree hash PoB's tree does not have. PoB's own ImportQuestRewardConfig then turns every
--- quest reward off. When quest_stats holds no reward line, the unknown hashes are taken as quest
--- rewards: the ones with an empty skill override (quest_choice_hashes) are choices, the rest fixed
--- rewards. The hashes do not say which quest they are, so the first `fixed` fixed-reward quests in
--- story order (data.questRewards) are turned on; choices stay at "Nothing" for the user to pick.
--- Run after ImportPassiveTreeAndJewels and before BuildOutput. Moves the hashes from
--- report.tree_unknown to report.quest_nodes.
+-- 1.0 shares carry quest rewards as tree hashes. PoB's 1.0 tree has them as quest reward nodes
+-- (isQuestReward, allocated on their own) since upstream #2970, and upstream #2951 dropped the old
+-- quest reward options, so ImportPassiveTreeAndJewels allocates them like any other node. The ones
+-- with an empty skill override (quest_choice_hashes: Tattoo of Ngamahu, ...) are choices WeGame gives
+-- no option for; they are allocated without one for the user to pick on the tree. Run after
+-- ImportPassiveTreeAndJewels; records report.quest_nodes = { allocated, choices } for the summary.
 function M.applyQuestNodes(build, character, report)
-	local unknown = type(report) == "table" and report.tree_unknown or { }
-	if #unknown == 0 then
+	if type(report) ~= "table" then
 		return
 	end
 	local passives = character.passives or { }
-	for _, line in ipairs(passives.quest_stats or { }) do
-		if not tostring(line):lower():match("broken boss faces") then
-			return
-		end
-	end
+	local nodes = build.spec and build.spec.nodes or { }
 	local isChoice = { }
 	for _, hash in ipairs(passives.quest_choice_hashes or { }) do
 		isChoice[tonumber(hash)] = true
 	end
-	local fixed, choices = { }, { }
-	for _, id in ipairs(unknown) do
-		if isChoice[id] then
-			choices[#choices + 1] = id
-		else
-			fixed[#fixed + 1] = id
-		end
-	end
-	local configTab = build.configTab
-	local enabled = { }
-	for _, quest in ipairs(data.questRewards) do
-		if quest.useConfig and quest.Stat then
-			local on = #enabled < #fixed
-			configTab.input["quest" .. quest.Description .. quest.Area .. quest.Info] = on
-			if on then
-				enabled[#enabled + 1] = quest.Info
+	local allocated, names, choices, seen = { }, { }, { }, { }
+	for _, hash in ipairs(passives.hashes or { }) do
+		local id = tonumber(hash)
+		local node = id and nodes[id]
+		if node and not seen[id] and node.isQuestReward and node.alloc then
+			seen[id] = true
+			allocated[#allocated + 1] = id
+			names[#names + 1] = node.dn or tostring(id)
+			if isChoice[id] or (node.isMultipleChoiceVariant and not (build.spec.hashOverrides or { })[id]) then
+				choices[#choices + 1] = id
 			end
 		end
 	end
-	configTab:BuildModList()
-	configTab:UpdateControls()
-	configTab.modFlag = true
-	build.buildFlag = true
-	report.quest_nodes = { fixed = fixed, choices = choices, enabled = enabled }
-	report.tree_unknown = { }
+	if #allocated > 0 then
+		report.quest_nodes = { allocated = allocated, names = names, choices = choices }
+	end
 end
 
 -- Short Chinese summary for the status line.
@@ -277,9 +261,9 @@ function M.summary(report)
 	end
 	local quest = report.quest_nodes
 	if quest then
-		local text = string.format("剧情奖励 %d 个按剧情顺序计入", #quest.enabled)
+		local text = string.format("剧情奖励 %d 个已在天赋树分配", #quest.allocated)
 		if #quest.choices > 0 then
-			text = text .. string.format("，^xFF9922%d 个剧情选择奖励请在配置页手动选", #quest.choices)
+			text = text .. string.format("，^xFF9922%d 个剧情选择奖励请在天赋树上选", #quest.choices)
 		end
 		parts[#parts + 1] = text
 	end
@@ -306,7 +290,7 @@ function M.logReport(report)
 	end
 	local quest = report.quest_nodes
 	if quest then
-		ConPrintf("WeGame 导入剧情奖励：计入 %s；选择奖励 %d 个（WeGame 没给选项，配置页「任务奖励」手动选）", table.concat(quest.enabled, "、"), #quest.choices)
+		ConPrintf("WeGame 导入剧情奖励：天赋树剧情节点 %s；选择奖励 %d 个（WeGame 没给选项，在天赋树上选）", table.concat(quest.names, "、"), #quest.choices)
 	end
 	if #(report.tree_unknown or { }) > 0 then
 		local ids = { }
