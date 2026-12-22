@@ -2,7 +2,7 @@
  "task": "P03, P10, D02",
  "description": "PoE2DB (编年史) Simplified/Traditional Chinese display tables for gems, gem tooltip text, mods, bases, uniques and passive nodes; read by src/Modules/AssistantTerms.lua. Display only.",
  "generator": "scripts/pob_localization.py (PoE2-Build-Assistant)",
- "project_commit": "09aee1ea084452c6ea5a19acc7da441f612a2cc4",
+ "project_commit": "3460f8c41915efddd11ca3c02f7901dd33fae7e0",
  "project_path": "data/terms/pob-localization/",
  "command": "python3 -B scripts/pob_localization.py --terms data/terms/poe2db-1.0 --pob /tmp/poe2-pob-source --out data/terms/pob-localization --tree ~/.local/state/poe2-assistant/poe2db-cache/tree",
  "files": {
@@ -37,7 +37,7 @@
    "pob_commit": "4ca8cb203a5220c38c9be970bf7124c62391b790"
   },
   "gem_tooltips.json": {
-   "sha256": "a4e306af78603af5d4ffee08845f6b76810ec604f6b81a3ee1700faaa2dc2c15",
+   "sha256": "3629a0d55dfdb1d26dfd2d1eaabc1d4317abac36f7a8d3623f03572c203842b0",
    "format": "poe2-gem-tooltips/1",
    "terms_version": "poe2db-1.0",
    "pob_commit": "2e216b11fc941eb494bbd5ac59c4d72723766a0d"
