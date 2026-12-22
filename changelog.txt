@@ -1,3 +1,22 @@
+VERSION[0.1.19][2026/12/22]
+
+--- PoB 跟进上游 v0.27.0（12 月 20 日） ---
+* 护符栏最多 6 个。
+* 新支持：苦痛灵曲天赋、古加尔的缰绳辅助、末日迫近的触发、领袖英姿旗帜的元素抗性，以及更多 1.0 传奇和血印词缀。
+* 陷阱词缀对 1.0 陷阱技能生效；旗帜光环能作用到召唤物和队友；狙击、完美一击、聚风雨的引导时间和烈焰爆破的击中频率改正。
+* 能导入游戏 BD 规划器保存的 .build 文件。
+* 伏击计算仍取自上游还没合并的改动。
+
+--- 剧情奖励 ---
+* 上游去掉了配置页的“任务奖励”选项，1.0 的剧情奖励改成天赋树上的剧情节点，在天赋树上点出才计入。以前靠配置页计入的奖励（例如 +20 生命）不再自动计入。
+* WeGame 导入的剧情奖励直接点在天赋树上；需要二选一的奖励 WeGame 没给选项，导入后请在天赋树上选。
+
+--- 中文显示 ---
+* 上游补上 1.0 传奇后，又有 64 件传奇显示中文。
+
+--- AI 助手（MCP） ---
+* 数据按本版 PoB 重新生成。
+
 VERSION[0.1.18][2026/12/20]
 
 --- 装备对比浮层 ---
@@ -229,6 +248,80 @@ VERSION[0.1.0][2026/11/21]
 * 游戏内助手：Ctrl+Shift+D 评估装备（国际服、腾讯服），查价与性价比
 * 自带 Python 与 POBG：在 Claude 等 AI 客户端里用中文问技能、天赋、BD
 * PoB 内检查更新：只下载改动的文件，助手有新版本时一并更新，BD 和设置保留
+
+VERSION[0.27.0][2026/12/20]
+
+--- New to Path of Building ---
+* Quest nodes can now be found on the tree instead of the Config tab (trompetin17, vaisest)
+* Add and improve skill support (vaisest, TPlant, Blitz54, 515k4, JoeMarsh, Jetttyy777, filipecavalc, APXEOLOG)
+  * Imminent Doom
+  * Necrotic Poison
+  * Toxic Growth
+  * Plague Bearer
+  * Surpassing aftershock chance for Slam skills
+  * Searing Flame hit damage and ignite magnitude modifiers 
+  * Glacial Cascade Final Burst
+  * Trap modifiers
+  * Jagged Edge Shards
+  * Kurgal's Leash Support
+  * Parry damage per ev/armour on shield
+  * Inspiring Leader banner elemental resistances
+  * Trap Limit, Shield Skills, Channelling cost, and totem max resistance wording
+  * And many more!
+* Update unique item templates for PoE2 1.0 (AdamZ-8113, dzikidziki, Fakebl0cks, YayFeminism, generalct83, juddisjudd, JoeMarsh, kylande01)
+* Add support for several 1.0 uniques (vaisest)
+* Add support for multiple unique mods (Blitz54)
+* Add support for Pale Sovereign's Demand (vaisest)
+* Add minimal support for Corrupting Blood (TPlant)
+* Add 1.0 Bloodmarked mods (vaisest)
+* Track Blazing Critical separately from recent critical hits (JoeMarsh)
+* Add mod parsing for "enemies you <verb> have ..." (moxaj)
+* Add support for up to six charm slots (AdamZ-8113)
+* Add support for totem Cost Efficiency and Unaffected by Bleeding wording (filipecavalc)
+* Add option to import .build files (vaisest)
+* Show selected travel attributes in build planner notes (JoeMarsh)
+
+--- User Interface ---
+* Jump to node when clicking calcs breakdown tree cell (vaisest)
+* Fix nodes keeping weapon set colour after undo (Blitz54)
+* Search item bases by modifier and sort alphabetically in Craft Item menu (AdamZ-8113)
+* Add user experience improvements around build saving, item sorting, catalysts, and damage restrictions (AdamZ-8113)
+* Highlight sections on calcs tab if they contain a search result (vaisest)
+* Fix dropped item sets always going to the end of the shared item set list (filipecavalc)
+* Save PoE login tokens refreshed during a character download (filipecavalc)
+* Show element name on weapon tooltip with one elemental damage type (Blitz54)
+* Add item type icons and (equipped) text to items tab (vaisest)
+* Include node ID in Ctrl+C copy text (BaoAL31)
+
+--- Fixed Calculations ---
+* Update Soul Eater to PoE2 value (vaisest)
+* Fix Enfeeble not working (vaisest)
+* Fix stat differences for Shock and Awe, Scrap Collector, and Mud Burrower spectres (filipecavalc)
+* Fix minimum light stun chance being too high (OrsusGames)
+* Fix Flameblast hit rate calculation (AdamZ-8113)
+* Fix Loyalty stacking additively (vaisest)
+* Fix getting Low Life applied with Chaos Inoculation (JoeMarsh)
+* Fix inactive charms counting as unequipped (JoeMarsh)
+* Fix leech breakdown for `useAverage` skills (majochem)
+* Fix channel timing for Snipe, Perfect Strike, and Gathering Storm (JoeMarsh)
+* Fix the base projectile count on skills with a fixed count (JoeMarsh)
+
+--- Fixed Behaviours ---
+* Fix Fox Idol affecting itself and Flame Breath attack speed (Popcorn8493)
+* Fix Presence and aura effects applying to the Artillery Squad (APXEOLOG)
+* Fix banner auras not reaching minions and party members (515k4)
+
+--- Accuracy Improvements ---
+* Fix Perforate, Pestilent Volley, and Ice Nova descriptions (Blitz54)
+* Add source league to new uniques (Blitz54)
+
+--- Fixed Bugs ---
+* Fix several tree-related bugs by exporting from the game data (trompetin17)
+* Fix offhand modifier sorting and previews across item and weapon sets (AdamZ-8113)
+* Export anoint recipes for preview passive tree (APXEOLOG)
+* Fix OAuth callback server failing on requests without code or error_description (filipecavalc)
+* Fix nil in Calcs load and Party import error messages (filipecavalc)
+* Fix incorrect number of augment sockets in certain cases (JoeMarsh)
 
 VERSION[0.26.0][2026/12/14]
 
