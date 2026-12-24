@@ -19,7 +19,7 @@
    "pob_commit": "4ca8cb203a5220c38c9be970bf7124c62391b790"
   },
   "mods.json": {
-   "sha256": "3ee884c3aff5ccb47639d0249d869d40cf83a78bf715befe634ae9c09b5eaa25",
+   "sha256": "65cba8a927635c76cab856bef8f4197fbc18ceeb9838f565efa7316362cea8ab",
    "format": "poe2-pob-localization/1",
    "terms_version": "poe2db-1.0",
    "pob_commit": "4ca8cb203a5220c38c9be970bf7124c62391b790"
@@ -31,13 +31,13 @@
    "pob_commit": "4ca8cb203a5220c38c9be970bf7124c62391b790"
   },
   "uniques.json": {
-   "sha256": "b5bfcd1ddd144aceebdd65ef5f3172c8355bde6639128b5fef336133dff1cee9",
+   "sha256": "806dc4ff5232dcc6ab3d808a377c33144a8b5ab27aaf182b33486a21ab7de669",
    "format": "poe2-pob-localization/1",
    "terms_version": "poe2db-1.0",
    "pob_commit": "4ca8cb203a5220c38c9be970bf7124c62391b790"
   },
   "gem_tooltips.json": {
-   "sha256": "3629a0d55dfdb1d26dfd2d1eaabc1d4317abac36f7a8d3623f03572c203842b0",
+   "sha256": "73c82b4769f6bf0e1dfd9f57037084b16997e2f4cf7a3e61a1a764c5d596d760",
    "format": "poe2-gem-tooltips/1",
    "terms_version": "poe2db-1.0",
    "pob_commit": "2e216b11fc941eb494bbd5ac59c4d72723766a0d"

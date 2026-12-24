@@ -19,6 +19,7 @@
 -- a change is saved the usual way and the assistant applies it to its
 -- upgraded config. Only entries without a `default` are hidden then.
 local dkjson = require("dkjson")
+local terms = LoadModule("Modules/AssistantTerms")
 
 local S = { }
 
@@ -516,7 +517,7 @@ end
 
 -- Number of rows S.AddOptions adds (for the popup's height budget).
 function S.Rows()
-	return #S.settings + 6
+	return #S.settings + 7
 end
 
 -- M09b: asks the running assistant to open its own trade window (the trade site of its
@@ -555,6 +556,20 @@ function S.AddOptions(controls, position, nextRow, drawSectionHeader, labelX, la
 	local x, y = position()
 	controls.assistantStatus = new("LabelControl"):LabelControl({ "TOPLEFT", anchor, "TOPLEFT" }, { x + labelX, y, 0, 16 }, statusText)
 	controls.assistantStatusLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.assistantStatus, "LEFT" }, { labelSpacing, 0, 0, 16 }, uiLabel("^7Status:", "^7状态："))
+
+	-- Language of game terms in PoB itself (AssistantTerms.savedLanguage); not an assistant setting.
+	nextRow()
+	x, y = position()
+	controls.assistantTermsLanguage = new("DropDownControl"):DropDownControl({ "TOPLEFT", anchor, "TOPLEFT" }, { x + labelX, y, 220, 18 },
+		{ { value = "zh_hans", label = uiLabel("Simplified (Tencent)", "简体中文（国服）") }, { value = "zh_hant", label = uiLabel("Traditional (international)", "繁體中文（国际服）") } }, nil,
+		uiLabel("Language of passives, items, modifiers and gems in PoB. The interface does not change. Takes effect after PoB restarts.",
+			"PoB 里天赋、装备、词缀和宝石显示的语言，界面文字仍是简体。重启 PoB 后生效。"))
+	ui.termsLanguage = terms.savedLanguage()
+	controls.assistantTermsLanguage:SelByValue(ui.termsLanguage, "value")
+	controls.assistantTermsLanguage.enabled = chinese
+	ui.termsLanguageControl = controls.assistantTermsLanguage
+	controls.assistantTermsLanguageLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.assistantTermsLanguage, "LEFT" }, { labelSpacing, 0, 0, 16 },
+		uiLabel("^7Game terms:", "^7游戏术语语言："))
 
 	-- M09b: the assistant's own trade window.
 	nextRow()
@@ -655,10 +670,20 @@ function S.Changes()
 	return changes
 end
 
--- Called by the popup's Save button.
+-- Called by the popup's Save button. Returns true when the language of game terms changed
+-- (S.ShowRestartNote then tells the user; the popup has to be closed first).
 function S.Save()
 	if not ui then
 		return
+	end
+	local language = ui.termsLanguageControl and ui.termsLanguageControl:GetSelValueByKey("value")
+	local languageChanged = language ~= nil and language ~= ui.termsLanguage
+	if languageChanged then
+		local ok, err = terms.saveLanguage(language)
+		if not ok then
+			ConPrintf("Assistant settings: cannot save the language of game terms: %s", tostring(err))
+			S.languageError = tostring(err)
+		end
 	end
 	local set = S.ConfigChanges(S.Changes())
 	if next(set) then
@@ -668,6 +693,19 @@ function S.Save()
 		end
 	end
 	ui = nil
+	return languageChanged
+end
+
+function S.ShowRestartNote()
+	if S.languageError then
+		main:OpenMessagePopup(uiLabel("Game terms", "游戏术语语言"),
+			uiLabel("^1Could not save the language: ", "^1没能保存语言设置：") .. S.languageError)
+		S.languageError = nil
+		return
+	end
+	main:OpenMessagePopup(uiLabel("Game terms", "游戏术语语言"),
+		uiLabel("^7The new language is used after PoB restarts.\nSave your build, then close PoB and open it again.",
+			"^7新的语言在重启 PoB 后生效。\n请先保存当前 BD，再关闭并重新打开 PoB。"))
 end
 
 return S

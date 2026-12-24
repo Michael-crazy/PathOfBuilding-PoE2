@@ -14,6 +14,52 @@ rawset(_G, "assistantTerms", M)
 
 local languages = { ["zh-CN"] = "zh_hans", ["zh-TW"] = "zh_hant" }
 local lang = languages[os.getenv("POE2_ASSISTANT_LOCALE") or ""]
+
+-- The user's choice for game terms (Options > In-game assistant): in the Chinese build, passives,
+-- items, mods and gems can use the international client's Traditional Chinese while the interface
+-- stays Simplified. Kept in its own small file next to the assistant's config, because every
+-- module that shows a term loads before PoB reads Settings.xml. Read once: a change needs a restart.
+local function choicePath()
+	local dir = os.getenv("POE2_ASSISTANT_DATA_DIR")
+	if not dir or dir == "" then
+		local appData = os.getenv("APPDATA")
+		dir = appData and appData ~= "" and (appData .. "/exiled-exchange-2") or nil
+	end
+	return dir and (dir:gsub("[\\/]$", "") .. "/apt-data/pob-terms-language.txt") or nil
+end
+
+-- "zh_hans" or "zh_hant" as saved (Simplified when nothing is).
+function M.savedLanguage()
+	local path = choicePath()
+	local file = path and io.open(path, "rb")
+	if not file then
+		return "zh_hans"
+	end
+	local text = file:read(20) or ""
+	file:close()
+	return text:match("^%s*zh_hant%s*$") and "zh_hant" or "zh_hans"
+end
+
+-- Returns true, or nil and the reason.
+function M.saveLanguage(value)
+	local path = choicePath()
+	if not path then
+		return nil, "no data dir"
+	end
+	MakeDir((path:gsub("/apt%-data/[^/]+$", "")))
+	MakeDir((path:gsub("/[^/]+$", "")))
+	local file, err = io.open(path, "wb")
+	if not file then
+		return nil, err
+	end
+	file:write(value == "zh_hant" and "zh_hant" or "zh_hans", "\n")
+	file:close()
+	return true
+end
+
+if lang == "zh_hans" then
+	lang = M.savedLanguage()
+end
 M.lang = lang
 M.enabled = lang ~= nil
 
@@ -147,10 +193,10 @@ M.lineValues = lineValues
 
 -- Same rules as pob_localization.localize_line: values fill '#' in order (or in `order`, 0-based
 -- English value indexes); a sign written in the template wins, otherwise '-' is kept and '+' dropped.
-function M.fill(line, template, order)
+function M.fill(line, template, order, orderLang)
 	-- Tables keep one order per language ({ zh_hans = { ... } }); a plain list is used as it is.
 	if type(order) == "table" and order[1] == nil then
-		order = order[lang]
+		order = order[orderLang or lang]
 	end
 	local values = lineValues(line)
 	local _, count = template:gsub("#", "")
@@ -226,8 +272,17 @@ local function splitColour(text)
 	return prefix, text, suffix
 end
 
+-- Text of an entry and the language it is in. Traditional falls back to the Simplified text where
+-- no source has a translation (or the source left it in English).
 local function zh(entry)
-	return entry and entry[lang]
+	if not entry then
+		return nil
+	end
+	local text = entry[lang]
+	if lang == "zh_hant" and not (text and text:find("[\228-\233]")) and entry.zh_hans then
+		return entry.zh_hans, "zh_hans"
+	end
+	return text, lang
 end
 
 -- Localize one line with the first matching template map (key -> { zh_hans=..., order=... }).
@@ -240,9 +295,12 @@ local function localizeWith(line, ...)
 	for i = 1, select("#", ...) do
 		local map = select(i, ...)
 		local entry = map and map[key]
-		local template = zh(entry)
+		local template, templateLang = zh(entry)
 		if template then
-			local filled = M.fill(body, template, entry.order)
+			local filled = M.fill(body, template, entry.order, templateLang)
+			if not filled and templateLang == "zh_hant" and entry.zh_hans then
+				filled = M.fill(body, entry.zh_hans, entry.order, "zh_hans")
+			end
 			if filled then
 				return prefix .. filled .. suffix
 			end
@@ -276,14 +334,27 @@ local function gems()
 		local t = load("gems")
 		if t then
 			gemIndex = { byGem = { }, bySkill = { }, byName = { } }
-			local conflicts = { }
-			for id, entry in pairs(t.gems or { }) do
-				gemIndex.byGem[id] = zh(entry)
-				addUnique(gemIndex.byName, entry.en, zh(entry), conflicts)
+			-- Traditional terms: an entry with only a Simplified name takes the Traditional one of
+			-- another entry with the same English name (a skill and its minion's or item's copy).
+			local lists = { { t.gems or { }, gemIndex.byGem }, { t.skills or { }, gemIndex.bySkill } }
+			local own, ownConflicts, conflicts = { }, { }, { }
+			for _, list in ipairs(lists) do
+				for _, entry in pairs(list[1]) do
+					local name, nameLang = zh(entry)
+					if nameLang == lang then
+						addUnique(own, entry.en, name, ownConflicts)
+					end
+				end
 			end
-			for id, entry in pairs(t.skills or { }) do
-				gemIndex.bySkill[id] = zh(entry)
-				addUnique(gemIndex.byName, entry.en, zh(entry), conflicts)
+			for _, list in ipairs(lists) do
+				for id, entry in pairs(list[1]) do
+					local name, nameLang = zh(entry)
+					if nameLang ~= lang then
+						name = own[entry.en] or name
+					end
+					list[2][id] = name
+					addUnique(gemIndex.byName, entry.en, name, conflicts)
+				end
 			end
 		end
 	end
@@ -340,7 +411,10 @@ end
 -- spaces of the skill name ("EternalRage"), so names are also looked up without spaces.
 local squashedIndex
 -- Buffs in the calcs lists that are not skills; wording from PoE2DB keyword text.
-local buffTerms = { ["Rage"] = "怒火", ["Onslaught"] = "猛攻", ["Arcane Surge"] = "秘术增强" }
+local buffTerms = {
+	zh_hans = { ["Rage"] = "怒火", ["Onslaught"] = "猛攻", ["Arcane Surge"] = "秘术增强" },
+	zh_hant = { ["Rage"] = "盛怒", ["Onslaught"] = "猛攻", ["Arcane Surge"] = "秘能波動" },
+}
 local function squash(name)
 	return (name:gsub("[%s']", ""):lower())
 end
@@ -363,7 +437,7 @@ function M.skillNameLoose(name)
 			addUnique(squashedIndex, squash(english), value, conflicts)
 		end
 	end
-	return squashedIndex[squash(name)] or (lang == "zh_hans" and buffTerms[name]) or name
+	return squashedIndex[squash(name)] or buffTerms[lang][name] or name
 end
 
 -- "Berserk, Plague Bearer (2 stacks)": every name replaced, stack counts kept.
@@ -454,7 +528,7 @@ local function items()
 			for _, mod in pairs(mods and mods.mods or { }) do
 				for _, line in ipairs(mod.lines or { }) do
 					if line.key and zh(line) then
-						addUnique(byKey, line.key, zh(line), conflicts)
+						addUnique(byKey, line.key, (zh(line)), conflicts)
 					end
 				end
 			end
@@ -539,7 +613,8 @@ local function passives()
 			local function collect(entry)
 				for _, line in ipairs(entry.lines or { }) do
 					if type(line) == "table" and zh(line) then
-						local value = zh(line) .. "\0" .. table.concat(type(line.order) == "table" and (line.order[1] and line.order or line.order[lang]) or { }, ",")
+						local text, textLang = zh(line)
+						local value = text .. "\0" .. table.concat(type(line.order) == "table" and (line.order[1] and line.order or line.order[textLang]) or { }, ",")
 						addUnique(passiveIndex.lines, line.key, value, conflicts)
 						orders[value] = line
 					end
@@ -711,7 +786,7 @@ function M.nodeNameText(name)
 		local p = passives()
 		local conflicts = { }
 		for _, entry in pairs(p and p.nodes or { }) do
-			addUnique(nodeNames, entry.en, zh(entry), conflicts)
+			addUnique(nodeNames, entry.en, (zh(entry)), conflicts)
 		end
 	end
 	return nodeNames[name] or fallbackNodeName(name) or name
@@ -751,6 +826,38 @@ function M.nameText(name)
 	return name
 end
 
+-- Game text for a string the interface tables also know in Simplified (AssistantUiFallback.lua has names
+-- such as "Herald of Ash" and "Tabula Rasa"): the Traditional gem, item, notable or class name or mod
+-- line, or nil. Only for Traditional terms. Words PoB mostly uses for a state or an item class stay
+-- interface text.
+local interfaceWords = { ["Shock"] = true, ["Freeze"] = true, ["Electrocute"] = true, ["Knockback"] = true, ["Ring"] = true, ["Corrosion"] = true, ["Momentum"] = true, ["Endurance"] = true }
+local notables
+function M.gameText(text)
+	if lang ~= "zh_hant" or type(text) ~= "string" or text == "" or interfaceWords[text] then
+		return nil
+	end
+	for _, lookup in ipairs({ M.gemNameText, M.uniqueName, M.baseName, M.className, M.ascendancyName }) do
+		local out = lookup(text)
+		if out ~= text then
+			return out
+		end
+	end
+	if notables == nil then
+		notables = { }
+		local p, conflicts = passives(), { }
+		for _, entry in pairs(p and p.nodes or { }) do
+			if entry.kind == "notable" or entry.kind == "keystone" then
+				addUnique(notables, entry.en, (zh(entry)), conflicts)
+			end
+		end
+	end
+	if notables[text] then
+		return notables[text]
+	end
+	local line = M.modLine(text)
+	return line ~= text and line or nil
+end
+
 -- Gem tooltips (D02) ---------------------------------------------------------------------------
 -- gem_tooltips.json (scripts/pob_gem_tooltips.py): per granted effect the stat/quality line
 -- templates and the description, plus tags, header labels, header values and statSet labels.
@@ -765,7 +872,16 @@ end
 local gemTipData
 local function gemTips()
 	if gemTipData == nil then
-		gemTipData = load("gem_tooltips") or false
+		local t = load("gem_tooltips") or false
+		if t and lang == "zh_hant" and t.zh_hant then
+			-- The word tables are Simplified { English = Chinese }; the Traditional ones lie over them.
+			t = setmetatable({ }, { __index = t })
+			for _, name in ipairs({ "tags", "labels", "statset_labels" }) do
+				local simplified = getmetatable(t).__index
+				t[name] = setmetatable(simplified.zh_hant[name] or { }, { __index = simplified[name] })
+			end
+		end
+		gemTipData = t
 	end
 	return gemTipData or nil
 end
@@ -779,7 +895,8 @@ local function tipValue(t, value)
 		return value
 	end
 	local entry = t.values[M.numberKey(value)]
-	local filled = entry and zh(entry) and M.fill(value, zh(entry), entry.order)
+	local template, templateLang = zh(entry)
+	local filled = template and M.fill(value, template, entry.order, templateLang)
 	-- Category values are gem family names ("Fork").
 	local name = M.gemNameText(value)
 	return filled or t.tags[value] or t.statset_labels[value] or (name ~= value and name or nil)
@@ -860,8 +977,8 @@ function M.gemTooltipLine(text, grantedEffect)
 		-- English text than PoE2DB's 1.0 one (119 gems, e.g. Blade of Night): the game shows the
 		-- 1.0 text, and PoB's stat lines for these gems are 1.0 already.
 		local d = effect.description
-		if d and d.zh_hans and grantedEffect.description and spaces(body) == spaces(grantedEffect.description) then
-			return colour .. d.zh_hans
+		if d and zh(d) and grantedEffect.description and spaces(body) == spaces(grantedEffect.description) then
+			return colour .. zh(d)
 		end
 		return text
 	end
