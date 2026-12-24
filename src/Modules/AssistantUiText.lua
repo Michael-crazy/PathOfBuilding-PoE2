@@ -1046,6 +1046,12 @@ function M.fallback(text)
     fallback = fallback or LoadModule("Modules/AssistantUiFallback")
     local colour = text:match("^%^x%x%x%x%x%x%x") or text:match("^%^%d") or ""
     local plain = plainText(text)
+    terms = terms or LoadModule("Modules/AssistantTerms")
+    -- Traditional game terms with the Simplified interface: names and mod lines before the UI tables.
+    local game = not text:find("^", #colour + 1, true) and terms.gameText and terms.gameText(plain)
+    if game then
+        return colour .. game
+    end
     local zh = fallback.exact[plain]
     if zh then
         return (zh:match("^%^") and "" or colour) .. zh

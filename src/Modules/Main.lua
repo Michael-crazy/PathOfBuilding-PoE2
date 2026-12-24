@@ -1248,9 +1248,12 @@ function main:OpenOptionsPopup(savedState)
 		-- manifest's branch to "master"/"beta" here; with that, the next update fetched upstream's
 		-- English build and deleted the assistant's files. Leave the manifest alone.
 		SetDPIScaleOverridePercent(self.dpiScaleOverridePercent)
-		assistantOptions.Save()
+		local termsLanguageChanged = assistantOptions.Save()
 		main:ClosePopup()
 		main:SaveSettings()
+		if termsLanguageChanged then
+			assistantOptions.ShowRestartNote()
+		end
 	end)
 	controls.cancel = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, { 45, -10, 80, 20 }, "Cancel", function()
 		self.nodePowerTheme = savedState.nodePowerTheme
