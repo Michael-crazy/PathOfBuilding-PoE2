@@ -1002,7 +1002,7 @@ function TradeQueryClass:UpdateDropdownList(row_idx)
 			end
 			local scorePercent = eval and self:GetResultScorePercent(eval[1])
 			local scoreDetail = scorePercent and s_format("%s%+.1f%%", scorePercent >= 0 and colorCodes.POSITIVE or colorCodes.NEGATIVE, scorePercent)
-			local sortKey = advisorKey(self.itemSortSelectionList[self.pbItemSortSelectionIndex])
+			local sortKey = advisorKey(self.itemSortSelectionList and self.itemSortSelectionList[self.pbItemSortSelectionIndex])
 			if sortKey and eval and eval[1].metrics then
 				scoreDetail = advisor.Describe(sortKey, eval[1].metrics, self:ConvertCurrencyToDivs(result.currency, result.amount))
 			end
