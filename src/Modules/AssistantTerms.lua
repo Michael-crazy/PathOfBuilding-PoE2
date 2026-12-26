@@ -1008,4 +1008,75 @@ function M.gemTooltip(tooltip, grantedEffect)
 	return proxy
 end
 
+-- Keyword popups (hold Alt over a passive's tooltip) ------------------------------------------
+
+local function keywordEntry(id)
+	if not M.enabled then
+		return nil
+	end
+	local t = load("keywords")
+	return t and t.keywords and t.keywords[id]
+end
+
+-- The words that mark a keyword in a tooltip, PoB's { shown word = keyword id }, with the Chinese
+-- wordings added: the drawn lines are Chinese, or English where no translation exists.
+function M.keywordWords(words)
+	if not M.enabled or type(words) ~= "table" then
+		return words
+	end
+	local out = { }
+	for word, id in pairs(words) do
+		out[word] = id
+	end
+	for _, id in pairs(words) do
+		local entry = keywordEntry(id)
+		if entry then
+			for _, column in ipairs({ "zh_hans", lang }) do
+				local list = { entry[column] or "", unpack(entry.words and entry.words[column] or { }) }
+				for _, word in ipairs(list) do
+					if word ~= "" then
+						out[word] = out[word] or id
+					end
+				end
+			end
+		end
+	end
+	return out
+end
+
+-- Breaks text without spaces between words into rows of at most `width`, never inside a character
+-- and not before closing punctuation.
+local closing = { ["，"] = true, ["。"] = true, ["、"] = true, ["；"] = true, ["："] = true, ["）"] = true, ["！"] = true, ["？"] = true, ["%"] = true, ["」"] = true, ["”"] = true }
+local function wrapChinese(text, size, width)
+	local rows = { }
+	for paragraph in (text .. "\n"):gmatch("([^\n]*)\n") do
+		local row = ""
+		-- one piece: a run of ASCII letters and digits, or a single character
+		local pos = 1
+		while pos <= #paragraph do
+			local piece = paragraph:match("^[%w%.%+%-%%/']+", pos) or paragraph:match("^[%z\1-\127\194-\244][\128-\191]*", pos) or paragraph:sub(pos, pos)
+			if row ~= "" and not closing[piece] and DrawStringWidth(size, "VAR", row .. piece) > width then
+				rows[#rows + 1] = row
+				row = piece == " " and "" or piece
+			else
+				row = row .. piece
+			end
+			pos = pos + #piece
+		end
+		rows[#rows + 1] = row
+	end
+	return table.concat(rows, "\n")
+end
+
+-- Name and explanation of a keyword as shown, or PoB's own where there is no translation.
+function M.keywordPopup(id, name, text, size, width)
+	local entry = keywordEntry(id)
+	if not entry then
+		return name, text
+	end
+	local shownName = entry.en == name and zh(entry) or name
+	local shownText = zh(entry.text)
+	return shownName, shownText and wrapChinese(shownText, size, width) or text
+end
+
 return M

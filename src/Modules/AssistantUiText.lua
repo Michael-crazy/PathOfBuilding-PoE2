@@ -883,6 +883,7 @@ M.ui = {
     ["Tip: Right click this socket to go to the items page and choose the jewel for this socket."] = "提示：右键点击此插槽可转到装备页并为其选择珠宝。",
     ["Tip: Hold Shift or Ctrl to hide this tooltip."] = "提示：按住 Shift 或 Ctrl 隐藏此提示。",
     ["Tip: Hold Ctrl to hide this tooltip."] = "提示：按住 Ctrl 隐藏此提示。",
+    ["Tip: Hold Alt and hover an underlined keyword to see what it means."] = "提示：按住 Alt，将鼠标移到带下划线的关键词上查看说明。",
     ["Tip: Press Ctrl+D to disable the display of stat differences."] = "提示：按 Ctrl+D 关闭属性变化显示。",
     ["Tip: Press Ctrl+D to enable the display of stat differences."] = "提示：按 Ctrl+D 开启属性变化显示。",
     ["Tip: To reach this node by a different path, hold Shift, then trace the path and click this node"] = "提示：要通过其他路径点到此节点，按住 Shift 沿路径移动后点击此节点",

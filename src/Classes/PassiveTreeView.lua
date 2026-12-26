@@ -31,7 +31,8 @@ local function newKeywordTooltip(anchor)
 	tooltip.keywordId = anchor.id
 	tooltip.anchor = anchor
 	tooltip.maxWidth = 500
-	tooltip:AddLine(16, colorCodes.MAGIC .. popup.name)
+	local popupName, popupText = terms.keywordPopup(anchor.id, popup.name, escapeGGGString(popup.description):gsub("\r", ""), 14, 480)
+	tooltip:AddLine(16, colorCodes.MAGIC .. popupName)
 	tooltip:AddSeparator(10)
 	tooltip.keywords = { }
 	for id, display in popup.description:gmatch("%[([^|%]]+)|?([^%]]*)%]") do
@@ -39,7 +40,8 @@ local function newKeywordTooltip(anchor)
 			tooltip.keywords[display ~= "" and display or id] = id
 		end
 	end
-	tooltip:AddLine(14, "^xA0A080" .. escapeGGGString(popup.description):gsub("\r", ""))
+	tooltip.keywords = terms.keywordWords(tooltip.keywords)
+	tooltip:AddLine(14, "^xA0A080" .. popupText)
 	return tooltip
 end
 
@@ -2086,7 +2088,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		if not (mNode.isAttribute and not mNode.conqueredBy) and (mNode.type == "Normal" or mNode.type == "Notable") and isNodeInARadius(node) then
 			localIncEffect = processTimeLostModsAndGetLocalEffect(mNode, build)
 		end
-		tooltip.keywords = tooltip == self.tooltip and mNode.keywords
+		tooltip.keywords = tooltip == self.tooltip and terms.keywordWords(mNode.keywords)
 		for i, line in ipairs(mNode.sd) do
 			addModInfoToTooltip(mNode, i, line, localIncEffect)
 		end
