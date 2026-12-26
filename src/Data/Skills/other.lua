@@ -26475,6 +26475,14 @@ skills["TriggeredElementalDischargeOnConsumeIgnitePlayer"] = {
 			incrementalEffectiveness = 0.17000000178814,
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "triggered_elemental_discharge",
+			statMap = {
+				["elemental_discharge_no_physical_chaos_damage"] = {
+					flag("DealNoBasePhysical"),
+					flag("DealNoBaseCold"),
+					flag("DealNoBaseLightning"),
+					flag("DealNoBaseChaos"),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				spell = true, -- Spell type

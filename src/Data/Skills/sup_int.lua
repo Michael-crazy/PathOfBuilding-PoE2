@@ -3747,11 +3747,11 @@ skills["TriggeredElementalDischargePlayer"] = {
 			statDescriptionScope = "triggered_elemental_discharge",
 			statMap = {
 				["elemental_discharge_no_physical_chaos_damage"] = {
-					flag("DealNoPhysical"),
-					flag("DealNoFire", { type = "Condition", var = "IgniteConsumed", neg = true }),
-					flag("DealNoCold", { type = "Condition", var = "FreezeConsumed", neg = true }),
-					flag("DealNoLightning", { type = "Condition", var = "ShockConsumed", neg = true }),
-					flag("DealNoChaos"),
+					flag("DealNoBasePhysical"),
+					flag("DealNoBaseFire", { type = "Condition", var = "IgniteConsumed", neg = true }),
+					flag("DealNoBaseCold", { type = "Condition", var = "FreezeConsumed", neg = true }),
+					flag("DealNoBaseLightning", { type = "Condition", var = "ShockConsumed", neg = true }),
+					flag("DealNoBaseChaos"),
 				},
 			},
 			baseFlags = {

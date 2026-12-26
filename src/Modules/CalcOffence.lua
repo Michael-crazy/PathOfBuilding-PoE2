@@ -4431,6 +4431,10 @@ function calcs.offence(env, actor, activeSkill)
 			local addedMult = calcLib.mod(skillModList, cfg, "Added"..damageType.."Damage", "AddedDamage")
 			local baseMin = ((source[damageTypeMin] or 0) + (source[damageType.."BonusMin"] or 0) + (addedMin * addedMult)) * baseMultiplier
 			local baseMax = ((source[damageTypeMax] or 0) + (source[damageType.."BonusMax"] or 0) + (addedMax * addedMult)) * baseMultiplier
+			-- "Only deals Damage of..." rules on the skill's own damage apply before conversion
+			if skillModList:Flag(skillCfg, "DealNoBase"..damageType) then
+				baseMin, baseMax = 0, 0
+			end
 			output[damageTypeMin.."Base"] = baseMin
 			output[damageTypeMax.."Base"] = baseMax
 			if breakdown then
