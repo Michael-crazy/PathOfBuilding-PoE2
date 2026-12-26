@@ -971,7 +971,7 @@ function TradeQueryClass:GetResultEvaluation(row_idx, result_index, calcFunc, ba
 		local statDetails = self:ComputeStatDetails(baseOutput, fullNewOutput)
 		result.evaluation = {{ output = output, weight = weight, statDetails = statDetails, metrics = advisor.Metrics(baseOutput, fullNewOutput) }}
 	else
-		local slotName = jewelNodeId and "Jewel " .. tostring(jewelNodeId) or slotTbl.slotName
+		local slotName = jewelNodeId and "Jewel " .. tostring(jewelNodeId) or slotTbl.fullName or slotTbl.slotName
 		local item = new("Item"):Item(result.item_string)
 
 		local fullNewOutput = calcFunc({ repSlotName = slotName, repItem = item })
@@ -1002,7 +1002,7 @@ function TradeQueryClass:UpdateDropdownList(row_idx)
 			end
 			local scorePercent = eval and self:GetResultScorePercent(eval[1])
 			local scoreDetail = scorePercent and s_format("%s%+.1f%%", scorePercent >= 0 and colorCodes.POSITIVE or colorCodes.NEGATIVE, scorePercent)
-			local sortKey = advisorKey(self.itemSortSelectionList[self.pbItemSortSelectionIndex])
+			local sortKey = advisorKey(self.itemSortSelectionList and self.itemSortSelectionList[self.pbItemSortSelectionIndex])
 			if sortKey and eval and eval[1].metrics then
 				scoreDetail = advisor.Describe(sortKey, eval[1].metrics, self:ConvertCurrencyToDivs(result.currency, result.amount))
 			end
@@ -1413,7 +1413,7 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 		self.itemsTab:AddDisplayItem(true)
 		-- Autoequip it
 		local jewelNodeId = slotTbl.nodeId or slotTbl.selectedJewelNodeId
-		local slot = jewelNodeId and self.itemsTab.sockets[jewelNodeId] or self.itemsTab.slots[slotTbl.slotName]
+		local slot = getSelectedSlot()
 		if slot and (jewelNodeId or slotTbl.slotName == slot.label or slotTbl.slotName == slot.slotName) and slot:IsShown() and self.itemsTab:IsItemValidForSlot(item, slot.slotName) then
 			slot:SetSelItemId(item.id)
 			self.itemsTab:PopulateSlots()

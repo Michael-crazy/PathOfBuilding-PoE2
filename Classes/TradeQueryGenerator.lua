@@ -22,7 +22,11 @@ local tradeCategoryNames = {
 	["Gloves"] = { "Gloves: Armour", "Gloves: Armour/Energy Shield", "Gloves: Armour/Evasion", "Gloves: Armour/Evasion/Energy Shield", "Gloves: Energy Shield", "Gloves: Evasion", "Gloves: Evasion/Energy Shield" },
 	["Boots"] = { "Boots", "Boots: Armour", "Boots: Armour/Energy Shield", "Boots: Armour/Evasion", "Boots: Armour/Evasion/Energy Shield", "Boots: Energy Shield", "Boots: Evasion", "Boots: Evasion/Energy Shield" },
 	["Quiver"] = { "Quiver" },
-	["Shield"] = { "Shield", "Shield: Armour", "Shield: Armour/Energy Shield", "Shield: Armour/Evasion", "Shield: Evasion" },
+	["Shield"] = { "Targe", "Targe: Armour/Evasion", "Tower Shield", "Tower Shield: Armour", "Crest Shield", "Crest Shield: Armour/Energy Shield", "Buckler", "Buckler: Evasion" },
+	["Targe"] = { "Targe", "Targe: Armour/Evasion" },
+	["TowerShield"] = { "Tower Shield", "Tower Shield: Armour" },
+	["CrestShield"] = { "Crest Shield", "Crest Shield: Armour/Energy Shield" },
+	["Buckler"] = { "Buckler", "Buckler: Evasion" },
 	["Focus"] = { "Focus" },
 	["1HWeapon"] = { "Wand", "Sceptre" },
 	["2HWeapon"] = { "Staff" },
@@ -35,7 +39,7 @@ local tradeCategoryNames = {
 	["Claw"] = { "Claw" },
 	["Talisman"] = { "Talisman" },
 	["Staff"] = { "Staff" },
-	["Quarterstaff"] = { "Staff: Warstaff" },
+	["Quarterstaff"] = { "Quarterstaff" },
 	["Bow"] = { "Bow" },
 	["Crossbow"] = { "Crossbow"},
 	["2HAxe"] = { "Two Hand Axe" },
@@ -632,7 +636,7 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 				if runeCategories[slotType] then
 					self:ProcessMod(mod, regularItemMask, runeCategories[slotType])
 				elseif slotType == "armour" then
-					self:ProcessMod(mod, regularItemMask, { ["Shield"] = true, ["Chest"] = true, ["Helmet"] = true, ["Gloves"] = true, ["Boots"] = true, ["Focus"] = true })
+					self:ProcessMod(mod, regularItemMask, { ["Shield"] = true, ["Targe"] = true, ["TowerShield"] = true, ["CrestShield"] = true, ["Buckler"] = true, ["Chest"] = true, ["Helmet"] = true, ["Gloves"] = true, ["Boots"] = true, ["Focus"] = true })
 				elseif slotType == "caster" then
 					self:ProcessMod(mod, regularItemMask, { ["Wand"] = true, ["Staff"] = true })
 				else
@@ -640,8 +644,7 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 					local matchedCategories = {}
 					for category, categoryOptions in pairs(tradeCategoryNames) do
 						for _, opt in ipairs(categoryOptions) do
-							-- warstaves have inconsistent naming and need special handling
-							if opt:lower() == slotType or ((opt == "Staff: Warstaff") and (slotType == "warstaff")) then
+							if opt:lower() == slotType then
 								matchedCategories[category] = true
 							end
 						end
@@ -1182,6 +1185,11 @@ function TradeQueryGeneratorClass:FinishQuery()
 			}
 		}
 	end
+	if options.minWard and options.minWard > 0 then
+		complexityBudget = complexityBudget - 3
+		queryTable.filters.equipment_filters = queryTable.filters.equipment_filters or { disabled = false, filters = {} }
+		queryTable.filters.equipment_filters.filters.ward = { min = options.minWard }
+	end
 
 	for _, entry in ipairs(statFilters) do
 		-- leave some room for the exact search account name and price query
@@ -1243,7 +1251,7 @@ function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callb
 	end
 
 	-- there are also some exceptions like the darkness enthroned belt, but runes on these are not yet working pob
-	local isAugmentableSlot = slot and (slot.slotName:find("Weapon 1") or slot.slotName:find("Weapon 2") or slot.slotName:find("Helmet") or slot.slotName:find("Body Armour") or slot.slotName:find("Gloves") or slot.slotName:find("Boots"))
+	local isAugmentableSlot = slot and not isJewelSlot and (slot.slotName:find("Weapon 1") or slot.slotName:find("Weapon 2") or slot.slotName:find("Helmet") or slot.slotName:find("Body Armour") or slot.slotName:find("Gloves") or slot.slotName:find("Boots"))
 	if isAugmentableSlot then
 		local augmentTooltip = [[Controls how augments are used in the search.
 
@@ -1261,7 +1269,7 @@ Remove: augments are completely ignored, and removed from items.]]
 		updateLastAnchor(controls.augmentBehaviour)
 	end
 
-	local isAmulet = slot and (slot.slotName:find("Amulet"))
+	local isAmulet = slot and slot.slotName == "Amulet"
 	if isAmulet then
 		local augmentTooltip = [[Controls how anoints are used in the search.
 
@@ -1345,6 +1353,18 @@ Remove: anoints are completely ignored, and removed from items.]]
 	controls.maxLevelLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.maxLevel, "LEFT" }, { -5, 0, 0, 16 }, "Max Level:")
 	updateLastAnchor(controls.maxLevel)
 
+	local slotName = slot and slot.slotName or ""
+	local existingItem = slot and self.itemsTab.items[slot.selItemId]
+	local category = slot and tradeHelpers.getTradeCategory(slotName, existingItem)
+	if slotName == "Helmet" or slotName == "Body Armour" or slotName == "Gloves" or slotName == "Boots"
+		or category == "armour.focus" or (existingItem and existingItem.base.tags.shield) then
+		controls.minWard = new("EditControl"):EditControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, nil, nil, "%D")
+		controls.minWard.buf = self.lastMinWard and tostring(self.lastMinWard) or ""
+		controls.minWard.tooltipText = "Minimum Runic Ward on the item, including local modifiers and maximum quality."
+		controls.minWardLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.minWard, "LEFT" }, { -5, 0, 0, 16 }, "Min Runic Ward:")
+		updateLastAnchor(controls.minWard)
+	end
+
 	-- basic filtering by slot for sockets Megalomaniac does not have slot and Sockets use "Jewel nodeId"
 	if slot and not isJewelSlot and not slot.slotName:find("Flask") and not slot.slotName:find("Belt") and not slot.slotName:find("Ring") and not slot.slotName:find("Amulet") and not slot.slotName:find("Charm") then
 		controls.sockets = new("EditControl"):EditControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 70, 18 }, nil, nil, "%D")
@@ -1424,6 +1444,10 @@ Remove: anoints are completely ignored, and removed from items.]]
 		if controls.maxLevel.buf then
 			options.maxLevel = tonumber(controls.maxLevel.buf)
 			self.lastMaxLevel = options.maxLevel
+		end
+		if controls.minWard then
+			options.minWard = tonumber(controls.minWard.buf)
+			self.lastMinWard = options.minWard
 		end
 		if controls.sockets and controls.sockets.buf then
 			options.sockets = tonumber(controls.sockets.buf)

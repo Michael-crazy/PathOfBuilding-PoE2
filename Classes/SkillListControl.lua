@@ -63,13 +63,13 @@ function SkillListClass:SkillListControl(anchor, rect, skillsTab)
 		end)
 	end)
 	self.controls.deleteAll.enabled = function()
-		return #self.list > 0 
+		return #self.list > 0
 	end
 	self.controls.new = new("ButtonControl"):ButtonControl({ "RIGHT", self.controls.deleteAll, "LEFT" }, { -4, 0, 60, 18 }, uiLabel("New", "新建"), function()
-		local newGroup = { 
-			label = "", 
-			enabled = true, 
-			gemList = { } 
+		local newGroup = {
+			label = "",
+			enabled = true,
+			gemList = { }
 		}
 		t_insert(self.list, newGroup)
 		self.selIndex = #self.list
@@ -94,11 +94,11 @@ function SkillListClass:GetRowValue(column, index, socketGroup)
 			local colour = currentMainSkill and "" or "^x7F7F7F"
 			label = colour .. label .. " (Disabled)"
 		end
-		if currentMainSkill then 
+		if currentMainSkill then
 			local activeLabel = disabled and " (Forced Active)" or " (Active)"
 			label = label .. colorCodes.RELIC .. activeLabel
 		end
-		if socketGroup.includeInFullDPS then 
+		if socketGroup.includeInFullDPS then
 			label = label .. colorCodes.CUSTOM .. " (FullDPS)"
 		end
 		return label
@@ -141,7 +141,7 @@ function SkillListClass:OnSelect(index, socketGroup)
 end
 
 function SkillListClass:OnSelCopy(index, socketGroup)
-	if not socketGroup.source then	
+	if not socketGroup.source then
 		self.skillsTab:CopySocketGroup(socketGroup)
 	end
 end
@@ -242,11 +242,19 @@ function SkillListClass:GetRowIcon(column, index, socketGroup)
 		if slot == "Weapon 1 Swap" and weapon1SwapType == "Bow" then
 			slot = weapon1SwapType.." Swap"
 		end
-		if slot == "Weapon 2" and (weapon2Type == "Quiver" or weapon2Type == "Shield") then
-			slot = weapon2Type
+		if slot == "Weapon 2" then
+			if weapon2Type == "Quiver" then
+				slot = "Quiver"
+			elseif weapon2Type == "Targe" or weapon2Type == "Buckler" or weapon2Type == "Crest Shield" or weapon2Type == "Tower Shield" then
+				slot = "Shield"
+			end
 		end
-		if slot == "Weapon 2 Swap" and (weapon2SwapType == "Quiver" or weapon2SwapType == "Shield") then
-			slot = weapon2SwapType.." Swap"
+		if slot == "Weapon 2 Swap" then
+			if weapon2SwapType == "Quiver" then
+				slot = "Quiver Swap"
+			elseif weapon2SwapType == "Targe" or weapon2SwapType == "Buckler" or weapon2SwapType == "Crest Shield" or weapon2SwapType == "Tower Shield" then
+				slot = "Shield Swap"
+			end
 		end
 		return slot_map[slot] and slot_map[slot].icon
 	end

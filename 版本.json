@@ -1,11 +1,11 @@
 {
-  "version": "0.1.21",
-  "date": "2026/12/25",
-  "project_commit": "a2257df0310f750159fb0a3be35937bc63e7d2b5",
+  "version": "0.1.22",
+  "date": "2026/12/26",
+  "project_commit": "65272fb18ac32367515c54079a432aacdaa05fc0",
   "project_dirty": false,
-  "pob_commit": "613fc6d27bec80c6c3b6d6fc387d2217cd9a7aa6",
+  "pob_commit": "d0c5bf85278e5bcfb1dc19d63e3cb3d8ff493ce2",
   "ee2_commit": "b50332c4b490895a977f18ebc56ad9f4a389db17",
-  "pobg_commit": "da8384e7eac7cc5de51e15223128b3dea60f89c6",
+  "pobg_commit": "0d24c358d1faa5505f22c112bcb62c8ac5807a18",
   "python": {
     "version": "3.12.10",
     "url": "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip",
